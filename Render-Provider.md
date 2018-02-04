@@ -1,0 +1,3 @@
+EFL is the proposed render pipeline. It's fast, lightweight and has support for Linux (X & Wayland), Mac OS X, Windows and others...
+
+Other options are currently being explored. Whatever underlying renderer is used it should be hidden from our APIs and connected as a module so it could be swapped out if needed.
