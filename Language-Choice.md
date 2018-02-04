@@ -4,5 +4,9 @@ The language evaluation is currently under way, with the following criteria.
 * Good safety and modularity
 * Platform independent
 
-The currently most popular are Go, TypeScript and Python.
+The currently most popular are:
+* **Go**
+* **TypeScript**
+* **Python**
+
 What would you choose to develop a native app in if you had an open choice?
