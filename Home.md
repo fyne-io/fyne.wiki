@@ -4,6 +4,7 @@ We're still deep in planning mode for Fyne - feel free to contribute on any of t
 
 * [[Vision]]
 * [[Language Choice]]
+* [[Layout Algorithm]]
 * [[Render Provider]]
 * [[Supported Platforms]]
 
