@@ -4,9 +4,4 @@ The language evaluation is currently under way, with the following criteria.
 * Good safety and modularity
 * Platform independent
 
-The currently most popular are:
-* **Go**
-* **TypeScript**
-* **Python**
-
-What would you choose to develop a native app in if you had an open choice?
+We chose to use **Go**, it meets all of the criteria above and also does not currently have an actively developed cross platform UI toolkit. Additionally it is quite straight forward to access C APIs using **cgo** without the need for API bindings.
