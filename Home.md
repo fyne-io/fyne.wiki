@@ -7,7 +7,9 @@ We're still deep in planning mode for Fyne - feel free to contribute on any of t
 
 As the API develops documentation will be added here to explain the high level concepts etc. So far these exist:
 
+* [[Architecture]]
 * [[Geometry]]
+* [[Design]]
 
 Previous topics of discussion, referenced here for curious minds :smile:.
 
