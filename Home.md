@@ -1,6 +1,6 @@
 Welcome to the fyne wiki!
 
-We're still deep in planning mode for Fyne - feel free to contribute on any of the topics under discussion.
+We're currently working hard on the early stage toolkit development. Decisions made along the way are documented here along with other ongoing discussions - feel free to contribute on any of the topics or add new ideas.
 
 * [[Vision]]
 * [[Supported Platforms]]
