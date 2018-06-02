@@ -1,3 +1,7 @@
+It has been agreed that the Namespace should be unified under "fyne" with "api" package for the main API and "desktop" for the default toolkit implementation.
+
+---
+
 Namespacing for Fyne is difficult as we need to balance ease of development and ease of understanding for API users. There are 3 main areas to the Fyne core:
 
   * api - the API that defines the capabilities of the Fyne platform
