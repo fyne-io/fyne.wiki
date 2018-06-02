@@ -16,5 +16,6 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Layout Algorithm]]
 * [[Language Choice]]
 * [[Render Provider]]
+* [[Namespace]]
 
 There's lots to cover so if there's a topic missing please add!
