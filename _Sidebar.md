@@ -6,7 +6,11 @@ Project documentation
 * [[Roadmap]]
 * [[Language Choice]]
 * [[Supported Platforms]]
+
+Getting involved
+
 * [[Contributing]]
+* [[GitHooks]]
 
 Platform details
 
