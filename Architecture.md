@@ -1,4 +1,4 @@
-The Fyne toolkit is split into 2 projects - "fyne" (the main developer API) and "fyne-app" (the operating system specific code and renderer).
+The Fyne toolkit is split into 2 projects - "fyne" (the main developer API) and "fyne/desktop" (the operating system specific code and renderer for desktop environments).
 
 ## fyne
 
@@ -8,10 +8,10 @@ The application UI is defined by way of various Widgets or CanvasObjects. Contai
 
 The core API is pure Go which makes it very fast for development, testing and highly portable.
 
-## fyne-app
+## fyne/desktop
 
-Within the fyne-app project is the main rendering code and any operating system specific details such as menu window management, canvas setup and app management. The [Enlightenment Foundation Libraries](http://enlightenment.org) are used for the rendering - they provide modules for various operating systems and driver combinations such as 3D acceleration.
+Within the "desktop" sub-project (refactored from fyne-app) is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. The [Enlightenment Foundation Libraries](http://enlightenment.org) are used for the rendering - they provide modules for various operating systems and driver combinations such as 3D acceleration. This has been renamed "desktop" as it is specific to running applications in a desktop environment - in the future it may be possible to invoke an application on a different type of platform which would require a different driver package.
 
-Code in this library is a mix of Go, CGo and C which means that it is less portable. Any feature additions need to support, at least, Fyne's [[Supported Platforms]].
+Code in this area is a mix of Go, CGo and C which means that it is less portable. Any feature additions need to support, at least, Fyne's [[Supported Platforms]].
 
 Remember that with all of the APIs and developer facing code we aim to make it easy and fast to build great looking applications. Some of the complexity internally is necessary to make that happen. Nonetheless this core code is well tested and must be maintainable and extensible by any new developers who would like to join the project.
