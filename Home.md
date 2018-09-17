@@ -15,7 +15,7 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 
 * [[Layout Algorithm]]
 * [[Language Choice]]
-* [[Render Provider]]
+* Render Provider - replaced by the more complete [[Drivers]] page
 * [[Namespace]]
 
 There's lots to cover so if there's a topic missing please add!
