@@ -18,5 +18,4 @@ Platform details
 * [[Design]]
 * [[Geometry]]
 * [[Layout Algorithm]]
-* [[Render Provider]]
 * [[Drivers]]
