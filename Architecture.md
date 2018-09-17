@@ -10,7 +10,7 @@ The core API is pure Go which makes it very fast for development, testing and hi
 
 ## fyne/desktop
 
-Within the "desktop" sub-project (refactored from fyne-app) is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. The [Enlightenment Foundation Libraries](http://enlightenment.org) are used for the rendering - they provide modules for various operating systems and driver combinations such as 3D acceleration. This has been renamed "desktop" as it is specific to running applications in a desktop environment - in the future it may be possible to invoke an application on a different type of platform which would require a different driver package.
+Within the "desktop" sub-project (refactored from fyne-app) is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. The [Enlightenment Foundation Libraries](http://enlightenment.org) are used for the rendering (though we may look at other [[Drivers]] in the future) - they provide modules for various operating systems and driver combinations such as 3D acceleration. This has been renamed "desktop" as it is specific to running applications in a desktop environment - in the future it may be possible to invoke an application on a different type of platform which would require a different driver package.
 
 Code in this area is a mix of Go, CGo and C which means that it is less portable. Any feature additions need to support, at least, Fyne's [[Supported Platforms]].
 
