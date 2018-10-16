@@ -1,4 +1,4 @@
-The Fyne project is significant ambitions which will take a long time to realise. To help any potential contributions we have set out this roadmap (which we'd love feedback on). The project is grouped into the main projects involved, each of which which will be split into multiple milestones as they progress.
+The Fyne project has significant ambitions which will take a long time to realise. To help any potential contributions we have set out this roadmap (which we'd love feedback on). The project is grouped into the main projects involved, each of which which will be split into multiple milestones as they progress.
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
