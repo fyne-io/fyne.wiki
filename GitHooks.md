@@ -13,7 +13,7 @@ _Make sure that your $GOPATH/bin is in your environment path or this may fail!_
             fi
     }
 
-    fail_if_err "FORMAT" "gofmt -w ."
+    fail_if_err "FORMAT" "gofmt -w -s ."
     fail_if_err "TEST"   "go test -v -race ./... > /dev/null"
     fail_if_err "VET"    "go vet ./..."
     fail_if_err "LINT"   "golint -set_exit_status \$(go list ./...)"
