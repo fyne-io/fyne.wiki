@@ -4,6 +4,7 @@ We're currently working hard on the early stage toolkit development. Decisions m
 
 * [[Vision]]
 * [[Supported Platforms]]
+* [[Performance]]
 
 As the API develops documentation will be added here to explain the high level concepts etc. So far these exist:
 
