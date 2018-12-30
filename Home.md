@@ -5,12 +5,14 @@ We're currently working hard on the early stage toolkit development. Decisions m
 * [[Vision]]
 * [[Supported Platforms]]
 * [[Performance]]
+* [[Simplicity]]
 
 As the API develops documentation will be added here to explain the high level concepts etc. So far these exist:
 
 * [[Architecture]]
 * [[Geometry]]
 * [[Design]]
+* [[Testing]]
 
 Previous topics of discussion, referenced here for curious minds :smile:.
 
