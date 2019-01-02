@@ -1,4 +1,4 @@
-The Fyne toolkit is split into 2 projects - "fyne" (the main developer API) and "fyne/desktop" (the operating system specific code and renderer for desktop environments).
+The Fyne toolkit is split into 2 projects - "fyne" (the main developer API) and "fyne/driver" (the operating system specific code and renderer for desktop environments).
 
 ## fyne
 
@@ -8,9 +8,9 @@ The application UI is defined by way of various Widgets or CanvasObjects. Contai
 
 The core API is pure Go which makes it very fast for development, testing and highly portable.
 
-## fyne/desktop
+## fyne/driver
 
-Within the "desktop" sub-project (refactored from fyne-app) is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. The [Enlightenment Foundation Libraries](http://enlightenment.org) are used for the rendering (though we may look at other [[Drivers]] in the future) - they provide modules for various operating systems and driver combinations such as 3D acceleration. This has been renamed "desktop" as it is specific to running applications in a desktop environment - in the future it may be possible to invoke an application on a different type of platform which would require a different driver package.
+Within the "driver" sub-project is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. There are two drivers - **gl** (that uses OpenGL through go-gl and glfw) and **efl** (using the [Enlightenment Foundation Libraries](http://enlightenment.org)) (we may look at other [[Drivers]] in the future). The drivers provide modules for various operating systems and driver combinations such as 3D acceleration.
 
 Code in this area is a mix of Go, CGo and C which means that it is less portable. Any feature additions need to support, at least, Fyne's [[Supported Platforms]].
 
