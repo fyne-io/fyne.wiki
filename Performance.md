@@ -5,8 +5,8 @@ The application we will use is a simple [Game of Life](https://en.wikipedia.org/
 # Statistics
 |Toolkit|Lang|File size|Compressed|CPU|Mem Usage|Start time|URL|
 | --- | --- |  ---:|  ---:|---:|   ---:|---:| --- |
-|Fyne (efl)|Go|&dagger;18.7MB|&dagger;6.6MB|3.5%| 16.1MB|0.1s| [github](https://github.com/fyne-io/examples/) |
-|Fyne (gl\*)|Go|5.2MB|2.1MB|4.3%| 20.0MB|0.2s| [github](https://github.com/fyne-io/examples/) (-tags gl) |
+|Fyne (gl\*)|Go|5.2MB|2.1MB|4.3%| 20.0MB|0.2s| [github](https://github.com/fyne-io/examples/) |
+|Fyne (efl)|Go|&dagger;18.7MB|&dagger;6.6MB|3.5%| 16.1MB|0.1s| [github](https://github.com/fyne-io/examples/) (-tags efl) |
 |Swing|Java   | 0.5MB|0.5MB|3.0%|261.7MB|  5s| [github](https://github.com/inoryy/game-of-life-java) |
 |Cocoa|Obj-C  | 1.7MB|0.7MB|9.4%| 20.8MB|0.2s| [github](https://github.com/AlanQuatermain/cocoa-game-of-life) |
 
