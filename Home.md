@@ -7,12 +7,13 @@ We're currently working hard on the early stage toolkit development. Decisions m
 * [[Performance]]
 * [[Simplicity]]
 
-As the API develops documentation will be added here to explain the high level concepts etc. So far these exist:
+If you want to know more about how to use Fyne, or how it is designed and maintained these articles may be interesting:
 
-* [[Architecture]]
-* [[Geometry]]
-* [[Design]]
-* [[Testing]]
+| Using Fyne    | API Design       |
+|---------------|------------------|
+|               | [[Architecture]] |
+| [[Packaging]] | [[Geometry]]     |
+| [[Testing]]   | [[Design]]       |
 
 Previous topics of discussion, referenced here for curious minds :smile:.
 
