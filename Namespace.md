@@ -1,34 +1,15 @@
-It has been agreed that the Namespace should be unified under "fyne" with "api" package for the main API and "desktop" for the default toolkit implementation.
+The fyne APIs are complex and so are arranged in packages to make them easy to understand. It is easy to install everything with a single `go get`.
 
----
+  * `go get fyne.io/fyne`
 
-Namespacing for Fyne is difficult as we need to balance ease of development and ease of understanding for API users. There are 3 main areas to the Fyne core:
+And the main imports are:
 
-  * api - the API that defines the capabilities of the Fyne platform
-  * efl - the Desktop implementation of the Fyne API for Mac OS X, Linux and Windows
-  * examples - a showcase of Fyne capabilities and ease of development
+```go
+    import "fyne.io/fyne/app"
+    import "fyne.io/fyne/canvas"
+    import "fyne.io/fyne/widget"
+```
 
-Currently these exist as separate repositories for historical testing purposes. When working with this setup a new user would need to get, at least, the APIs, such as:
+The `app` package provides the entry-point for full applications - usually `app.New()`. The `canvas` package provides the basic graphical elements and `widget` is the place for user interface widget definitions.
 
-    go get github.com/fyne-io/fyne
-    go get github.com/fyne-io/fyne-app
-
-And then a basic app import would be like:
-
-    import "github.com/fyne-io/fyne/ui/widget"
-    import "github.com/fyne-io/fyne-app"
-
-## Proposed namespace
-
-To make it clearer that this is all part of the core Fyne project it is proposed that "fyne", "fyne-app" and "examples" are made packages "api", "desktop" and "examples" within the main fyne repository (i.e. a [monorepo](https://danluu.com/monorepo/)). This would enable committing a change to API, implementation and example apps in a single commit where desired. The updated setup would then be:
-
-  * go get github.com/fyne-io/fyne
-
-And the imports would become:
-
-    import "github.com/fyne-io/fyne/api/ui/widget"
-    import "github.com/fyne-io/fyne/desktop"
-
-Alternative implementations (alternatives to desktop) could then be added alongside existing desktop implementation in the same repository.
-
-Comments and feedback welcome through this wiki or one of our [Contact methods](http://fyne.io/#contact).
+Less commonly used packages are `theme` to work with the themable aspects of Fyne, `layout` to work with various layout options and `driver` where the core drivers are stored. You can also use the `test` package to work with unit tests in your code.
