@@ -1,14 +1,23 @@
 A driver in Fyne is responsible for providing all of the operating system specific implementation and rendering detail of the API to create a complete application.
-There are currently 2 drivers available **desktop** and **test**.
+There are currently 3 drivers available **gl**, **efl** and **test**.
 
-# Desktop
+# GL
 
-The main Fyne driver uses the [EFL](http://enlightenment.org/) to render a user interface. This graphical stack supports many operating systems and provides Windows, Linux and macOS support for the standard Fyne installation.
+The main Fyne driver uses OpenGL to render a user interface. Th Go bindings from go-gl and go-glfw support many operating systems including Windows, Linux, macOS and BSD and so power all standard Fyne installations.
 
-You can see this in use in the example applications - invoking the `desktop.NewApp()` is setting up the desktop/EFL driver. From this point onwards any call like `app.CreateWindow()` will call into the EFL code for operating system specifics.
+You can see this in use in the example applications - invoking the `app.New()` is setting up the GL driver by default. From this point onwards any call like `app.CreateWindow()` will call into the GL code for operating system specifics.
 
 ```go
-import "github.com/fyne-io/fyne/desktop" 
+import "fyne.io/fyne/app" 
+```
+
+# EFL
+
+The EFL driver is much like the GL driver except that it uses the more complete EFL (Enlightenment Foundation Libraries) render (Evas) to draw.
+To use this driver will require EFL installed on the development, and runtime, computer. EFL offers wider platform support but it is typically not installed by default and so is not normally enabled. You can activate it with the `efl` build tag
+
+```sh
+go run -tags efl main.go
 ```
 
 # Test
@@ -16,13 +25,13 @@ import "github.com/fyne-io/fyne/desktop"
 The test driver is really helpful for unit testing the Fyne code and also application logic. This driver never renders anything to screen but executes all other code as expected. This driver can be used without invoking an application constructor, if you include the following import in your _test.go file you can simulate an application in memory.
 
 ```go
-import _ "github.com/fyne-io/fyne/test"
+import _ "fyne.io/fyne/test"
 ```
 
 # New drivers
 
 Over time it may become useful to add a new driver or migrate portions of an existing one to new technologies.
-For example a new driver may enable Fyne to run on a mobile device or in a web browser, and an update to the existing **desktop** driver may allow native render calls on Windows to avoid the EFL dependency.
+For example a new driver may enable Fyne to run on a mobile device or in a web browser, and an update to the existing **gl** driver may add support for new platforms or better performance.
 
 ## From scratch
 
