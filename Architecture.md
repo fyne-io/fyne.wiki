@@ -8,6 +8,23 @@ The application UI is defined by way of various Widgets or CanvasObjects. Contai
 
 The core API is pure Go which makes it very fast for development, testing and highly portable.
 
+## fyne/canvas
+
+The canvas package contains the APIs for managing graphical elements that can be drawn to a canvas.
+Objects in this package are manipulated through the fields they expose. Constructor functions are available
+to create objects for drawing.
+
+If you change the properties of a visible object after creation you should probably call `canvas.Refresh(obj)`
+to request that it is redrawn.
+
+## fyne/widget
+
+Widgets are the main part of the Fyne GUI - most elements you use within a window are defined in this package.
+Like the canvas package you can use properties of the objects to control their logical state.
+Unlike the canvas package these elements hide the graphical details from the API so that implementation details do not mix with the intent of widget interactions.
+
+Calls to a widget are typically function based rather than properties, when used in this way the UI will automatically update. If you change fields in a widget be sure to call canvas.Refresh(widget) after you are done (this can be more efficient if you want to change many fields in a widget at the same time).
+
 ## fyne/driver
 
 Within the "driver" sub-project is the main rendering code, event handling and operating system specific details such as menu window management, canvas setup and app management. There are two drivers - **gl** (that uses OpenGL through go-gl and glfw) and **efl** (using the [Enlightenment Foundation Libraries](http://enlightenment.org)) (we may look at other [[Drivers]] in the future). The drivers provide modules for various operating systems and driver combinations such as 3D acceleration.
