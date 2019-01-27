@@ -9,11 +9,11 @@ We're currently working hard on the early stage toolkit development. Decisions m
 
 If you want to know more about how to use Fyne, or how it is designed and maintained these articles may be interesting:
 
-| Using Fyne    | API Design       |
-|---------------|------------------|
-|               | [[Architecture]] |
-| [[Packaging]] | [[Geometry]]     |
-| [[Testing]]   | [[Design]]       |
+| Using Fyne         | API Design       |
+|--------------------|------------------|
+| [[Testing]]        | [[Architecture]] |
+| [[CrossCompiling]] | [[Geometry]]     |
+| [[Packaging]]      | [[Design]]       |
 
 Previous topics of discussion, referenced here for curious minds :smile:.
 
