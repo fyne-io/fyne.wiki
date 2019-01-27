@@ -11,9 +11,10 @@ If you want to know more about how to use Fyne, or how it is designed and mainta
 
 | Using Fyne         | API Design       |
 |--------------------|------------------|
-| [[Testing]]        | [[Architecture]] |
-| [[CrossCompiling]] | [[Geometry]]     |
+| [[Compiling]]      | [[Architecture]] |
+| [[Testing]]        | [[Geometry]]     |
 | [[Packaging]]      | [[Design]]       |
+| [[CrossCompiling]] |                  |
 
 Previous topics of discussion, referenced here for curious minds :smile:.
 
