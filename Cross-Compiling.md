@@ -5,7 +5,7 @@ After installing the appropriate compilers you will also need to set the `CC` en
 
 There are many ways to install the required tools - and different tools that can be used. The configuration recommended by the Fyne developers is:
 
-| GOOS | CC | provider | download | notes |
+| GOOS (target) | CC | provider | download | notes |
 |------|----|----------|----------|-------|
 | `darwin`  | `o32-clang` | osxcross | [from github.com](https://github.com/tpoechtrager/osxcross) | You will also need to install the macOS SDK (instructions at the download link) |
 | `windows` | `x86_64-w64-mingw32-gcc` | mingw64 | package manager | For macOS use [homebrew](https://brew.sh) |
