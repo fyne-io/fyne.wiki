@@ -4,16 +4,20 @@ _Make sure that your $GOPATH/bin is in your environment path or this may fail!_
 
 ## .git/hooks/pre-commit
 
-    #!/bin/sh
-    fail_if_err () {
-            eval $2
-            if [[ "$?" -ne 0 ]]; then
-                    echo "FAILED " $1
-                    exit 1
-            fi
-    }
+```bash
+#!/bin/sh
+fail_if_err () {
+        eval $2
+        if [[ "$?" -ne 0 ]]; then
+                echo "FAILED " $1
+                exit 1
+        fi
+}
 
-    fail_if_err "FORMAT" "gofmt -w -s ."
-    fail_if_err "TEST"   "go test -v -race ./... > /dev/null"
-    fail_if_err "VET"    "go vet ./..."
-    fail_if_err "LINT"   "golint -set_exit_status \$(go list ./...)"
+NO_VENDOR=$(find . -iname '*.go' -type f | grep -v /vendor/)
+
+fail_if_err "FORMAT" "gofmt -w -s $NO_VENDOR"
+fail_if_err "TEST"   "go test -v -race ./... > /dev/null"
+fail_if_err "VET"    "go vet ./..."
+fail_if_err "LINT"   "golint -set_exit_status \$(go list ./...)"
+```
