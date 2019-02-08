@@ -51,7 +51,10 @@ Each (class of) driver may choose to provide specific access to lower level devi
 Using these APIs will mean that the drivers must be available at compile time.
 Also be careful to check that the current driver is of the type you expect -
 callbacks may not fire in the way you expect if a different driver is loaded.
-For example requiring a MouseDown callback will never call when a mobile driver is loaded.
+For example relying on a MouseDown callback may not work when a mobile driver is loaded.
+
+Drivers are also able to extend the information passed to the higher level events.
+The PointerEvent passed to Tapped() could be enhanced to include a KeyModifier field by the desktop driver.
 
 ### Desktop
 
