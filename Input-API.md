@@ -39,11 +39,12 @@ An invisible one has a Name - that can be compared to a list of key names like K
 
 Callbacks that the API user can set should begin with "On" and then the verb - derived from the list above.
 
-| Widget | Callback | Notes |
-|--------|----------|-------|
-| Button | OnTap    | When a Tap event is called on the button |
-| Check  | OnChange | The widget handles interactions, mouse or keyboard, and this is a value changing |
-| Form   | OnCancel | Called when a form is cancelled - this could be due to cancel being clicked, Escape key pressed etc |
+| Widget | Callback    | Notes |
+|--------|-------------|-------|
+| Button | OnTapped    | When a button has been tapped in any manner (mouse, keyboard, test) |
+| Check  | OnChanged   | The widget handles interactions, mouse or keyboard, and this event shows a state change |
+| Entry  | OnTyped     | When text has been written to an entry widget causing the content to be altered |
+| Form   | OnCancelled | Called when a form is cancelled - this could be due to cancel being clicked, Escape key pressed etc |
 
 ## Driver specifics (Future)
 
