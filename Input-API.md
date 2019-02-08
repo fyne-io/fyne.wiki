@@ -14,7 +14,7 @@ It has a Position parameter so that calculations can be made based on the locati
 | Function | Desktop | Mobile example | Fields |
 |----------|---------|----------------|--------|
 | Tapped   | left mouse click | single finger tap | n/a |
-|?AltTapped| right mouse click | single finger long tap | n/a |
+| TappedSecondary | right mouse click | single finger long tap | n/a |
 | Scrolled | scroll wheel | finger tap and drag | X/Y delta |
 | Zoomed   | CTRL + scroll wheel | two finger "pinch" | zoom delta |
 
@@ -29,7 +29,7 @@ An invisible one has a Name - that can be compared to a list of key names like K
 | Typed    | c       | c key     | c virtual key   |
 |          | D       | Shift + d | D virtual upper |
 |          | %       | Shift + 5 | % symbol picker |
-|?Control  | Escape  | Esc key   | n/a             |
+| Keyed    | Escape  | Esc key   | n/a             |
 |          | Up      | Up key    | up virtual key / keyboard swipe up |
 |          | Delete  | Del key   | del virtual key |
 | Shortcut | Copy    | Ctrl + c  | Double tap and selecting from popup |
