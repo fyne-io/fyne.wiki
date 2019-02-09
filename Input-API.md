@@ -20,20 +20,21 @@ It has a Position parameter so that calculations can be made based on the locati
 
 ### Key input
 
-Key input is split into two types - text (visible) and key (control keys).
-A visible input has a String property that can be printed or appended.
-An invisible one has a Name - that can be compared to a list of key names like KeyReturn or ShortcutCopy.
+Key input is split into three types - text (visible), key (control keys) and shortcut (combination).
+A visible input is presented as a `rune` that can be printed or appended.
+An invisible one has a Name property that can be compared to a list of key names like KeyReturn.
+Shortcut is called when Fyne recognised a particular combination of actions that result in a shortcut.
 
-| Function | Example | Desktop   | Mobile example  |
-|----------|---------|-----------|-----------------|
-| Typed    | c       | c key     | c virtual key   |
-|          | D       | Shift + d | D virtual upper |
-|          | %       | Shift + 5 | % symbol picker |
-| Keyed    | Escape  | Esc key   | n/a             |
-|          | Up      | Up key    | up virtual key / keyboard swipe up |
-|          | Delete  | Del key   | del virtual key |
-| Shortcut | Copy    | Ctrl + c  | Double tap and selecting from popup |
-|          | Undo    | Ctrl + z  | Shake           |
+| Function   | Example | Desktop   | Mobile example  |
+|------------|---------|-----------|-----------------|
+| TypedRune  | c       | c key     | c virtual key   |
+|            | D       | Shift + d | D virtual upper |
+|            | %       | Shift + 5 | % symbol picker |
+| TypedKeyed | Escape  | Esc key   | n/a             |
+|            | Up      | Up key    | up virtual key / keyboard swipe up |
+|            | Delete  | Del key   | del virtual key |
+| Shortcut   | Copy    | Ctrl + c  | Double tap and selecting from popup |
+|            | Undo    | Ctrl + z  | Shake           |
 
 ## Widget callbacks
 
