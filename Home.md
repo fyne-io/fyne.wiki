@@ -16,6 +16,15 @@ If you want to know more about how to use Fyne, or how it is designed and mainta
 | [[Packaging]]       | [[Design]]       |
 | [[Cross Compiling]] |                  |
 
+## Discussions
+
+These documents describe areas that we are currently working to define / explore:
+
+* [[Input API]]
+* [[Settings API]]
+
+## Archive
+
 Previous topics of discussion, referenced here for curious minds :smile:.
 
 * [[Layout Algorithm]]
