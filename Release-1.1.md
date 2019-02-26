@@ -6,7 +6,7 @@ This is progressing the "Basic cross-platform UI toolkit" stage of our [[Roadmap
 
 # Features / Issues
 
-The vote for what to include is still open at #139...
+The vote for what to include is still open at [#139](/fyne-io/fyne/issues/139) ...
 
 The content will be agreed as we release 1.0 so we know what to focus on.
 
