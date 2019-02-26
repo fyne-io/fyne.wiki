@@ -6,10 +6,9 @@ This is progressing the "Basic cross-platform UI toolkit" stage of our [[Roadmap
 
 # Features / Issues
 
-Here is some space for people to add what they would like to see in this release...
-The content will be agreed as we release 1.0 so we know what to focus on.
+The vote for what to include is still open at #139...
 
-/polls "Thing 1", "Thing 2", "Thing 3"
+The content will be agreed as we release 1.0 so we know what to focus on.
 
 # Timescale
 
