@@ -10,5 +10,5 @@ TODO
 
 # Timescale
 
-* Feature freeze end Feb 2019
-* Release in March 2019
+* Feature freeze March 8 2019
+* Release is March 17 2019
