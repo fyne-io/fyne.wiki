@@ -20,7 +20,6 @@ If you want to know more about how to use Fyne, or how it is designed and mainta
 
 These documents describe areas that we are currently working to define / explore:
 
-* [[Input API]]
 * [[Settings API]]
 
 ## Archive
@@ -31,5 +30,6 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Language Choice]]
 * Render Provider - replaced by the more complete [[Drivers]] page
 * [[Namespace]]
+* [[Input API]]
 
 There's lots to cover so if there's a topic missing please add!
