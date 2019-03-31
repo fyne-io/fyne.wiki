@@ -11,13 +11,11 @@ We're currently working hard on the early stage toolkit development. Decisions m
 
 If you want to know more about how Fyne is designed and maintained these articles may be interesting:
 
-| Using Fyne          | Toolkit Design   |
-|---------------------|------------------|
-| [[Compiling]]       | [[Architecture]] |
-| [[Widget List]]     | [[Geometry]]     |
-| [[Testing]]         | [[Design]]       |
-| [[Packaging]]       |                  |
-| [[Cross Compiling]] |                  |
+| Toolkit Design   |
+|------------------|
+| [[Architecture]] |
+| [[Geometry]]     |
+| [[Design]]       |
 
 ## Discussions
 
