@@ -1,5 +1,7 @@
 Welcome to the fyne wiki!
 
+> This documentation is about the architecture of the Fyne platform and how to contribute. If you want to learn how to build apps using Fyne please head to our [developer documentation](https://fyne.io/develop/).
+
 We're currently working hard on the early stage toolkit development. Decisions made along the way are documented here along with other ongoing discussions - feel free to contribute on any of the topics or add new ideas.
 
 * [[Vision]]
@@ -7,9 +9,9 @@ We're currently working hard on the early stage toolkit development. Decisions m
 * [[Performance]]
 * [[Simplicity]]
 
-If you want to know more about how to use Fyne, or how it is designed and maintained these articles may be interesting:
+If you want to know more about how Fyne is designed and maintained these articles may be interesting:
 
-| Using Fyne          | API Design       |
+| Using Fyne          | Toolkit Design   |
 |---------------------|------------------|
 | [[Compiling]]       | [[Architecture]] |
 | [[Widget List]]     | [[Geometry]]     |
