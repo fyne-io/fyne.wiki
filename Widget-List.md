@@ -1,1 +1,1 @@
-Moved to (Fyne website)[https://fyne.io//develop/widgets.html]
+Moved to [Fyne website](https://fyne.io//develop/widgets.html)
