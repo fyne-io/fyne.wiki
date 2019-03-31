@@ -1,1 +1,1 @@
-Moved to (Fyne website)[https://fyne.io//develop/compiling.html]
+Moved to [Fyne website](https://fyne.io//develop/compiling.html)
