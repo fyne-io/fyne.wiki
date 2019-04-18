@@ -80,6 +80,8 @@ This provides the additional benefit that for simple extension of existing widge
 ```go
 type clickableIcon struct {
     widget.Icon
+
+    OnTapped func() `json:"-"`
 }
 
 func (c *clickableIcon) Tapped() {
