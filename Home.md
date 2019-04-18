@@ -22,6 +22,7 @@ If you want to know more about how Fyne is designed and maintained these article
 These documents describe areas that we are currently working to define / explore:
 
 * [[Settings API]]
+* [[Simplify widget creation]]
 
 ## Archive
 
