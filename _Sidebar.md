@@ -19,3 +19,7 @@ Platform details
 * [[Geometry]]
 * [[Layout Algorithm]]
 * [[Drivers]]
+
+Simple examples
+
+* [[appEntry]] An application with data entry
