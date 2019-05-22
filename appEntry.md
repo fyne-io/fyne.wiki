@@ -1,7 +1,7 @@
 On this page, I will make an application that has entry fields.
 I will explain with comments inside, what it does.
 
-```
+```go
 func main() {
 	// create a new application
 	a := app.New()
