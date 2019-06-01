@@ -1,4 +1,4 @@
-The Fyne project has significant ambitions which will take a long time to realise. To help any potential contributions we have set out this roadmap (which we'd love feedback on). The project is grouped into the main projects involved, each of which which will be split into multiple milestones as they progress.
+The Fyne project has significant ambitions which will take a long time to realise. To help any potential contributions we have set out this roadmap (which we'd love feedback on). The vision is grouped into the main projects involved, each of which which will be split into multiple milestones as they progress.
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
@@ -10,13 +10,13 @@ The aim of this phase is to get a full UI toolkit ready for 3rd party developers
 * Lower level canvas manipulation - exposing drawing primitives through a separate namespace for greater control
 * Themes (light and dark) produced following [Material Design](https://material.io)
 * A complete Development environment - IDE, tooling etc standardised for trivial setup
-* [Bootstrap](https://github.com/fyne-io/bootstrap) scripts or apps to ensure any system is ready for Fyne development / runtime
+* Bootstrap documentation or apps to ensure any system is ready for Fyne development / runtime
 
 # Full featured application framework
 
 This phase provides all the APIs and tools that make it possible to deliver rich, smart UI applications that integrate with all of our [[supported platforms]].
 
-* Higher level interaction and workflow definitions - navigation, toolbars, notifications etc
+* Higher level interaction and workflow definitions - navigation, app scaffold, notifications etc
 * Web-service integration for working with cloud services etc
 * Multimedia integration
 * Interoperability with other applications or UI providers (file pickers, document viewers etc)
