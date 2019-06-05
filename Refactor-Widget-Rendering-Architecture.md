@@ -44,7 +44,7 @@ Yes, this `widget.Renderer()` usage with casts is awkward.
 
 The example above does not work because many implemented methods of the `fyne.Widget` interface use `widget.Renderer` to do something with the renderer. But the inherited methods use the wrong renderer (the one of the base object instead of the derived object's renderer).
 
-The result is utter crap.
+The result is unexpected and broken rendering.
 
 The separation of widget and renderer is a good approach to separate the behaviour of a widget (what is part of the widget, what happens on user input, is it scrollable etc.) from the presenting logic (compute size requirements, doing the layout). But this approach is not implemented consistently enough.
 
