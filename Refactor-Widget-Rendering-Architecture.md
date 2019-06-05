@@ -52,7 +52,7 @@ That's why I propose to separate widgets and renderers more strict and to change
 
 ## How?
 
-The `widget.Renderer()` method (and the whole renderer cache) has to leave the `widget` package. I have ideas that make these superfluous but for the first step they could move to the `driver` package (where `driver.renderer()` would be unexported) because the driver should trigger the layout. Thus the widgets loose the possibility to talk to their renderers.
+The `widget.Renderer()` method (and the whole renderer cache) has to leave the `widget` package. I have ideas that make these superfluous but for the first step they could move to the `driver` package (where `driver.renderer()` would be unexported) because the driver should trigger the layout. Thus the widgets lose the possibility to talk to their renderers.
 
 ## Further Ideas
 
