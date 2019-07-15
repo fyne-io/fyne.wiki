@@ -84,11 +84,11 @@ type clickableIcon struct {
     widget.Icon
 }
 
-func (c *clickableIcon) Tapped(_ fyne.*PointEvent) {
+func (c *clickableIcon) Tapped(_ *fyne.PointEvent) {
     // handle tapped
 }
 
-func (c *clickableIcon) TappedSecondary(_ fyne.*PointEvent) {
+func (c *clickableIcon) TappedSecondary(_ *fyne.PointEvent) {
     // handle secondary tapped (right click)
 }
 ```
