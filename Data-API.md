@@ -2,44 +2,44 @@ The objective of this page is to define a Data API that could be used by all wid
 
 The Table widget has not been designed / implemented yet, but some discussion have been done with regard to the Select widget and are summarized in the next sections.
 
-# Introducing the Datable interface
+# Introducing the DataItem and DataSource interfaces
 
-The Datable interface that embeds the `fmt.Stringer` interface should allow to handle complex types and at the same time allow to use the `String` method to handle labels.
+The DataItem interface that embeds the `fmt.Stringer` interface should allow to handle complex types and at the same time allow to use the `String` method to handle labels.
 
 ```go
-type Datable interface{
+type DataItem interface {
   String() string
 }
 ```
 
-## The data type and helpers
-
-A `data` type should be added for internal usage along with some helpers functions that allow the creation of `data` from other types.
+The DataSource interface defines an interface that returns multiple `DataItem`s you can consider it like
+`[]DataItem` except that it can support lazy loading and advanced features like paging.
 
 ```go
-package widget
-
-type data struct {
-	value string
+type DataSource interface {
+  Count() int
+  Get(int) DataItem
 }
+```
 
-func (d *data) String() string {
-	return d.value
-}
+Future extensions such as PagedDataSource may be added in the future.
 
-func newDataFromSlice(s []string) []Datable {
-	d := []data{}
-	for _, v := range s {
-		data = append(d, data{value: v})
-	}
-	return data
-}
+## DataSource helpers
+
+We can add helper functions such as the creation of a data from string or data source from a slice.
+
+```go
+func NewDataItem(Stringer) DataItem
+func NewDataItemFromString(string) DataItem
+
+func NewDataSourceFromSlice([]Stringer) DataSource
+func NewDataSourceFromStrings([]string) DataSource
 ```
 
 # Impact on existing widgets
 
-The introduction of the Datable interface will **break** the current API for the Radio and Checkbox widgets.
-The BC is related to the type changes for the `Selected`, `Options` and `OnChanged` fields.
+The introduction of the DataItem and DatSource interfaces will **break** the current API for the Radio and Checkbox widgets.
+The break is related to the type changes for the `Selected`, `Options` and `OnChanged` fields.
 
 ## Example implementation for the Select widget
 
@@ -50,26 +50,15 @@ import "fmt"
 
 type Select struct {
 	baseWidget
-	Selected Datable
-	Options  []Datable
+	Selected DataItem
+	Options  DataSource
 
-	OnChanged func(Datable) `json:"-"`
+	OnChanged func(DataItem) `json:"-"`
 	hovered   bool
 	popover   *PopOver
 }
 
-func NewSelect(options []string, changed func(string)) *Select {
-	data := newDataFromSlice(options)
-	dataChanged := func(s fmt.Stringer) {
-		changed(s.String())
-	}
-	combo := &Select{baseWidget{}, nil, data, dataChanged, false, nil}
-
-	Renderer(combo).Layout(combo.MinSize())
-	return combo
-}
-
-func NewSelectWithData(options []Datable, changed func(Datable)) *Select {
+func NewSelect(options DataSource, changed func(DataItem)) *Select {
 	combo := &Select{baseWidget{}, nil, options, changed, false, nil}
 
 	Renderer(combo).Layout(combo.MinSize())
