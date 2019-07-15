@@ -2,13 +2,23 @@ The objective of this page is to define a Data API that could be used by all wid
 
 The Table widget has not been designed / implemented yet, but some discussion have been done with regard to the Select widget and are summarized in the next sections.
 
-# Introducing the DataItem and DataSource interfaces
+# Introducing the DataItem, DataMap and DataSource interfaces
 
 The DataItem interface that embeds the `fmt.Stringer` interface should allow to handle complex types and at the same time allow to use the `String` method to handle labels.
 
 ```go
 type DataItem interface {
   String() string
+}
+```
+
+The DataMap interface is like a DataItem except that it has many items each with a name.
+It extends DataItem so that anything returning an item can also return a map
+
+```go
+type DataMap interface {
+  DataItem
+  Get(string) DataItem
 }
 ```
 
@@ -22,6 +32,8 @@ type DataSource interface {
 }
 ```
 
+The `Get(int)` from `DataSource` could also return a `DataMap`, if the widget you have built expects it.
+
 Future extensions such as PagedDataSource may be added in the future.
 
 ## DataSource helpers
@@ -29,10 +41,12 @@ Future extensions such as PagedDataSource may be added in the future.
 We can add helper functions such as the creation of a data from string or data source from a slice.
 
 ```go
-func NewDataItem(Stringer) DataItem
-func NewDataItemFromString(string) DataItem
+func NewDataItem(Stringer) DataItem {}
+func NewDataItemFromString(string) DataItem {}
 
-func NewDataSourceFromSlice([]Stringer) DataSource
+func NewDataMapFromMap([string]DataItem) DataMap {}
+
+func NewDataSourceFromSlice([]DataItem) DataSource
 func NewDataSourceFromStrings([]string) DataSource
 ```
 
