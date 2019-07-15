@@ -53,7 +53,7 @@ The correct location to cache documents or assets that you don't want to keep in
 
 Create a new cache entry with specified name and content.
 
-## Load
+## Load
 
 Get the content of a named cache entry.
 
