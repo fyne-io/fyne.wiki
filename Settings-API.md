@@ -2,6 +2,14 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
+### App.UniqueID
+
+For the sections below about app storage we will require a *App.UniqueID* which
+will have to be set through a new constructor or directly on the app instance.
+Global settings can function without this addition. This could be added without 
+breaking the existing API and helpful errors can indicate when storage functions
+are used without an appropriate identifier set.
+
 # App.Preferences
 
 A key value store of preferences for an application.
