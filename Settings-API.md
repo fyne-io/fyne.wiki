@@ -69,6 +69,12 @@ Get the content of a named cache entry.
 
 Clear the content of a named cache entry.
 
+---
+
+*Merged for 1.2*
+
+The items in this section have been implemented
+
 # fyne.Settings
 
 The settings API for fyne provides information about global values. These can be configured by the user of a system.
