@@ -1,9 +1,9 @@
 As Fyne continues to mature and become fully cross-platform, an App Store where users can install Fyne based applications makes sense.  We can keep a list of applications on fyne.io stomewhere and store information about the applications in an XML or JSON or similar.  The format would look something like:
 
 `<AppName>
-   <path to github repo />   
-   <optional git tag for release - if no tag then master is used />   
- </AppName>`
+   <path to github repo />  
+   <optional git tag for release - if no tag then master is used />  
+</AppName>`
 
 The UI for the app store could then list the apps and populate icons/screenshots/details based off each apps README in the repo in order to present the apps in the store.
 
