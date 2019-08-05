@@ -24,6 +24,7 @@ These documents describe areas that we are currently working to define / explore
 * [[Settings API]]
 * [[Simplify widget creation]]
 * [[Data API]]
+* [[Fyne App Store Proposal]]
 
 ## Archive
 
