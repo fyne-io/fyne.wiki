@@ -12,21 +12,30 @@ are used without an appropriate identifier set.
 
 # App.Preferences
 
-A key value store of preferences for an application.
+A key value store of primitive preferences for an application. All basic types can be stored with simple typed APIs.
 
-## Get(key):value
+## GetString(key string):string
+
+Access a user configuration string that was stored previously.
+
+## SetString(key string, value string)
+
+Allows an application to store a user configuration string for later access.
+
+## Additional types to add...
+
+Additional typed versions (like **GetFloat** or **SetBool**) should be added to avoid conversions.
+
+## Interface and complex types (to be discussed)
+
+We should support complex types as well - the underlying struct must support JSON marshalling - exported types will be persisted and the Go language tags for json can be used to configure how it is stored.
+
+### Get(key string):interface{}
 
 Access a user configuration that was stored previously.
 
-## Set(key, value)
+### Set(key string, value interface{})
 
-Allows an application to store a user configuration for later access.
-
-## Additional methods to follow...
-
-Typed versions (like **GetFloat** or **SetBool**) could improve the API.
-
-We should support complex types as well - see JSON or XML marshalling for potential inspiration.
 
 # App.SecurePreferences
 
