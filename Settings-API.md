@@ -30,12 +30,13 @@ Additional typed versions (like **GetFloat** or **SetBool**) should be added to 
 
 We should support complex types as well - the underlying struct must support JSON marshalling - exported types will be persisted and the Go language tags for json can be used to configure how it is stored.
 
-### Get(key string):interface{}
+### Get(key string, value interface{})
 
-Access a user configuration that was stored previously.
+Access a complex type that was stored previously - the developer must pass in the struct to be filled.
 
 ### Set(key string, value interface{})
 
+Store a complex type, any struct with exported values can be persisted in this manner. It will use the builtin JSON encoding to store the values.
 
 # App.SecurePreferences
 
