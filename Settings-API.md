@@ -2,29 +2,9 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
-### App.UniqueID
-
-For the sections below about app storage we will require a *App.UniqueID* which
-will have to be set through a new constructor or directly on the app instance.
-Global settings can function without this addition. This could be added without 
-breaking the existing API and helpful errors can indicate when storage functions
-are used without an appropriate identifier set.
-
 # App.Preferences
 
-A key value store of primitive preferences for an application. All basic types can be stored with simple typed APIs.
-
-## GetString(key string):string
-
-Access a user configuration string that was stored previously.
-
-## SetString(key string, value string)
-
-Allows an application to store a user configuration string for later access.
-
-## Additional types to add...
-
-Additional typed versions (like **GetFloat** or **SetBool**) should be added to avoid conversions.
+The following items are proposed as additions to the existing Preferences API.
 
 ## Interface and complex types (to be discussed)
 
@@ -100,3 +80,27 @@ It can also be set by the application if the developer wants to use a custom the
 ## AddChangeListener
 
 An application can listen to changes in global settings. This will occur if a user changes their settings like by using the fyne_settings helper.
+
+# App.UniqueID
+
+For the sections below about app storage we will require a *App.UniqueID* which
+will have to be set through a new constructor or directly on the app instance.
+Global settings can function without this addition. This could be added without 
+breaking the existing API and helpful errors can indicate when storage functions
+are used without an appropriate identifier set.
+
+# App.Preferences
+
+A key value store of primitive preferences for an application. All basic types can be stored with simple typed APIs.
+
+## GetString(key string):string
+
+Access a user configuration string that was stored previously.
+
+## SetString(key string, value string)
+
+Allows an application to store a user configuration string for later access.
+
+## Additional types to add...
+
+Additional typed versions (like **GetFloat** or **SetBool**) should be added to avoid conversions.
