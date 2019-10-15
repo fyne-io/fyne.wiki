@@ -1,5 +1,5 @@
-The 1.2 release of Fyne is a big improvement and requires a lot of work to be completed.
-To get there before FyneConf we need to coordinate efforts and leave lots of time for testing and input from the community. This page will help to coordinate the activities to maximise the chances of managing the task ahead.
+The [1.2](/fyne-io/fyne/milestone/3) release of Fyne is a big improvement and requires a lot of work to be completed.
+To get there before [FyneConf](https://conf.fyne.io) we need to coordinate efforts and leave lots of time for testing and input from the community. This page will help to coordinate the activities to maximise the chances of managing the task ahead.
 
 There are 3 main areas of work for this release - mobile support ([#65](../issues/65)), a new [[Data API]] and more streamlined API for custom widgets ([[Simplify widget creation]]). We will group these areas into deliverables over the next 2 months to focus development. The plan, as it stands is:
 
