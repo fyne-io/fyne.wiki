@@ -5,7 +5,7 @@ There are 3 main areas of work for this release - mobile support ([#65](../issue
 
 | Week ending | Focus | Tickets |
 |-------------|-------|---------|
-| Oct 18 | Mobile multiple windows, menu and keyboard | [#65](../issues/65) [#415](../issues/415) [#413](../issues/413) |
+| Oct 18 | Mobile ~~multiple windows~~, menu and keyboard | ~~[#65](../issues/65)~~ [#415](../issues/415) [#413](../issues/413) |
 | Oct 25 | Mobile feature complete with build tools | [#414](../issues/414) [#417](../issues/417) [#472](../issues/472) |
 | Nov 1  | Base widget implementation | [[Simplify widget creation]] [#324](../issues/324) |
 | Nov 8  | Scroller improvements | [#132](../issues/132) [#378](../issues/378) |
