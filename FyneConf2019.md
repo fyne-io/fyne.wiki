@@ -12,8 +12,7 @@ Online
 
 | Start (UTC) | End (UTC) | Speaker | Title |
 |:---:|:---:|:---|:---|
-| 12:00 | 12:15 | Andy W | Welcome |
-| 12:15 | 12:50 | Andy W | Vision and project outline |
+| 12:00 | 12:50 | Andy W | Welcome, Vision and project outline |
 | 13:00 | 13:50 | Steve O'C | Fun and games with the Fyne toolkit |
 | 12:50 | 14:10 | | *Break* |
 | 14:10 | 15:00 | Stephen H | Fyne desktop, current and future |
