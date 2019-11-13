@@ -10,13 +10,15 @@ Online
 
 # Schedule
 
-| Start | Title |
-|---|---|
-| 1200 UTC | Welcome, Vision and project outline |
-| 1300 UTC | Fun and games with the Fyne toolkit |
-| 1400 UTC | Fyne desktop, current and future |
-| 1500 UTC | 1.2 release, roadmap and the future |
-| 1600 UTC | Q&A with the Fyne team |
+| Start (UTC) | End (UTC) | Speaker | Title |
+|:---:|:---:|:---|:---|
+| 12:00 | 12:15 | Andy W | Welcome |
+| 12:15 | 12:50 | Andy W | Vision and project outline |
+| 13:00 | 13:50 | Steve O'C | Fun and games with the Fyne toolkit |
+| 12:50 | 14:10 | | *Break* |
+| 14:10 | 15:00 | Stephen H | Fyne desktop, current and future |
+| 15:00 | 15:50 | Andy W | 1.2 release, roadmap and the future |
+| 16:00 | 16:30 | Fyne Team | Q&A with the Fyne team (Submit questions on [Twitter](https://twitter.com/fyne_io)) |
 
 # Links
 
