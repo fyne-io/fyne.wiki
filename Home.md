@@ -26,9 +26,7 @@ If you want to know more about how Fyne is designed and maintained these article
 These documents describe areas that we are currently working to define / explore:
 
 * [[Settings API]]
-* [[Simplify widget creation]]
 * [[Data API]]
-* [[Fyne App Store Proposal]]
 
 ## Archive
 
@@ -39,5 +37,7 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * Render Provider - replaced by the more complete [[Drivers]] page
 * [[Namespace]]
 * [[Input API]]
+* [[Simplify widget creation]]
+* [[Fyne App Store Proposal]]
 
 There's lots to cover so if there's a topic missing please add!
