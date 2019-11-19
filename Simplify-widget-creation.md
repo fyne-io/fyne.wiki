@@ -1,3 +1,7 @@
+> This has now been implemented with the only change that `SetWidget` has been named `ExtendBaseWidget` and
+> it is called from within `CreateRenderer` in case a struct is used to create a widget instead of it's 
+> constructing function.
+
 In an effort to reduce the code required for a simple widget it is suggested that any new widget must inherit a widget class. Those looking to make minor changes or add interactivity could extend a simple widget, such as `widget.Icon` or `widget.Label`. For any other widget they would extend a new `widget.BaseWidget` which is outlined further down this document.
 
 BaseWidget could also manage the caching of renderers to avoid race conditions around the render cache in a driver.
