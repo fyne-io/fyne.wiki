@@ -14,10 +14,10 @@ fail_if_err () {
         fi
 }
 
-NO_VENDOR=$(find . -iname '*.go' -type f | grep -v /vendor/)
+NO_VENDOR=$(find . -iname '*.go' -type f | grep -v /vendor/ | grep -v /cmd/fyne/internal/mobile)
 
 fail_if_err "FORMAT" "gofmt -w -s $NO_VENDOR"
-fail_if_err "TEST"   "go test -v ./... > /dev/null"
+fail_if_err "TEST"   "go test -v -race ./... > /dev/null"
 fail_if_err "VET"    "go vet ./..."
-fail_if_err "LINT"   "golint -set_exit_status \$(go list ./...)"
+fail_if_err "LINT"   "golint -set_exit_status \$(go list ./... | grep -v /cmd/fyne/internal/mobile)"
 ```
