@@ -2,6 +2,55 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
+# fyne.File
+
+To support managing documents and files across multiple platforms we cannot simply pass around file paths for the generic `io` handling. On some platforms files use a URI instead of path. Some platforms also require that we call privileged API to read the data, so we should wrap them and handle this automatically.
+
+```go
+type File interface {
+    Open()     (io.ReadCloser, error)
+    Save()     (io.WriteCloser, error)
+    ReadOnly() bool
+    URI()      string
+}
+```
+
+Usage of the streams from `Open()` and `Save()` will handle permissions etc automatically but must be Close()d after use.
+
+The `fyne.File` type will be returned by the new file dialogs (`dialog.ShowOpenFile()` and `dialog.ShowSaveFile()`). In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this we add the following function:
+
+'''go
+func FileFromURI(uri `string`) `File`
+'''
+
+In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
+
+# App.Documents 
+
+A place where an application can store user documents - within the standard user documents directory.
+This will usually be a simple filesystem abstraction but may vary across different platforms.
+
+## Create(name `string`) (`fyne.File`, `error`)
+
+Create a new (empty) document with a simple string identifier (like filename).
+The document must not exist with this name when calling - an error will be thrown if one exists.
+
+## Open(name `string`) (`fyne.File`, `error`)
+
+Open an existing document from its identifier. Will error if the document does not exist.
+
+## Remove(name `string`) `error`
+
+Delete a named document from the storage.
+
+## List() []fyne.File
+
+Return a list of available documents for the given application.
+
+---
+> # After 1.3?
+---
+
 # App.Preferences
 
 The following items are proposed as additions to the existing Preferences API.
@@ -22,27 +71,6 @@ Store a complex type, any struct with exported values can be persisted in this m
 
 A proposed extension would allow encrypted storage of application secret preferences.
 
-# App.Documents 
-
-A place where an application can store user documents - within the standard user documents directory.
-This will usually be a simple filesystem abstraction but may vary across different platforms.
-
-## Create
-
-Create a new (empty) document with a simple string identifier (like filename).
-
-## Load
-
-Load an existing document from it's identifier. Will error if the document does not exist.
-
-## Remove
-
-Delete a named document from the storage.
-
-## List
-
-Return a list of available documents for the given application.
-
 # App.Cache
 
 The correct location to cache documents or assets that you don't want to keep in memory.
@@ -60,8 +88,8 @@ Get the content of a named cache entry.
 Clear the content of a named cache entry.
 
 ---
-
-*Merged for 1.2*
+> # Released in 1.2
+---
 
 The items in this section have been implemented
 
