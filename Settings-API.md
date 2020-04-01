@@ -11,6 +11,7 @@ type File interface {
     Open()     (io.ReadCloser, error)
     Save()     (io.WriteCloser, error)
     ReadOnly() bool
+    Name()     string
     URI()      string
 }
 ```
