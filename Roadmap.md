@@ -22,13 +22,4 @@ This phase provides all the APIs and tools that make it possible to deliver rich
 * Interoperability with other applications or UI providers (file pickers, document viewers etc)
 * Payment integration
 
-# Complete, beautiful desktop environment
-
-The culmination of Fyne's ambition, a fully open source [desktop](https://github.com/fyne-io/desktop) environment to rival the most polished commercial systems.
-
-* Window management and virtual desktops
-* Plugins / modules for desktop widgets and accessories
-* Delivered as an ISO liveCD or bootstrap UI for existing systems
-* Application discovery and management through a central website / app interface
-
 Contributions are not limited to progressing through this list in order, but we wish to be able to focus on the [next milestone](https://github.com/fyne-io/fyne/milestones) each time a release approaches so that a quality experience is always maintained for our users.
