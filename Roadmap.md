@@ -4,6 +4,15 @@ The Fyne project has significant ambitions which will take a long time to realis
 
 We aim for quarterly feature releases with two or three headline enhancements. Between feature releases we expect that smaller improvements and bug fixes will be packaged each month, depending on urgency or amount of changes to release.
 
+Upcoming releases:
+
+| **#** | **Date** | **Content** |
+| ----- | -------- | ----------- |
+| 1.2.4 | 13 April | Mobile fixes for screen size, preferences storage and bug fixes for packaging and window management |
+| 1.3   | 4 May    | File dialogs, notifications, markdown preview |
+| 2.0   | TBC July | Data binding, animations, drag and drop |
+| 3.0   | -        | Multimedia, UI designer, Localisation |
+
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
 # Projects
