@@ -9,7 +9,7 @@ Upcoming releases:
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | 1.2.4 | 13 April | Mobile fixes for screen size, preferences storage and bug fixes for packaging and window management |
-| 1.3   | 4 May    | File dialogs, notifications, markdown preview |
+| 1.3   | 4 May    | File dialogs, notifications, many new widgets |
 | 2.0   | TBC July | Data binding, animations, drag and drop |
 | 3.0   | -        | Multimedia, UI designer, Localisation |
 
