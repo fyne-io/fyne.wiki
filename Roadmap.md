@@ -9,9 +9,9 @@ Upcoming releases:
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | 1.2.4 | 13 April | Mobile fixes for screen size, preferences storage and bug fixes for packaging and window management |
-| 1.3   | 4 May    | File dialogs, notifications, many new widgets |
-| 2.0   | TBC July | Data binding, animations, drag and drop |
-| 3.0   | -        | Multimedia, UI designer, Localisation |
+| [1.3](https://github.com/fyne-io/fyne/milestone/7)   | 4 May    | File dialogs, notifications, many new widgets |
+| [2.0](https://github.com/fyne-io/fyne/milestone/6)   | TBC July | Data binding, animations, drag and drop |
+| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | -        | Multimedia, UI designer, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
