@@ -23,10 +23,10 @@ Usage of the reader and writer streams will handle permissions etc automatically
 
 In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this the developer will use the file identifier (from previously calling `FileReader.URI()`), and then pass that to the following function:
 
-'''go
-func OpenFileFromURI(uri string) FileReader
-func SaveFileFromURI(uri string) FileWriter
-'''
+```go
+func OpenFileFromURI(uri string) (FileReader, error)
+func SaveFileFromURI(uri string) (FileWriter, error)
+```
 
 In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
 
