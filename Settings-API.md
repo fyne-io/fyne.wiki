@@ -7,21 +7,25 @@ settings). Also some things can be set by environment variables to override sett
 To support managing documents and files across multiple platforms we cannot simply pass around file paths for the generic `io` handling. On some platforms files use a URI instead of path. Some platforms also require that we call privileged API to read the data, so we should wrap them and handle this automatically.
 
 ```go
-type File interface {
-    Open()     (io.ReadCloser, error)
-    Save()     (io.WriteCloser, error)
-    ReadOnly() bool
+type FileReader interface {
+    io.ReadCloser
     Name()     string
     URI()      string
 }
+
+type FileWriter interface {
+    io.WriteCloser
+}
 ```
 
-Usage of the streams from `Open()` and `Save()` will handle permissions etc automatically but must be Close()d after use.
+The `fyne.FileReader` type will be returned by the `dialog.ShowOpenFile()` callback and the `file.FileWriter` will be returned by the callback of `dialog.ShowSaveFile()`.
+Usage of the reader and writer streams will handle permissions etc automatically but **must** be Close()d after use.
 
-The `fyne.File` type will be returned by the new file dialogs (`dialog.ShowOpenFile()` and `dialog.ShowSaveFile()`). In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this we add the following function:
+In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this the developer will use the file identifier (from previously calling `FileReader.URI()`), and then pass that to the following function:
 
 '''go
-func FileFromURI(uri `string`) `File`
+func OpenFileFromURI(uri string) FileReader
+func SaveFileFromURI(uri string) FileWriter
 '''
 
 In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
@@ -31,22 +35,22 @@ In addition the documents section described below will use this type so that the
 A place where an application can store user documents - within the standard user documents directory.
 This will usually be a simple filesystem abstraction but may vary across different platforms.
 
-## Create(name `string`) (`fyne.File`, `error`)
+## Create(name string) (fyne.FileReader, error)
 
 Create a new (empty) document with a simple string identifier (like filename).
 The document must not exist with this name when calling - an error will be thrown if one exists.
 
-## Open(name `string`) (`fyne.File`, `error`)
+## Open(name string) (fyne.FileReader, error)
 
 Open an existing document from its identifier. Will error if the document does not exist.
 
-## Remove(name `string`) `error`
+## Remove(name string) error
 
 Delete a named document from the storage.
 
-## List() []fyne.File
+## List() []string
 
-Return a list of available documents for the given application.
+Return a list of available document names for the given application.
 
 ---
 > # After 1.3?
