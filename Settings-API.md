@@ -25,7 +25,7 @@ In addition to this a developer may wish to re-open an existing file reference (
 
 ```go
 func OpenFileFromURI(uri string) (FileReader, error)
-func SaveFileFromURI(uri string) (FileWriter, error)
+func SaveFileToURI(uri string) (FileWriter, error)
 ```
 
 In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
