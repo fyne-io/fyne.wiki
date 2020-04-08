@@ -35,7 +35,7 @@ In addition the documents section described below will use this type so that the
 A place where an application can store user documents - within the standard user documents directory.
 This will usually be a simple filesystem abstraction but may vary across different platforms.
 
-## Create(name string) (fyne.FileReader, error)
+## Create(name string) (fyne.FileWriter, error)
 
 Create a new (empty) document with a simple string identifier (like filename).
 The document must not exist with this name when calling - an error will be thrown if one exists.
@@ -43,6 +43,10 @@ The document must not exist with this name when calling - an error will be throw
 ## Open(name string) (fyne.FileReader, error)
 
 Open an existing document from its identifier. Will error if the document does not exist.
+
+## Save(name string) (fyne.FileWriter, error)
+
+Save to an existing document from its identifier. Will error if the document does not exist.
 
 ## Remove(name string) error
 
