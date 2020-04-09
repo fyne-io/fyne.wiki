@@ -5,9 +5,6 @@ The list of platforms supported will grow over time, but our core offering suppo
 * Linux (X11)
 * Linux on Raspberry Pi (3+)
 * BSD (X11)
-
-The support for mobile platforms is complete with the exception of integration with system clipboard:
-
 * iOS (1.7+)
 * Android (4+)
 
