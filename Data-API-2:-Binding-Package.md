@@ -107,4 +107,17 @@ func (b *Map) Set(string, Binding)
 
 # Impact on existing widgets
 
-The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
+The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, Radio has BindOptions(List) and BindSelected(String), ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
+
+## Example
+
+This example demonstrates how to bind an Entry to a Label so that the Label displays the number of characters in the Entry.
+
+```go
+text := binding.NewString("")
+entry := widget.NewEntry().BindText(text)
+label := widget.NewLabel("0")
+text.AddStringListener(func(s string) {
+	label.SetText(strconv.Itoa(len(s)))
+})
+```
