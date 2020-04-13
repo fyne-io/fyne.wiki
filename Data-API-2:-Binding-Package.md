@@ -45,20 +45,20 @@ type Binding interface {
 }
 ```
 
-# BaseBinding
+# Base
 
-BaseBinding implements the basic behaviour of a binding, including managing and notifying listeners.
+Base implements the basic behaviour of a binding, including managing and notifying listeners.
 
 ```
-type BaseBinding struct {...}
-func (b *BaseBinding) AddListenerFunction(listener func(Binding)) *NotifyFunction
-func (b *BaseBinding) AddListener(listener Notifiable)
-func (b *BaseBinding) DeleteListener(listener Notifiable)
+type Base struct {...}
+func (b *Base) AddListenerFunction(listener func(Binding)) *NotifyFunction
+func (b *Base) AddListener(listener Notifiable)
+func (b *Base) DeleteListener(listener Notifiable)
 ```
 
 # Generated Type-Specific Bindings
 
-BaseBinding is extended by Typed Bindings to provide type-specific constructors, getters, setters, and listeners for a single data item.
+Base is extended by Typed Bindings to provide type-specific constructors, getters, setters, and listeners for a single data item.
 
 ```
 type String struct {...}
@@ -84,25 +84,25 @@ func (b *String) AddStringListener(func(string)) *NotifyFunction
 - Int8, Int16, Int32
 - Uint, Uint8, Uint16, Uint32, Uint64
 
-# ListBinding
-ListBinding encompasses a list of bindings and provides methods to get the Length of the list, Append to the list, and get/set individual elements of the list. ListBinding will notify its listeners whenever the list is append to, or an index is set. ListBinding will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to ListBinding as well as the individual element bindings within it.
+# List
+List encompasses a list of bindings and provides methods to get the Length of the list, Append to the list, and get/set individual elements of the list. List will notify its listeners whenever the list is append to, or an index is set. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
 
 ```
-type ListBinding struct {...}
-func (b *ListBinding) Length() int
-func (b *ListBinding) Get(int) Binding
-func (b *ListBinding) Append(Binding)
-func (b *ListBinding) Set(int, Binding)
+type List struct {...}
+func (b *List) Length() int
+func (b *List) Get(int) Binding
+func (b *List) Append(Binding)
+func (b *List) Set(int, Binding)
 ```
 
-# MapBinding
-MapBinding is similar to ListBinding but encompasses a map of string to binding and provides methods to get the Length of the map, and get/set individual elements of the map. MapBinding will notify its listeners whenever a key/value is set. Like ListBinding, MapBinding will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to MapBinding as well as the individual element bindings within it.
+# Map
+Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map, and get/set individual elements of the map. Map will notify its listeners whenever a key/value is set. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
 
 ```
-type MapBinding struct {...}
-func (b *MapBinding) Length() int
-func (b *MapBinding) Get(string) Binding
-func (b *MapBinding) Set(string, Binding)
+type Map struct {...}
+func (b *Map) Length() int
+func (b *Map) Get(string) Binding
+func (b *Map) Set(string, Binding)
 ```
 
 # Impact on existing widgets
