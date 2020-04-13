@@ -59,8 +59,8 @@ In situations where it is not possible to implement Notifiable, this interface d
 
 ```go
 type Binding interface {
-	AddListenerFunction(func(Binding)) *NotifyFunction
 	AddListener(Notifiable)
+	AddListenerFunction(func(Binding)) *NotifyFunction
 	DeleteListener(Notifiable)
 }
 ```
