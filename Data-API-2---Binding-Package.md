@@ -15,6 +15,12 @@ The objective of this page is to define a Data Binding API that could be used by
 
 *The List, Table, and Tree widgets have not been designed / implemented yet.
 
+# Previous Work
+In a previous iteration ([Data API](https://github.com/fyne-io/fyne/wiki/Data-API)) the reflection package was used to establish a binding between a widget and a piece of data, however this had some shortcoming that this new API is intended to resolve;
+- Implicity < Explicity - reflection would establish a binding by setting a function field in a widget and would perform type conversion behind the scenes. This opacity made it difficult for developers to understand and harder to test and debug.
+- Single Binding Only - since reflection would lookup the function field by name, it was only possible to have one binding per widget.
+- Performance and Deadlock Susceptibility - when a binding was updated it would trigger all listeners on the same thread, and a circular dependency could cause locking issues and race conditions.
+
 # Notifiable Interface
 
 Notifiable is a simple interface that represents an object that can be notified.
