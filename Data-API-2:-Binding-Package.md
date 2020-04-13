@@ -40,7 +40,7 @@ The developer creates a binding that wraps a piece of data and then binds that t
 
 ## Notifiable Interface
 
-Notifiable is a simple interface that represents an object that can be notified.
+Notifiable is a simple interface that represents an object that can be notified when a binding is updated.
 ```go
 type Notifiable interface {
 	Notify(Binding)
