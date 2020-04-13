@@ -95,6 +95,7 @@ Typed Bindings provide type-specific constructors, getters, setters, and listene
 func NewString(value string) String {...}
 
 type String interface {
+	Binding
 	Get() string
 	Set(string)
 	AddStringListener(func(string)) *NotifyFunction
