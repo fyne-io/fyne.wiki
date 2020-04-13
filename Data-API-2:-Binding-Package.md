@@ -13,7 +13,7 @@ The objective of this page is to define a Data Binding API that could be used by
 - Table*
 - Tree*
 
-*The List, Table, and Tree widgets have not been designed / implemented yet, however an initial proposal for list is available [here](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal).
+*The List, Table, and Tree widgets have not been designed / implemented yet, however an initial proposal for list is available ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal)).
 
 # Previous Work
 In a previous iteration ([Data API](https://github.com/fyne-io/fyne/wiki/Data-API)) the reflection package was used to establish a binding between a widget and a piece of data, however this had some shortcoming that this new API is intended to resolve;
