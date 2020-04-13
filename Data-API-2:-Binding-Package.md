@@ -104,7 +104,7 @@ func (b *String) AddStringListener(func(string)) *NotifyFunction
 ## List
 List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
 
-```
+```go
 type List interface {
 	Length() int
 	Get(int) Binding
@@ -114,7 +114,7 @@ type List interface {
 ## Map
 Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
 
-```
+```go
 type Map interface {
 	Length() int
 	Get(string) Binding
