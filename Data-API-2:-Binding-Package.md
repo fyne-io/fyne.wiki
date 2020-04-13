@@ -30,9 +30,13 @@ type Notifiable interface {
 }
 ```
 
+# NotifyFunction
+
+NotifyFunction is a type that implements Notifiable by called the encompassed function field, which makes it possible for a function closure to listen to a binding.
+
 # Binding Interface
 
-Binding is the base interface of the Data Binding API and defines the ability to add and remove listeners which are notified when the bound data changes.
+Binding is the base interface of the Data Binding API and defines the functions to add and remove the listeners notified when the bound data changes.
 
 ```go
 type Binding interface {
@@ -61,7 +65,7 @@ type String struct {...}
 func NewString(value string) *String
 func (b *String) Get() string
 func (b *String) Set(string)
-func (b *String) AddStringListener(func(string))
+func (b *String) AddStringListener(func(string)) *NotifyFunction
 ```
 
 ## Supported Types
