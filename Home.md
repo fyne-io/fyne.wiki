@@ -23,6 +23,7 @@ These documents describe areas that we are currently working to define / explore
 
 * [[Settings API]]
 * [[Data API]]
+* [[Data API 2: Binding Package]]
 * [[Scaling Revisited]]
 * [[Fyne List Proposal]]
 
