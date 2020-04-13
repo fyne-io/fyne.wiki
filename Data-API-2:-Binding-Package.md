@@ -102,24 +102,23 @@ func (b *String) AddStringListener(func(string)) *NotifyFunction
 - Uint, Uint8, Uint16, Uint32, Uint64
 
 ## List
-List encompasses a list of bindings and provides methods to get the Length of the list, Append to the list, and get/set individual elements of the list. List will notify its listeners whenever the list is append to, or an index is set. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
+List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
 
 ```
-type List struct {...}
-func (b *List) Length() int
-func (b *List) Get(int) Binding
-func (b *List) Append(Binding)
-func (b *List) Set(int, Binding)
+type List interface {
+	Length() int
+	Get(int) Binding
+}
 ```
 
 ## Map
-Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map, and get/set individual elements of the map. Map will notify its listeners whenever a key/value is set. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
+Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
 
 ```
-type Map struct {...}
-func (b *Map) Length() int
-func (b *Map) Get(string) Binding
-func (b *Map) Set(string, Binding)
+type Map interface {
+	Length() int
+	Get(string) Binding
+}
 ```
 
 # Impact on existing widgets
