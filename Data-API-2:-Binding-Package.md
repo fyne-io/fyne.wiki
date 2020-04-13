@@ -49,40 +49,56 @@ type Notifiable interface {
 
 ## NotifyFunction
 
-NotifyFunction is a type that implements Notifiable by called the encompassed function field, which makes it possible for a function closure to listen to a binding.
+NotifyFunction is a type that implements Notifiable by calling the encompassed function field, which makes it possible for a function closure to listen to a binding.
 
 ## Binding Interface
 
 Binding is the base interface of the Data Binding API and defines the functions to add and remove the listeners notified when the bound data changes.
 
+In situations where it is not possible to implement Notifiable, this interface defines AddListenerFunction to add a closure as a listener. The given function is wrapped in a new NotifyFunction which is then returned so it can be passed to DeleteListener.
+
 ```go
 type Binding interface {
+	AddListenerFunction(func(Binding)) *NotifyFunction
 	AddListener(Notifiable)
 	DeleteListener(Notifiable)
 }
 ```
 
-## Base
+## List Interface
+List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
 
-Base implements the basic behaviour of a binding, including managing and notifying listeners.
-
+```go
+type List interface {
+	Binding
+	Length() int
+	Get(int) Binding
+}
 ```
-type Base struct {...}
-func (b *Base) AddListenerFunction(listener func(Binding)) *NotifyFunction
-func (b *Base) AddListener(listener Notifiable)
-func (b *Base) DeleteListener(listener Notifiable)
+
+## Map Interface
+Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
+
+```go
+type Map interface {
+	Binding
+	Length() int
+	Get(string) Binding
+}
 ```
 
 ## Generated Type-Specific Bindings
 
-Base is extended by Typed Bindings to provide type-specific constructors, getters, setters, and listeners for a single data item.
+Typed Bindings provide type-specific constructors, getters, setters, and listeners for a single data item.
 
-```
-type String struct {...}
-func NewString(value string) *String
-func (b *String) Get() string
-func (b *String) Set(string)
-func (b *String) AddStringListener(func(string)) *NotifyFunction
+```go
+func NewString(value string) String {...}
+
+type String interface {
+	Get() string
+	Set(string)
+	AddStringListener(func(string)) *NotifyFunction
+}
 ```
 
 ### Supported Types
@@ -100,26 +116,6 @@ func (b *String) AddStringListener(func(string)) *NotifyFunction
 - Float32
 - Int8, Int16, Int32
 - Uint, Uint8, Uint16, Uint32, Uint64
-
-## List
-List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
-
-```go
-type List interface {
-	Length() int
-	Get(int) Binding
-}
-```
-
-## Map
-Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
-
-```go
-type Map interface {
-	Length() int
-	Get(string) Binding
-}
-```
 
 # Impact on existing widgets
 
