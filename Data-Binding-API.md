@@ -15,7 +15,7 @@ The objective of this page is to define a Data Binding API that could be used by
 
 *The List, Table, and Tree widgets have not been designed / implemented yet.
 
-# Introducing the Notifiable and Binding Interfaces
+# Notifiable Interface
 
 Notifiable is a simple interface that represents an object that can be notified.
 ```go
@@ -23,6 +23,8 @@ type Notifiable interface {
 	Notify(Binding)
 }
 ```
+
+# Binding Interface
 
 Binding is the base interface of the Data Binding API and defines the ability to add and remove listeners which are notified when the bound data changes.
 
@@ -36,6 +38,13 @@ type Binding interface {
 # BaseBinding
 
 BaseBinding implements the basic behaviour of a binding, including managing and notifying listeners.
+
+```
+type BaseBinding struct {...}
+func (b *BaseBinding) AddListenerFunction(listener func(Binding)) *NotifyFunction
+func (b *BaseBinding) AddListener(listener Notifiable)
+func (b *BaseBinding) DeleteListener(listener Notifiable)
+```
 
 # Generated Type-Specific Bindings
 
