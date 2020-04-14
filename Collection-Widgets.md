@@ -3,7 +3,7 @@ Collection widgets are used to efficiently display and interact with a collectio
 ## Types
 - List - 1 Dimensional - []binding.Binding
 - Table - 2 Dimensional - [][]binding.Binding
-- Tree - Hierarchical - map[string]binding.Binding
+- Tree - Hierarchical - []binding.Binding or map[string]binding.Binding
 
 # Background
 // TODO
@@ -20,7 +20,7 @@ Collection widgets are used to efficiently display and interact with a collectio
 
 ## Algorithm
 1. Collection widget asks the data binding how many items it has
-2. Collection widget asks the adapter how many types of items will be in the widget (eg. 1 for a simple list, or more for lists with header/footers/dividers)
+2. Collection widget asks the adapter how many types of items will be in the widget (eg. 1 for a simple list, or more for lists with header/footers/dividers) and creates a canvas.Pool for each type.
 3. For each visible index;
    - Collection widget asks the adapter what the type of the item is.
    - Collection widget asks the pool for a fyne.CanvasObject of that type (item/header/footer/divider), if the pool is empty a fyne.CanvasObject is created by the adapter.
@@ -70,7 +70,6 @@ type Pool interface {
 list := &widget.List{}
 list.BindItems(binding.List)
 list.SetAdapter(canvas.Adapter)
-list.SetPool(canvas.Pool)
 list.OnSelected = func(index int) {
     log.Println("Selected:", index)
 }
