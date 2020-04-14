@@ -47,16 +47,6 @@ type Notifiable interface {
 }
 ```
 
-## NotifyFunction
-
-NotifyFunction is a type that implements Notifiable by calling the encompassed function field, which makes it possible for a function closure to listen to a binding.
-
-```go
-someBinding.AddListener(binding.NewNotifyFunction(func(binding.Binding) {
-	// Do something
-}))
-```
-
 ## Binding Interface
 
 Binding is the base interface of the Data Binding API and defines the functions to add and remove the listeners notified when the bound data changes.
@@ -90,6 +80,19 @@ type Map interface {
 	Length() int
 	Get(string) Binding
 }
+```
+
+## NotifyFunction
+
+NotifyFunction is a type that implements Notifiable by calling the encompassed function field, which makes it possible for a function closure to listen to a binding.
+
+```go
+n := binding.NewNotifyFunction(func(binding.Binding) {
+	// Do something
+})
+someBinding.AddListener(n)
+...
+someBinding.DeleteListener(n)
 ```
 
 # Implementation
