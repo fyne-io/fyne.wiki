@@ -1,19 +1,10 @@
 The objective of this page is to define a Data Binding API that could be used by all widgets that need to update data and also be updated whenever the data is changed;
-- Button
-- Check
-- Entry
-- Hyperlink
-- Icon
-- Label
-- List*
-- ProgressBar
-- Radio
-- Select
-- Slider
-- Table*
-- Tree*
 
-*The List, Table, and Tree widgets have not been designed / implemented yet, however an initial proposal for list is available ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal)).
+- `Button`, `Check`, `Entry`, `Hyperlink`, `Icon`, `Label`, `ProgressBar`, `Radio`, `Select`, `Slider`
+
+We should also consider how it will work for these future widgets ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal)).
+
+- `List`, `Table`, `Tree`
 
 # Background
 A UI is responsible for displaying information and providing ways to interact with the underlying data. However this data could be changed at any time by any system including the UI, in fact the data may still be loading from the file system or network.
@@ -103,20 +94,11 @@ type String interface {
 ```
 
 ### Supported Types
-- Bool
-- Float64
-- Int
-- Int64
-- fyne.Resource
-- Rune
-- String
-- *url.URL
+- `bool`, `float64`, `int`, `int64`, `fyne.Resource`, `rune`, `string`, `*url.URL`
 
-### Proposed Types
-- Byte
-- Float32
-- Int8, Int16, Int32
-- Uint, Uint8, Uint16, Uint32, Uint64
+The following types could also be considered in the future:
+
+- `byte`, `float32`, `int8`, `int16`, `int32`, `uint`, `uint8`, `uint16`, `uint32`, `uint64`
 
 # Impact on existing widgets
 
