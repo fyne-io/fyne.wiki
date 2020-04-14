@@ -32,7 +32,7 @@ See [Data API 2](https://github.com/fyne-io/fyne/wiki/Data-API-2:-Binding-Packag
 
 ## canvas.Adapter
 
-```
+```go
 type Adapter interface {
     // Return the number of different types of cells.
     Types() int
@@ -47,7 +47,7 @@ type Adapter interface {
 
 ## canvas.Pool
 
-```
+```go
 type Pool interface {
     Obtain() fyne.CanvasObject
     Release(fyne.CanvasObject)
@@ -56,7 +56,7 @@ type Pool interface {
 
 ## widget.List
 
-```
+```go
 list := &widget.List{}
 list.BindItems(binding.List)
 list.SetAdapter(canvas.Adapter)
