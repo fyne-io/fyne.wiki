@@ -97,7 +97,7 @@ type Map interface {
 }
 ```
 
-# Implementation
+# Implementation
 
 ## Generated Type-Specific Bindings
 
