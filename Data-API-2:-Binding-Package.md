@@ -99,12 +99,6 @@ type Map interface {
 
 # Implementation
 
-## Widgets
-
-Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding)`.
-A button, for example, may include `BindText(String)` and `BindIcon(Resource)`. Each of these methods will return the widget reference, this means that binding can be included in the same line of code as the constructor function.
-For widgets where there is one clear primary element (such as the text of a Label, or the value of a slider) a convenience `Bind(Binding)` of the appropriate type should also be provided.
-
 ## Generated Type-Specific Bindings
 
 Typed Bindings provide type-specific constructors, getters, setters, and listeners for a single data item.
@@ -142,9 +136,17 @@ These functions will make it easier to pass static data into APIs where dynamic 
 widget.NewSelect(binding.NewStringList("Option 1", "Option 2"))
 ```
 
-# Impact on existing widgets
+## Widgets
+
+Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding)`.
+A button, for example, may include `BindText(String)` and `BindIcon(Resource)`. Each of these methods will return the widget reference, this means that binding can be included in the same line of code as the constructor function.
+For widgets where there is one clear primary element (such as the text of a Label, or the value of a slider) a convenience `Bind(Binding)` of the appropriate type should also be provided.
+
+## Impact on existing widgets
 
 The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, Radio has BindOptions(List) and BindSelected(String), ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
+
+**TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data?
 
 # Examples
 
