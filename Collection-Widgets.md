@@ -18,11 +18,21 @@ Collection widgets are used to efficiently display and interact with a collectio
 # Design
 // TODO
 
+## Algorithm
+1. Collection widget asks the data binding how many items it has
+2. Collection widget asks the adapter how many types of items will be in the widget (eg. 1 for a simple list, or more for lists with header/footers/dividers)
+3. For each visible index;
+   - Collection widget asks the adapter what the type of the item is.
+   - Collection widget asks the pool for a fyne.CanvasObject of that type (item/header/footer/divider), if the pool is empty a fyne.CanvasObject is created by the adapter.
+   - If the item is a data item;
+     - Collection widget asks the data binding for the item.
+     - Collection widget asks the adapter to bind the item to the fyne.CanvasObject.
+
 # Architecture
 
 There are four main components involved with displaying a list of items;
-* binding.List - provides access to the underlying data slice and triggers listeners when it changes.
-* canvas.Adapter - configures a fyne.CanvasObject to display the data item.
+* binding.List - provides access to an underlying list of data and triggers listeners when it changes.
+* canvas.Adapter - converts the specific data item from the binder into a fyne.CanvasObject for the list to display.
 * canvas.Pool - maintains a collection of fyne.CanvasObject to be reused rather than allocating a new one.
 * widget.List - renders a range of items from the data binding and receives events.
 
