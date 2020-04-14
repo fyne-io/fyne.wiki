@@ -126,6 +126,21 @@ The following types could also be considered in the future:
 
 - `byte`, `float32`, `int8`, `int16`, `int32`, `uint`, `uint8`, `uint16`, `uint32`, `uint64`
 
+### List and Map types
+
+The generated bindings could be updated to include support for list and map helpers, such as:
+
+```go
+NewStringList([]string) List
+NewStringMap(map[string]string) Map
+```
+
+These functions will make it easier to pass static data into APIs where dynamic data can be used but is not required. For example:
+
+```go
+widget.NewSelect(binding.NewStringList("Option 1", "Option 2"))
+```
+
 # Impact on existing widgets
 
 The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, Radio has BindOptions(List) and BindSelected(String), ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
