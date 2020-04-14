@@ -76,7 +76,7 @@ type Binding interface {
 ```
 
 ## List Interface
-List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to List as well as the individual element bindings within it.
+List encompasses a list of bindings and provides methods to get the Length of the list and Get individual elements of the list. List will notify its listeners whenever the list is changed. List will _not_ notify its listeners when an individual element is updated, instead the UI expects child widgets within a list widget to bind to the individual elements within it.
 
 ```go
 type List interface {
@@ -87,7 +87,7 @@ type List interface {
 ```
 
 ## Map Interface
-Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI is expected to bind to Map as well as the individual element bindings within it.
+Map is similar to List but encompasses a map of string to binding and provides methods to get the Length of the map and Get individual elements of the map. Map will notify its listeners whenever the map is changed. Map will _not_ notify its listeners when an individual element is updated, instead the UI expects child widgets within a list widget to bind to the individual elements within it.
 
 ```go
 type Map interface {
@@ -96,6 +96,13 @@ type Map interface {
 	Get(string) Binding
 }
 ```
+
+# Implementation
+
+## Widgets
+
+Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding).
+A button, for example, may include `BindText(String)` and `BindIcon(Resource)`. For widgets where there is one clear primary element (such as the text of a Label, or the value of a slider) a convenience `Bind(Binding)` of the appropriate type should also be provided.
 
 ## Generated Type-Specific Bindings
 
@@ -125,11 +132,24 @@ The Data Binding API extends the current Widget API to provide Bind methods for 
 
 # Examples
 
+## String mirror
+
+This example demonstrates how to bind an Entry to a Label so that the values are always the same.
+
+```go
+text := binding.NewString("")
+entry := widget.NewEntry().BindText(text)
+label := widget.NewLabel("").BindText(text)
+```
+
+## String length
+
 This example demonstrates how to bind an Entry to a Label so that the Label displays the number of characters in the Entry.
 
 ```go
 text := binding.NewString("")
 entry := widget.NewEntry().BindText(text)
+
 label := widget.NewLabel("0")
 text.AddStringListener(func(s string) {
 	label.SetText(strconv.Itoa(len(s)))
