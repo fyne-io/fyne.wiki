@@ -51,6 +51,16 @@ type Notifiable interface {
 
 NotifyFunction is a type that implements Notifiable by calling the encompassed function field, which makes it possible for a function closure to listen to a binding.
 
+> ALTERNATIVE
+
+The additional `AddListenerFunction` is not required below - we could simply create a helper function instead, such as:
+
+```go
+func NewNotifyWrapper(func(Binding)) Notifiable
+```
+
+Using this approach means that the `Binding` interface can stay minimal whilst supporting anonymous binding functions if required.
+
 ## Binding Interface
 
 Binding is the base interface of the Data Binding API and defines the functions to add and remove the listeners notified when the bound data changes.
@@ -60,7 +70,7 @@ In situations where it is not possible to implement Notifiable, this interface d
 ```go
 type Binding interface {
 	AddListener(Notifiable)
-	AddListenerFunction(func(Binding)) *NotifyFunction
+	AddListenerFunction(func(Binding)) *NotifyFunction // TODO remove if above alternative is OK
 	DeleteListener(Notifiable)
 }
 ```
