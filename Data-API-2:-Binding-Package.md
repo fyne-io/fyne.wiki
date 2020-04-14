@@ -29,6 +29,15 @@ The API is designed to work with many types of data, and many types of data stru
 
 The developer creates a binding that wraps a piece of data and then binds that to a widget. The widget will register itself as a listener of the binding and will get notified when the binding changed. Other systems can also register as listeners to respond appropriately to changes.
 
+## Naming
+
+There are various parts of a binding setup, using the example `widget.NewEntry().BindText(binding.NewString(mystring))` the following general naming applies:
+
+| widget.NewEntry() | .BindText( | binding.NewString( | mystring | )) |
+|-------------------|------------|--------------------|----------|----|
+| widget            | connection | binding            | data     |    |
+| A widget is any GUI element that wishes to display the value of bound data. | Connection is the action of connecting a binding to a widget, it may specify the widget property to connect to | Binding is the logic of keeping bound widgets up to date with data changes | Data is the underlying source of data | |
+
 ## Notifiable Interface
 
 Notifiable is a simple interface that represents an object that can be notified when a binding is updated.
