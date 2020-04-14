@@ -101,8 +101,9 @@ type Map interface {
 
 ## Widgets
 
-Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding).
-A button, for example, may include `BindText(String)` and `BindIcon(Resource)`. For widgets where there is one clear primary element (such as the text of a Label, or the value of a slider) a convenience `Bind(Binding)` of the appropriate type should also be provided.
+Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding)`.
+A button, for example, may include `BindText(String)` and `BindIcon(Resource)`. Each of these methods will return the widget reference, this means that binding can be included in the same line of code as the constructor function.
+For widgets where there is one clear primary element (such as the text of a Label, or the value of a slider) a convenience `Bind(Binding)` of the appropriate type should also be provided.
 
 ## Generated Type-Specific Bindings
 
