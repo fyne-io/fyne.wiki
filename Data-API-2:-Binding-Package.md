@@ -2,7 +2,7 @@ The objective of this page is to define a Data Binding API that could be used by
 
 - `Button`, `Check`, `Entry`, `Hyperlink`, `Icon`, `Label`, `ProgressBar`, `Radio`, `Select`, `Slider`
 
-We should also consider how it will work for these future widgets ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal)).
+We should also consider how it will work for these future widgets ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal), [Collection Widgets](Collection-Widgets)).
 
 - `List`, `Table`, `Tree`
 
