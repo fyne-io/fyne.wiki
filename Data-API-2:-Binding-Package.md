@@ -2,7 +2,7 @@ The objective of this page is to define a Data Binding API that could be used by
 
 - `Button`, `Check`, `Entry`, `Hyperlink`, `Icon`, `Label`, `ProgressBar`, `Radio`, `Select`, `Slider`
 
-We should also consider how it will work for these future widgets ([List Proposal](https://github.com/fyne-io/fyne/wiki/Fyne-List-Proposal), [Collection Widgets](Collection-Widgets)).
+We should also consider how it will work for these future widgets ([List Proposal](Fyne-List-Proposal), [Collection Widgets](Collection-Widgets)).
 
 - `List`, `Table`, `Tree`
 
@@ -14,7 +14,7 @@ As the data changes, the UI should be updated. Similarly, when the UI changes th
 Implementing a two-way binding correctly requires the developer to write a lot of boilerplate which requires more effort to test and maintain. The goal of this project is to implement a simple and intuitive API for two-way data binding.
 
 # Previous Work
-In a previous iteration ([Data API](https://github.com/fyne-io/fyne/wiki/Data-API)) the reflection package was used to establish a binding between a widget and a piece of data, however this had some shortcoming that this new API is intended to resolve;
+In a previous iteration ([Data API](Data-API)) the reflection package was used to establish a binding between a widget and a piece of data, however this had some shortcoming that this new API is intended to resolve;
 - Implicity < Explicity - reflection was used to establish a binding by setting a function field in a widget and would perform type conversion behind the scenes. This opacity made it difficult for developers to understand, and harder to test and debug.
 - Single Binding Only - since reflection would lookup the function field by name, it was only possible to have one binding per widget.
 - Performance and Deadlock Susceptibility - when a binding was updated it would trigger all listeners on the same thread, and a circular dependency could cause locking issues and race conditions.
