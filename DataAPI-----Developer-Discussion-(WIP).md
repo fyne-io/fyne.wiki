@@ -322,8 +322,10 @@ func Farenheit(t *Temperature) binding.WrapHandler {
 ## Inside the widget lib
 ```go
 
-// Bind creates a new binding using this widget 
-// and uses its base handler by default
+// Bind creates a new Binding between this widget
+// and the Bindable passed in. 
+// The Bindable's base Handler is applied, but can
+// be customised using the widget.Handler() call below
 func (e *Entry) Bind(value binding.Bindable) *Entry {
   b := binding.NewBinding(value, e, value)
   if b.Handler.Kind() != reflect.String {
