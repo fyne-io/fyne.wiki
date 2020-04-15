@@ -12,11 +12,11 @@ type Value reflect.Value
 // Binding records an instance of a connection bewteen 
 // some data (type Observable)
 // some widget/UI element (type Notifiable)
-// the accessor methods used (type Accessor)
+// the accessor methods used (type Handler)
 type Binding struct {
   Data Observable  
   Element Notifiable
-  Handler Accessor
+  Handler Handler
 }
 
 // Observable is some data that can have listeners attached
@@ -25,8 +25,8 @@ type Observable interface {
   DeleteListener(Binding)
 }
 
-// Accessor provides Get and Set methods  
-type Accessor interface {
+// Handler provides Get and Set methods  
+type Handler interface {
   Get() Value
   Set(Value)
 }
@@ -38,7 +38,7 @@ type Notifiable interface {
 }
 ```
 
-##Base Type implementations
+## Base Type implementations
 ```go
 package binding
 
@@ -106,7 +106,30 @@ func (s *StringBinding) Set(v Value) {
 }
 ```
 
+## Type Conversion helpers
+```go
+package binding
+```
+
 ## Usage in user code / widget lib
 ```go
-// code example
+package main
+
+import (
+  "fyne.io/fyne/app"
+  "fyne.io/fyne/binding"
+  "fyne.io/fyne/widget"
+)
+
+func main() {
+  a := app.New()
+  myString := "my string variable"
+  widget.NewEntry().Bind(binding.NewStringBinding(myString))
+
+  w := a.NewWindow("String Editor")
+  w.SetContent(widget.NewVBox(
+    widget.NewLabel("My String"),
+    ))
+  w.ShowAndRun()
+}
 ```
