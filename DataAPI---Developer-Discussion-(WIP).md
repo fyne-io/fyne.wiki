@@ -23,6 +23,7 @@ type Binding struct {
 type Observable interface {
   AddListener(Binding)
   DeleteListener(Binding)
+  Update() // fire all the listeners
 }
 
 // Handler provides Get and Set methods  
@@ -77,6 +78,29 @@ func (o *Observer) DeleteListener(b Binding) {
     }
   }
 }
+
+// Update fires all the listeners
+func (o *Observer) Update() {
+  o.RLock()
+  defer o.RUnlock()
+  for _,v := range o.listeners {
+    updateChan <- v
+  }
+}
+
+// primitive processing loop using a queue
+var updateChan = make(chan Binding, 1000)
+
+// run me in a go-routine to do all the notification processing please
+func processingLoop() {
+  for {
+    select {
+      case b <- updateChan:
+        b.Element.Notify(b)
+    }
+  }
+}
+
 ```
 
 ## Type Specific Implementations
@@ -109,6 +133,46 @@ func (s *StringBinding) Set(v Value) {
 ## Type Conversion helpers
 ```go
 package binding
+
+// TODO
+```
+
+## Custom DataItem implementation inside user app
+```go
+package main
+
+import (
+  "fyne.io/fyne/binding"
+)
+
+const KC = 273.15
+
+// Temperature is a listenable object that stores a base temp in Kelvin
+// and which provides getters and setters for Celcius and Farenheit computed values
+type Temperature struct {
+	binding.Float64
+}
+
+func NewTemperature() *Temperature {
+	return &Temperature{}
+}
+
+func (t *Temperature) GetCelcius() float64 {
+	return t.GetFloat64() - KC
+}
+
+func (t *Temperature) SetCelcius(f float64) {
+	t.SetFloat64(f + KC)
+}
+
+func (t *Temperature) GetFarenheit() float64 {
+	return (t.GetFloat64()-KC)*1.8 + 32.0
+}
+
+func (t *Temperature) SetFarenheit(f float64) {
+	t.SetFloat64(((f - 32) / 1.8) + KC)
+}
+
 ```
 
 ## Usage in user code / widget lib
