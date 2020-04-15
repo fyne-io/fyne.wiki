@@ -134,6 +134,9 @@ These functions will make it easier to pass static data into APIs where dynamic 
 widget.NewSelect(binding.NewStringList("Option 1", "Option 2"))
 ```
 
+## Update Queue
+When the underlying data is changed, a binding will enqueue a function in a channel. The Updater is a worker thread that will iterate through the channel and execute the functions, akin to the event loop. This ensures that updates are triggered in order.
+
 ## Widgets
 
 Each widget that wants to support bindings will have various functions of the form `Bind<field>(Binding)`.
@@ -144,7 +147,7 @@ For widgets where there is one clear primary element (such as the text of a Labe
 
 The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, Radio has BindOptions(List) and BindSelected(String), ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
 
-**TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data?
+**TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data? How will this affect the constructors (NewSelect, NewLabel etc)?
 
 # Examples
 
