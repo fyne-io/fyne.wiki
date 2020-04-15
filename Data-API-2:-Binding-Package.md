@@ -30,6 +30,10 @@ The API is designed to work with many types of data, and many types of data stru
 ## Update Queue
 When the underlying data is changed, a binding will enqueue a function into a channel. The Updater is a goroutine that iterates through the channel and executes each function, akin to the event loop. This ensures that updates are triggered in order.
 
+**TODO** where will this live in the codebase, and who will start & stop it?
+
+**TODO** should there be a separate update queue or should we use the event loop? On issue here is that each window has its own event loop
+
 # Architecture
 
 The developer creates a binding that wraps a piece of data and then binds that to a widget. The widget will register itself as a listener of the binding and will get notified when the binding changed. Other systems can also register as listeners to respond appropriately to changes.
