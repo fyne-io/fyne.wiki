@@ -338,6 +338,9 @@ func (e *Entry) Bind(value binding.Bindable) *Entry {
 // Handler (optionally) sets the handler for this binding
 func (e *Entry) Handler(h binding.Handler) *Entry {
   if e.binding != nil {
+   if h.Kind() != reflect.String {
+     h = binding.StringHandler(h)
+   }
     e.binding.Handler = h
   }
   return e
