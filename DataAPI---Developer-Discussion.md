@@ -3,7 +3,7 @@ Thinking experimentally of a higher level abstraction.
 I dont expect this to compile or run .. but its useful to throw the idea down.
 
 ##Top level interfaces
-```
+`
 package binding
 
 // Value - bare with me here please
@@ -36,10 +36,10 @@ type Accessor interface {
 type Notifiable interface {
   Notify(Binding)
 }
-```
+`
 
-## Base Type implementations
-```
+##Base Type implementations
+`
 package binding
 
 // Observer implements a basic observable
@@ -77,11 +77,10 @@ func (o *Observer) DeleteListener(b Binding) {
     }
   }
 }
+`
 
-```
-
-## Type Specific Implementations
-```
+##Type Specific Implementations
+`
 package binding
 
 // StringBinding implements a data item based on a string
@@ -105,8 +104,9 @@ func (s *StringBinding) Get() Value {
 func (s *StringBinding) Set(v Value) {
   s.data = v.Elem().String()
 }
-```
+`
 
-## Usage in user code / widget lib
-```
-```
+##Usage in user code / widget lib
+`
+// code example
+`
