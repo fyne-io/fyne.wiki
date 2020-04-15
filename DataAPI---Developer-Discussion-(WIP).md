@@ -1,6 +1,6 @@
-Thinking experimentally of a higher level abstraction.
+Thinking experimentally of a higher level abstraction, using reflect and a functional approach.
 
-I dont expect this to compile or run .. but its useful to throw the idea down.
+I dont expect this to compile or run .. but its useful to play with the idea.
 
 ##Top level interfaces
 ```go
@@ -26,8 +26,10 @@ type Observable interface {
   Update() // fire all the listeners
 }
 
-// Handler provides Get and Set methods  
+// Handler provides Get and Set methods and 
+// tracks internally what type it operates with
 type Handler interface {
+  Kind() reflect.Kind
   Get() Value
   Set(Value)
 }
@@ -39,7 +41,7 @@ type Notifiable interface {
 }
 ```
 
-## Base Type implementations
+## Base Observer implementation with processing queue
 ```go
 package binding
 
@@ -111,30 +113,112 @@ package binding
 // and provides a basic string accessor
 type StringBinding struct {
   Binding
-  data string
+  value string
 }
 
-// NewStringBinding returns a new *StringBinding
-// implements: Observable
 func NewStringBinding() *StringBinding {
+  return &StringBinding{}
+}
+
+func (s *StringBinding) Kind() reflect.Value {
+  return reflect.String  
 }
 
 // Get/Set pair to implement an Accessor
 func (s *StringBinding) Get() Value {
-  return reflect.ValueOf(s.data)
+  return reflect.ValueOf(s.value)
 }
 
 // Set/Get pair to implement an Accessor
 func (s *StringBinding) Set(v Value) {
-  s.data = v.Elem().String()
+  s.value = v.Elem().String()
+  s.Data.Update()
 }
+
+// Float64Binding
+type Float64Binding struct {
+  Binding
+  value float64
+}
+
+func NewFloat64Binding() *Float64Binding {
+  return &Float64Binding{}
+}
+
+func (f *Float64Binding) Kind() reflect.Kind {
+  return reflect.Float64
+}
+
+func (f *Float64Binding) Get() Value {
+  return reflect.ValueOf(f.value)
+}
+
+func (f *Float64Binding) Set(v Value) {
+  f.value = v.Elem().Float()
+  
+}
+
+func (f *Float64Binding) GetFloat64() float64 {
+  return f.value
+}
+
+func (f *Float64Binding) SetFloat64(value float64) {
+  f.value = value
+}
+
 ```
 
-## Type Conversion helpers
+## Type Conversion wrappers
 ```go
 package binding
 
-// TODO
+type wrapper struct {
+  parent      Handler
+  kind        reflect.Kind
+  convertFrom func(Value) Value
+  convertTo   func(Value) Value
+}
+
+func (w wrapper) Kind() reflect.Kind {
+  return w.kind
+}
+
+func (w wrapper) Get() Value {
+  return w.convertFrom(parent.Get())
+}
+
+func (w wrapper) Set(v Value) {
+  parent.Set(convertTo(v))
+}
+
+// now lets provide some wrappers !! 
+// this is all generate-able in most cases
+
+// StringHandler wraps any existing handler and 
+// returns a new handler that always Gets/Sets strings
+// regardless of the next-in-chain type
+func StringHandler(h Handler) wrapper {
+  return wrapper {
+    parent: h,
+    convertFrom: func(v Value) Value {
+      // v is anything, return string
+      str := fmt.Sprintf("%v", v.Elem())
+      return reflect.ValueOf(str) 
+    },
+    convertTo: func(v Value) Value {
+      // v is string, convert it into the target type
+      switch h.Kind() {
+        // massive set of cases .... take a string, convert to kind
+      case reflect.String:
+        return v
+      case reflect.Float64:
+        f,_ := strconv.ParseFloat(v,64)
+        return reflect.ValueOf(f)     
+      }
+    },
+  }
+}
+
 ```
 
 ## Custom DataItem implementation inside user app
@@ -145,10 +229,8 @@ import (
   "fyne.io/fyne/binding"
 )
 
+// 7GUI temp converter again
 const KC = 273.15
-
-// Temperature is a listenable object that stores a base temp in Kelvin
-// and which provides getters and setters for Celcius and Farenheit computed values
 type Temperature struct {
 	binding.Float64
 }
