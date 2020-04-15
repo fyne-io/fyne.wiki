@@ -109,61 +109,62 @@ func processingLoop() {
 ```go
 package binding
 
-// StringBinding implements a data item based on a string
-// and provides a basic string accessor
-type StringBinding struct {
+// String implements a data item based on a string
+// and provides a basic string handler
+type String struct {
   Binding
   value string
 }
 
-func NewStringBinding() *StringBinding {
-  return &StringBinding{}
+func NewString(value string) *String {
+  return &String{value: value}
 }
 
-func (s *StringBinding) Kind() reflect.Value {
+func (s *String) Kind() reflect.Value {
   return reflect.String  
 }
 
-// Get/Set pair to implement an Accessor
-func (s *StringBinding) Get() Value {
+// Get/Set pair to implement a Handler
+func (s *String) Get() Value {
   return reflect.ValueOf(s.value)
 }
 
-// Set/Get pair to implement an Accessor
-func (s *StringBinding) Set(v Value) {
+// Set/Get pair to implement a Handler
+func (s *String) Set(v Value) {
   s.value = v.Elem().String()
   s.Data.Update()
 }
 
-// Float64Binding
-type Float64Binding struct {
+// Float64
+type Float64 struct {
   Binding
   value float64
 }
 
-func NewFloat64Binding() *Float64Binding {
-  return &Float64Binding{}
+func NewFloat64(value float64) *Float64 {
+  return &Float64{value: value}
 }
 
-func (f *Float64Binding) Kind() reflect.Kind {
+func (f *Float64) Kind() reflect.Kind {
   return reflect.Float64
 }
 
-func (f *Float64Binding) Get() Value {
+func (f *Float64) Get() Value {
   return reflect.ValueOf(f.value)
 }
 
-func (f *Float64Binding) Set(v Value) {
+func (f *Float64) Set(v Value) {
   f.value = v.Elem().Float()
-  
+  s.Data.Update()
 }
 
-func (f *Float64Binding) GetFloat64() float64 {
+func (f *Float64) GetFloat64() float64 {
   return f.value
 }
 
-func (f *Float64Binding) SetFloat64(value float64) {
+func (f *Float64) SetFloat64(value float64) {
   f.value = value
+  f.Data.Update()
 }
 
 ```
@@ -172,40 +173,41 @@ func (f *Float64Binding) SetFloat64(value float64) {
 ```go
 package binding
 
-type wrapper struct {
-  parent      Handler
-  kind        reflect.Kind
-  convertFrom func(Value) Value
-  convertTo   func(Value) Value
+type WrapHandler struct {
+  Parent Handler
+  Kind   reflect.Kind
+  Getter func(Value) Value
+  Setter func(Value) Value
 }
 
-func (w wrapper) Kind() reflect.Kind {
-  return w.kind
+func (w WrapHandler) Kind() reflect.Kind {
+  return w.Kind
 }
 
-func (w wrapper) Get() Value {
-  return w.convertFrom(parent.Get())
+func (w WrapHandler) Get() Value {
+  return w.Getter(Parent.Get())
 }
 
-func (w wrapper) Set(v Value) {
-  parent.Set(convertTo(v))
+func (w WrapHandler) Set(v Value) {
+  Parent.Set(w.Setter(v))
 }
 
-// now lets provide some wrappers !! 
+// now lets provide some pre-baked wrappers !! 
 // this is all generate-able in most cases
 
 // StringHandler wraps any existing handler and 
 // returns a new handler that always Gets/Sets strings
 // regardless of the next-in-chain type
 func StringHandler(h Handler) wrapper {
-  return wrapper {
-    parent: h,
-    convertFrom: func(v Value) Value {
+  return WrapHandler {
+    Parent: h,
+    Kind: reflect.String,
+    Getter: func(v Value) Value {
       // v is anything, return string
       str := fmt.Sprintf("%v", v.Elem())
       return reflect.ValueOf(str) 
     },
-    convertTo: func(v Value) Value {
+    Setter: func(v Value) Value {
       // v is string, convert it into the target type
       switch h.Kind() {
         // massive set of cases .... take a string, convert to kind
@@ -232,27 +234,56 @@ import (
 // 7GUI temp converter again
 const KC = 273.15
 type Temperature struct {
-	binding.Float64
+  binding.Float64
 }
 
-func NewTemperature() *Temperature {
-	return &Temperature{}
+// Celcius is a wrapped handler that converts from/to celcius/kelvin
+func Celcius(t *Temperature) Handler {
+  return binding.WrapHandler{
+    Parent: t.Handler,
+    Kind: reflect.Float64,
+    Getter: func(v Value) Value {
+      // assert v.Kind is float64, which we know is true 
+      c := v.Float()-KC
+      return reflect.ValueOf(c)
+    },
+    Setter: func(v Value) Value {
+      k := v.Float()+KC
+      return reflect.ValueOf(k)
+    },
+  }
 }
 
-func (t *Temperature) GetCelcius() float64 {
-	return t.GetFloat64() - KC
+
+// Farenheit is a wrapped handler that converts from/to farenheit/kelvin
+func Farenheit(t *Temperature) Handler {
+  return binding.WrapHandler{
+    Parent: t.Handler,
+    Kind: reflect.Float64,
+    Getter: func(v Value) Value {
+      // assert v.Kind is float64, which we know is true 
+      f := ((v.Float() - KC) * 1.8) + 32.0
+      return reflect.ValueOf(c)
+    },
+    Setter: func(v Value) Value {
+      k := (v.Float() - 32.0) / 1.8 - 32.0
+      return reflect.ValueOf(k)
+    },
+  }
+}
+```
+
+## Inside the widget lib
+```go
+// Entry widget deals with strings
+func (e *Entry) Bind(b binding.Binding) {
+ o.AddListener(binding.Binding{
+ })
 }
 
-func (t *Temperature) SetCelcius(f float64) {
-	t.SetFloat64(f + KC)
-}
-
-func (t *Temperature) GetFarenheit() float64 {
-	return (t.GetFloat64()-KC)*1.8 + 32.0
-}
-
-func (t *Temperature) SetFarenheit(f float64) {
-	t.SetFloat64(((f - 32) / 1.8) + KC)
+func (w *myWidgetType) Notify(b binding.Binding) {
+   // we can get the data from the binding
+   value := b.Handler.Get()
 }
 
 ```
@@ -269,12 +300,11 @@ import (
 
 func main() {
   a := app.New()
-  myString := "my string variable"
-  widget.NewEntry().Bind(binding.NewStringBinding(myString))
-
-  w := a.NewWindow("String Editor")
+ 
+  w := a.NewWindow("Temp Converter")
   w.SetContent(widget.NewVBox(
-    widget.NewLabel("My String"),
+    widget.NewLabel("Celcius"),
+    widget.NewEntry().Bind()
     ))
   w.ShowAndRun()
 }
