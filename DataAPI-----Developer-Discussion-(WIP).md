@@ -309,7 +309,7 @@ func Farenheit(t *Temperature) binding.WrapHandler {
     Getter: func(v Value) Value {
       // assert v.Kind is float64, which we know is true 
       f := ((v.Float() - KC) * 1.8) + 32.0
-      return reflect.ValueOf(c)
+      return reflect.ValueOf(f)
     },
     Setter: func(v Value) Value {
       k := (v.Float() - 32.0) / 1.8 - 32.0
