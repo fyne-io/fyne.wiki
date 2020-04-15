@@ -27,6 +27,9 @@ The API is designed to work with many types of data, and many types of data stru
 
 **TODO** bind to address of data rather than data itself enabling data to be updated outside of binding, and then call binding.Update to trigger.
 
+## Update Queue
+When the underlying data is changed, a binding will enqueue a function into a channel. The Updater is a goroutine that iterates through the channel and executes each function, akin to the event loop. This ensures that updates are triggered in order.
+
 # Architecture
 
 The developer creates a binding that wraps a piece of data and then binds that to a widget. The widget will register itself as a listener of the binding and will get notified when the binding changed. Other systems can also register as listeners to respond appropriately to changes.
@@ -135,9 +138,6 @@ These functions will make it easier to pass static data into APIs where dynamic 
 ```go
 widget.NewSelect(binding.NewStringList("Option 1", "Option 2"))
 ```
-
-## Update Queue
-When the underlying data is changed, a binding will enqueue a function in a channel. The Updater is a worker thread that will iterate through the channel and execute the functions, akin to the event loop. This ensures that updates are triggered in order.
 
 ## Widgets
 
