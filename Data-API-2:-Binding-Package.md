@@ -25,6 +25,8 @@ This two-way data binding API encompasses the data in an wrapper that provides a
 
 The API is designed to work with many types of data, and many types of data structures without requiring the developer to use many type casts. Since GoLang doesn't support generics, these type-specific bindings are generated programmatically.
 
+**TODO** bind to address of data rather than data itself enabling data to be updated outside of binding, and then call binding.Update to trigger.
+
 # Architecture
 
 The developer creates a binding that wraps a piece of data and then binds that to a widget. The widget will register itself as a listener of the binding and will get notified when the binding changed. Other systems can also register as listeners to respond appropriately to changes.
