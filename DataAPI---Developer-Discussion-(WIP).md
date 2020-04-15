@@ -420,4 +420,4 @@ func main() {
 if most of the internals of databinding took interfaces in place of widgets, 
 it becomes possible to do some new things hadnt considered before
 
-- Bind some data to a 
+- The thing that you Bind() to doesnt have to be a widget.  So you could bind some data (like a struct of Customer Details) to a layout.formLayout() maybe.
