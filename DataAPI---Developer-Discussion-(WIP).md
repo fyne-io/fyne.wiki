@@ -406,21 +406,18 @@ func main() {
 
 ## Problems Addressed
 - TODO, fill this in
-- The `Binding` tuple of {Observable, Notifiable, Handler} ends up solving the relational issues 
-- Replacing the synchronous updater (with all its circular reference problems) goes away easily by replacing it with a simple queue + goroutine
-- Passing reflect.Value around simplifies the way different things can be connected together
+- Widgets can implement as many bindings as they need (ie - slider with minBinding, maxBinding, etc)
+- The `Binding` tuple of {Observable, Notifiable, Handler} ends up solving the relational issues, so each connection between a widget and a data source can (optionally) override the handler.
+- The "middleware" using Handler wrappers is closer to being idiomatic go.  (still not right yet, but closer)
+- Replacing the synchronous updater (with all its circular reference problems) with a queue looks pretty staightforward, and fixes all the circular dependency issues
+- Passing reflect.Value around simplifies the way different things can be connected together ?
 
 ## Bad things:
+
 - reflect performance ?  Needs to benchmark
 
 ## Cool Features and Easter Eggs
-```go
+if most of the internals of databinding took interfaces in place of widgets, 
+it becomes possible to do some new things hadnt considered before
 
-// if most of the internals of databinding took interfaces in place of widgets, 
-// it becomes possible to do some new things hadnt considered before
-
-
-
-
-
-```
+- Bind some data to a 
