@@ -155,7 +155,7 @@ The Data Binding API extends the current Widget API to provide Bind methods for 
 
 **TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data?
 
-**TOD** How will this affect the constructors (NewSelect, NewLabel etc)? Should the convention be that each widget has two constructors, one takes no parameters, and the other takes static data? The former sets default values and is intended to have Bind calls chained it it, while the later should cover most simple (no data binding) use cases.
+**TOD** How will this affect the constructors (NewSelect, NewLabel etc)? Should the convention be that each widget has two constructors, one takes no parameters, and the other takes static data? The former sets default values and is intended to have Bind calls chained to it, while the later should cover most simple (no data binding) use cases.
 
 # Examples
 
