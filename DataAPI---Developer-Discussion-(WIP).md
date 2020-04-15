@@ -14,16 +14,22 @@ type Value reflect.Value
 // some widget/UI element (type Notifiable)
 // the accessor methods used (type Handler)
 type Binding struct {
-  Data Observable  
+  Data    Observable
   Element Notifiable
   Handler Handler
 }
 
+// NewBinding convenience func
+func NewBinding(o Observable, e Notifiable, h Handler) *Binding {
+  b := &Binding{o,e,h}
+  o.AddListener(b)
+}
+
 // Observable is some data that can have listeners attached
 type Observable interface {
-  AddListener(Binding)
-  DeleteListener(Binding)
-  Update() // fire all the listeners
+  AddListener(*Binding)
+  DeleteListener(*Binding)
+  Update()         // fire all the listeners
 }
 
 // Handler provides Get and Set methods and 
@@ -32,6 +38,13 @@ type Handler interface {
   Kind() reflect.Kind
   Get() Value
   Set(Value)
+}
+
+// A Bindable is anything that implements both 
+// Observable and Handler interfaces
+type Bindable interface {
+  Observable
+  Handler
 }
 
 // Notifiable is an object that gets notified when data changes
@@ -48,17 +61,11 @@ package binding
 // Observer implements a basic observable
 type Observer struct {
   sync.RWMutex  // because locking
-  listeners []Binding
-}
-
-// NewObserver returns a new *Observer
-// implements Observable
-func NewObserver() *Observer {
-  return &Observer{}
+  listeners []*Binding
 }
 
 // AddListener adds the binding
-func (o *Observer) AddListener(b Binding) {
+func (o Observer) AddListener(b *Binding) {
   o.Lock()
   defer o.Unlock()
   for _,v := range o.listeners {
@@ -70,7 +77,7 @@ func (o *Observer) AddListener(b Binding) {
 }
 
 // DeleteListener deletes the matching binding if found
-func (o *Observer) DeleteListener(b Binding) {
+func (o Observer) DeleteListener(b *Binding) {
   o.Lock()
   defer o.Unlock()
   for k,v := range o.listeners {
@@ -82,7 +89,7 @@ func (o *Observer) DeleteListener(b Binding) {
 }
 
 // Update fires all the listeners
-func (o *Observer) Update() {
+func (o Observer) Update() {
   o.RLock()
   defer o.RUnlock()
   for _,v := range o.listeners {
@@ -109,15 +116,17 @@ func processingLoop() {
 ```go
 package binding
 
-// String implements a data item based on a string
-// and provides a basic string handler
+// String implements an observable and a string handler
 type String struct {
-  Binding
+  watch *Observer
   value string
 }
 
 func NewString(value string) *String {
-  return &String{value: value}
+  return &String{
+    watch: NewObserver(),
+    value: value,
+  }
 }
 
 func (s *String) Kind() reflect.Value {
@@ -132,17 +141,29 @@ func (s *String) Get() Value {
 // Set/Get pair to implement a Handler
 func (s *String) Set(v Value) {
   s.value = v.Elem().String()
-  s.Data.Update()
+  s.watch.Update()
+}
+
+func (s *String) GetString() string {
+  return s.value
+}
+
+func (s *String) SetString(value string) {
+  s.value = value
+  s.watch.Update()
 }
 
 // Float64
 type Float64 struct {
-  Binding
+  watch *Observer
   value float64
 }
 
 func NewFloat64(value float64) *Float64 {
-  return &Float64{value: value}
+  return &Float64{
+    watch: NewObserver(),
+    value: value,
+  }
 }
 
 func (f *Float64) Kind() reflect.Kind {
@@ -155,7 +176,7 @@ func (f *Float64) Get() Value {
 
 func (f *Float64) Set(v Value) {
   f.value = v.Elem().Float()
-  s.Data.Update()
+  s.watch.Update()
 }
 
 func (f *Float64) GetFloat64() float64 {
@@ -164,7 +185,7 @@ func (f *Float64) GetFloat64() float64 {
 
 func (f *Float64) SetFloat64(value float64) {
   f.value = value
-  f.Data.Update()
+  f.watch.Update()
 }
 
 ```
@@ -203,7 +224,7 @@ func StringHandler(h Handler) wrapper {
     Parent: h,
     Kind: reflect.String,
     Getter: func(v Value) Value {
-      // v is anything, return string
+      // v is anything, return string, which is easy
       str := fmt.Sprintf("%v", v.Elem())
       return reflect.ValueOf(str) 
     },
@@ -221,6 +242,32 @@ func StringHandler(h Handler) wrapper {
   }
 }
 
+func Float64Handler(h Handler) wrapper {
+  return WrapHandler {
+    Parent: h,
+    Kind: reflect.String,
+    Getter: func(v Value) Value {
+      // v is anything, return float
+      if h.Kind() == reflect.Float64 {
+        return v
+      }
+      // just convert it into a string then parse that
+      f,_ := strconv.ParseFloat(v.Elem().String(),64)
+      return reflect.ValueOf(f) 
+    },
+    Setter: func(v Value) Value {
+      // v is float, convert it into the target type
+      switch h.Kind() {
+        // massive set of cases .... take a string, convert to kind
+      case reflect.Float64:
+        return v
+      case reflect.String:
+        str := fmt.Sprintf("%.2f", v.Elem().Float())
+        return reflect.ValueOf(str)     
+      }
+    },
+  }
+}
 ```
 
 ## Custom DataItem implementation inside user app
@@ -232,13 +279,12 @@ import (
 )
 
 // 7GUI temp converter again
+
 const KC = 273.15
-type Temperature struct {
-  binding.Float64
-}
+var Temperature = binding.NewFloat64(0)
 
 // Celcius is a wrapped handler that converts from/to celcius/kelvin
-func Celcius(t *Temperature) Handler {
+func Celcius(t *Temperature) binding.WrapHandler {
   return binding.WrapHandler{
     Parent: t.Handler,
     Kind: reflect.Float64,
@@ -256,7 +302,7 @@ func Celcius(t *Temperature) Handler {
 
 
 // Farenheit is a wrapped handler that converts from/to farenheit/kelvin
-func Farenheit(t *Temperature) Handler {
+func Farenheit(t *Temperature) binding.WrapHandler {
   return binding.WrapHandler{
     Parent: t.Handler,
     Kind: reflect.Float64,
@@ -275,15 +321,56 @@ func Farenheit(t *Temperature) Handler {
 
 ## Inside the widget lib
 ```go
-// Entry widget deals with strings
-func (e *Entry) Bind(b binding.Binding) {
- o.AddListener(binding.Binding{
- })
+
+// Bind creates a new binding using this widget 
+// and uses its base handler by default
+func (e *Entry) Bind(value binding.Bindable) *Entry {
+  b := binding.NewBinding(value, e, value)
+  if b.Handler.Kind() != reflect.String {
+    b.Handler = binding.StringHandler(h.Handler)
+  }
+  e.binding = b
+  return e
 }
 
-func (w *myWidgetType) Notify(b binding.Binding) {
-   // we can get the data from the binding
-   value := b.Handler.Get()
+// Handler (optionally) sets the handler for this binding
+func (e *Entry) Handler(h binding.Handler) *Entry {
+  if e.binding != nil {
+    e.binding.Handler = h
+  }
+  return e
+}
+
+// Unbind disconnects the widget and puts the binding out for garbage collection
+func (e *Entry) Unbind() {
+  if e.binding != nil {
+    e.Data.DeleteListener(e.binding)
+    e.binding = nil
+  }
+}
+
+func (e *Entry) Notify(b binding.Binding) {
+  if e == nil {
+    // is actually possible, so trap it here
+    return
+  }
+  // we can get the data from the binding
+  // we know that the handler always returns a string value
+  value := b.Handler.Get().String()
+  e.setText(value)
+}
+
+func (e *Entry) setText(value string) {
+  // ... do all the things here to set the text in the widget
+  // but NOT the code to update the bound data
+}
+
+func (e *Entry) SetText(value string) {
+  if e.value == value {
+    return  // nothing has changed
+  }
+  e.setText(value)
+  b.binding.Handler.SetString(value)
 }
 
 ```
@@ -301,11 +388,39 @@ import (
 func main() {
   a := app.New()
  
+  temperature := NewTemperature()
   w := a.NewWindow("Temp Converter")
   w.SetContent(widget.NewVBox(
+    widget.NewLabel("Kelvin"),
+    widget.NewEntry().Bind(temperature),
     widget.NewLabel("Celcius"),
-    widget.NewEntry().Bind()
+    widget.NewEntry().Bind(temperature).Handler(Celcius),
+    widget.NewLabel("Farenheit"),
+    widget.NewEntry().Bind(temperature).Handler(Farenheit),
+    widget.NewLabel("Temperature Slider"),
+    widget.NewSlider(0,10000).Bind(temperature),
     ))
   w.ShowAndRun()
 }
+```
+
+## Problems Addressed
+- TODO, fill this in
+- The `Binding` tuple of {Observable, Notifiable, Handler} ends up solving the relational issues 
+- Replacing the synchronous updater (with all its circular reference problems) goes away easily by replacing it with a simple queue + goroutine
+- Passing reflect.Value around simplifies the way different things can be connected together
+
+## Bad things:
+- reflect performance ?  Needs to benchmark
+
+## Cool Features and Easter Eggs
+```go
+
+// if most of the internals of databinding took interfaces in place of widgets, 
+// it becomes possible to do some new things hadnt considered before
+
+
+
+
+
 ```
