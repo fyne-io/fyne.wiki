@@ -153,7 +153,9 @@ For widgets where there is one clear primary element (such as the text of a Labe
 
 The Data Binding API extends the current Widget API to provide Bind methods for individual parts of the Widget. For example, Radio has BindOptions(List) and BindSelected(String), ProgressBar has BindMin(Float64), BindMax(Float64), BindStep(Float64), and BindValue(Float64).
 
-**TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data? How will this affect the constructors (NewSelect, NewLabel etc)?
+**TODO** Discuss how this may affect widgets that take in static data (Select, Label etc) - should that move to binding or are we going to persist both types of data?
+
+**TOD** How will this affect the constructors (NewSelect, NewLabel etc)? Should the convention be that each widget has two constructors, one takes no parameters, and the other takes static data? The former sets default values and is intended to have Bind calls chained it it, while the later should cover most simple (no data binding) use cases.
 
 # Examples
 
