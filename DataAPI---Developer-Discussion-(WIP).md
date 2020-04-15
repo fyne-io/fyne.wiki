@@ -2,7 +2,7 @@ Thinking experimentally of a higher level abstraction, using reflect and a funct
 
 I dont expect this to compile or run .. but its useful to play with the idea.
 
-##Top level interfaces
+## Top level interfaces
 ```go
 package binding
 
