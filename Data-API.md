@@ -2,6 +2,17 @@ The objective of this page is to define a Data API that could be used by all wid
 
 The Table widget has not been designed / implemented yet, but some discussion have been done with regard to the Select widget and are summarized in the next sections.
 
+# Requirements
+
+Following recent conversations we have refined a little what the requirements for data binding might be.
+The main points agreed are as follows:
+
+* The main aim is to make it simpler to bind data sources to widget content. We will need to handle primitve types, complex data and large data sets, without a complex API.
+* The API should be consistent with our approach to a clean, clear API with lots of compile checking (including type safety)
+* Support the design of direct field access and simple widget creation for the base cases with the ability to bind in addition to the main functionality
+* When data changes occur we should execute the calculations in a reliable order and avoid race conditions
+* Data types should be convertible (i.e. a float being displayed in a label (string) - with the possibility of developer controlled formatting
+
 # Introducing the DataItem, DataMap and DataSource interfaces
 
 The DataItem interface that embeds the `fmt.Stringer` interface should allow to handle complex types and at the same time allow to use the `String` method to handle labels. It also provides the opportunity to hook in to be informed of change events so that widgets can update accordingly.
