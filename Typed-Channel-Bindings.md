@@ -74,7 +74,7 @@ type Bool interface {
     Set(bool)
     SetRef(*bool)
     Listen() <-chan bool
-    Unlisten(<-chan bool)
+    OnUpdate(func(bool))
 }
 
 func EmptyBool() Bool { ... }
