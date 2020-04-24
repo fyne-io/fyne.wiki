@@ -119,7 +119,7 @@ Deprecate WidgetRenderer.Refresh - instead Widget.CreateRenderer will start a go
 Should CanvasObjects use Properties and CanvasObject.Refresh be deprecated too? - no because CanvasObjects don't have a renderer to listen to properties and trigger canvas.Refresh.
 
 ### Coding Style Changes
-Idiomatic Go does not export fields and does not put "Get" in the accessor method name [Effective Go (Getters)](https://golang.org/doc/effective_go.html#Getters). However properties must be exported and thus should either be named weirdly, or the accessors must start with "Get".
+Idiomatic Go does not put a "Get" prefix on accessor methods of unexported fields [Effective Go (Getters)](https://golang.org/doc/effective_go.html#Getters). However properties must be exported and thus should either be named weirdly, or the accessors must start with "Get".
 
 For example, a Widget has either;
 - a 'SizeProperty binding.Size' field and implements 'Size() fyne.Size' and 'SetSize(fyne.Size)'
