@@ -32,9 +32,9 @@ To illustrate this here are some possible values
 
 ## Implications 
 
-1: Badly reported hardware on Linux will be caught by a "detected must be between 0.1 and 10" for now
-1: The old "auto" or "-1" will become a "1x" multiplier so that the system scale - static or detected - is respected)
-1: Stored user preference scale will change in meaning. No problem on Windows and macOS but on Linux this could lead to some unexpected scaling... probably a minimal impact at this stage as the configuration is not widely tweaked until FyneDesk gains popularity
-1: We could put a nicer display on top of these numbers such as "smaller": 0.75, "small": 0.9: "normal": 1.0, "big": 1.25 and "bigger" 1.5. Of course it could be a sliding scale as well!
+1. Badly reported hardware on Linux will be caught by a "detected must be between 0.1 and 10" for now
+1. The old "auto" or "-1" will become a "1x" multiplier so that the system scale - static or detected - is respected)
+1. Stored user preference scale will change in meaning. No problem on Windows and macOS but on Linux this could lead to some unexpected scaling... probably a minimal impact at this stage as the configuration is not widely tweaked until FyneDesk gains popularity
+1. We could put a nicer display on top of these numbers such as "smaller": 0.75, "small": 0.9: "normal": 1.0, "big": 1.25 and "bigger" 1.5. Of course it could be a sliding scale as well!
 
 The same `FYNE_SCALE` and configuration item will be looked up - no proposal to move to a new name as noted above.
