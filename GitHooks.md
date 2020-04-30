@@ -14,8 +14,10 @@ fail_if_err () {
                 exit 1
         fi
 }
+
 NO_VENDOR=$(find . -iname '*.go' -type f | grep -v /vendor/ | grep -v /cmd/fyne/internal/mobile)
 GO_FILES=$(for file in $NO_VENDOR; do if [ "`head -n1 $file`" != "// auto-generated" ]; then echo $file; fi; done)
+
 fail_if_err "FORMAT" "[ -z $(goimports -l $GO_FILES) ]"
 fail_if_err "TEST"   "go test ./... > /dev/null"
 fail_if_err "VET"    "go vet ./..."
