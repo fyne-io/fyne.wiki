@@ -9,15 +9,13 @@ You also need to have goimports and gocyclo installed, you can do this using `go
 #!/bin/sh
 fail_if_err () {
         eval $2
-        if [[ "$?" -ne 0 ]]; then
+        if [ "$?" -ne 0 ]; then
                 echo "FAILED " $1
                 exit 1
         fi
 }
-
 NO_VENDOR=$(find . -iname '*.go' -type f | grep -v /vendor/ | grep -v /cmd/fyne/internal/mobile)
-GO_FILES=$(for file in $NO_VENDOR; do if [[ `head -n1 $file` != "// auto-generated" ]]; then echo $file; fi; done)
-
+GO_FILES=$(for file in $NO_VENDOR; do if [ "`head -n1 $file`" != "// auto-generated" ]; then echo $file; fi; done)
 fail_if_err "FORMAT" "[ -z $(goimports -l $GO_FILES) ]"
 fail_if_err "TEST"   "go test ./... > /dev/null"
 fail_if_err "VET"    "go vet ./..."
