@@ -24,6 +24,8 @@ These documents describe areas that we are currently working to define / explore
 * [[Settings API]]
 * [[Data API]]
 * [[Data API 2: Binding Package]]
+* [[Typed Channel Bindings]]
+* [[Collection Widgets]]
 * [[Scaling Revisited]]
 * [[Fyne List Proposal]]
 
