@@ -5,7 +5,8 @@ Online
 # Proposed topics
 
 * Cross platform file handling
-* 
+* Layout and container management
+* Menus and navigation
 
 # Speakers
 
