@@ -1,6 +1,6 @@
-# Location
+# Time and place
 
-Online
+Early June, online (live on our YouTube channel probably)
 
 # Proposed topics
 
