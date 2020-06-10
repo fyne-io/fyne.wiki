@@ -21,12 +21,12 @@ If you want to know more about how Fyne is designed and maintained these article
 
 These documents describe areas that we are currently working to define / explore:
 
+* [[Theme API 2]]
 * [[Settings API]]
 * [[Data API]]
 * [[Data API 2: Binding Package]]
 * [[Typed Channel Bindings]]
 * [[Collection Widgets]]
-* [[Scaling Revisited]]
 * [[Fyne List Proposal]]
 
 ## Archive
@@ -40,5 +40,6 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Input API]]
 * [[Simplify widget creation]]
 * [[Fyne App Store Proposal]]
+* [[Scaling Revisited]]
 
 There's lots to cover so if there's a topic missing please add!
