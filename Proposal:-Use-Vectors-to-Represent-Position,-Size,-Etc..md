@@ -79,5 +79,4 @@ It would be worthwhile to consider and discuss the merits of having `GetX()`, `G
 
 As a point in favor of the interface-based approach, it would become very easy to build say a `PhysicalScreenPosition` interface that returned integers, abstracting over the typecast inside of the interface methods. 
 
-
-
+It may also be worth considering whether or not the same types are sensible for both drawing to the screen, and for developers to implement canvases with. There is some (valid) concern about resource utilization with floating point values. This makes sense for implementing arbitrary geometry, but maybe not when rendering buttons.
