@@ -23,6 +23,8 @@ It should be possible to export vector graphics figures from these data visualiz
 
 ## Canvas
 
+**Note**: "canvas" is a working name, we don't want to have a confusing collision with `fyne.canvas`.
+
 A "canvas" in this context refers to a container which allows the developer to conveniently show shapes and text, ideally in an animated fashion. This would offer a superset of the functionality that the current "canvas" in Fyne offers. It may be useful to come up with a better name than "canvas" to distinguish the two.
 
 A pseudo-code example of what this might enable the user to do:
