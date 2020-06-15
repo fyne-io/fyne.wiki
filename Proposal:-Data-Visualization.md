@@ -24,6 +24,7 @@ It should be possible to export vector graphics figures from these data visualiz
 ## Canvas
 
 **Note**: "canvas" is a working name, we don't want to have a confusing collision with `fyne.canvas`.
+* New working name: *Diagram*
 
 A "canvas" in this context refers to a container which allows the developer to conveniently show shapes and text, ideally in an animated fashion. This would offer a superset of the functionality that the current "canvas" in Fyne offers. It may be useful to come up with a better name than "canvas" to distinguish the two.
 
@@ -94,6 +95,14 @@ Ideally a plotting system built in Fyne would allow:
 	* `Plot(getter func(float64)float64, xmin, xmax, xstep float64, ...)`
 	* `Plot(getter func(int)float64, howmany int)`
 	* Different use cases may lend themselves to one or the other
+
+### Prior Art: dchart
+
+https://speakerdeck.com/ajstarks/dchart-charts-from-deck-markup
+
+**TODO**
+
+(thank you Anthony!)
 
 ### Prior Art: fc/chart
 
