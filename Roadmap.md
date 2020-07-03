@@ -8,8 +8,7 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| 1.2.4 | 13 April | Mobile fixes for screen size, preferences storage and bug fixes for packaging and window management |
-| [1.3](https://github.com/fyne-io/fyne/milestone/7)   | 6 June   | File dialogs, notifications, many new widgets |
+| [1.3.1](https://github.com/fyne-io/fyne/milestone/10)   | TBC July | Bug fixes for the 1.3.x series |
 | [2.0](https://github.com/fyne-io/fyne/milestone/6)   | TBC September | Data binding, animations, drag and drop |
 | [3.0](https://github.com/fyne-io/fyne/milestone/9)   | TBC 2021 | Multimedia, UI designer, Localisation |
 
@@ -17,7 +16,7 @@ Every stage of development should follow our [[design]] principles as well as ex
 
 # Projects
 
-## Full featured application framework
+## Fully featured application framework
 
 This phase provides all the APIs and tools that make it possible to deliver rich, smart UI applications that integrate with all of our [[supported platforms]].
 
