@@ -89,7 +89,7 @@ You will see that type bindings can be created using a new anonymous variable, o
 
 # Impact on existing widgets
 
-The introduction of the DataItem and DatSource interfaces will **break** the current API for the Radio and Checkbox widgets.
+The introduction of the DataItem and DataList interfaces will **break** the current API for the Radio and Checkbox widgets.
 The break is related to the type changes for the `Selected`, `Options` and `OnChanged` fields.
 
 ## Example implementation for the Select widget
@@ -104,14 +104,14 @@ type Select struct {
 	Selected binding.String
 	Options  binding.StringList
 
-	OnChanged func(DataItem) `json:"-"`
+	OnChanged func(String)
 	hovered   bool
 	popover   *PopOver
 }
 
-func NewSelect(options DataSource, changed func(DataItem)) *Select {
+func NewSelect(options binding.StringList, changed func(binding.DataItem)) *Select {
 	combo := &Select{baseWidget{}, nil, options, changed, false, nil}
-	options.AddListener(func(DataSource) {
+	options.AddListener(func(binding.StringList) {
 		combo.Refresh()
 	}())
 
@@ -119,4 +119,3 @@ func NewSelect(options DataSource, changed func(DataItem)) *Select {
 	return combo
 }
 ```
-
