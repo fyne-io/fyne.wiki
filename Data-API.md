@@ -1,6 +1,6 @@
-The objective of this page is to define a Data API that could be used by all widget that need to handle data like Select, Radio, Checkbox and Table. 
+The objective of this page is to define a Data Binding API that could be used by all widgets that need to handle data like Select, Radio, Checkbox, List and Table. 
 
-The Table widget has not been designed / implemented yet, but some discussion have been done with regard to the Select widget and are summarized in the next sections.
+The List and Table widgets have not been designed / implemented yet, but some discussion have been done with regard to existing widgets and are summarized in the next sections.
 
 # Requirements
 
@@ -13,58 +13,79 @@ The main points agreed are as follows:
 * When data changes occur we should execute the calculations in a reliable order and avoid race conditions
 * Data types should be convertible (i.e. a float being displayed in a label (string) - with the possibility of developer controlled formatting
 
-# Introducing the DataItem, DataMap and DataSource interfaces
+# Introducing the DataItem, DataMap and DataList interfaces
 
-The DataItem interface that embeds the `fmt.Stringer` interface should allow to handle complex types and at the same time allow to use the `String` method to handle labels. It also provides the opportunity to hook in to be informed of change events so that widgets can update accordingly.
+The DataItem interface defines functions to add and remove listeners. These listeners provide the opportunity to hook in to be informed of change events so that widgets can update accordingly. Type specific implementations of this interface will provide access to the actual data.
+The callback is of a defined type rather than an anonymous API so that it can me removed later without additional index parameters.
 
 ```go
+type DataItemListener interface {
+	DataChanged(DataItem)
+}
+
 type DataItem interface {
-  String() string
-  AddListener(func(DataItem))
+	AddListener(DataItemListener)
+	RemoveListener(DataItemListener)
 }
 ```
 
 The DataMap interface is like a DataItem except that it has many items each with a name.
-It extends DataItem so that anything returning an item can also return a map.
 The change listener is called when an item (or multiple) within the map is changed.
 
 ```go
+type DataMapListener interface {
+	DataChanged(DataMap)
+}
+
 type DataMap interface {
-  DataItem
-  Get(string) DataItem
-  AddListener(func(DataMap))
+	AddListener(DataMapListener)
+	RemoveListener(DataMapListener)
+	Get(string) DataItem
 }
 ```
 
-The DataSource interface defines an interface that returns multiple `DataItem`s you can consider it like
+The DataList interface defines an interface that returns multiple `DataItem`s you can consider it like
 `[]DataItem` except that it can support lazy loading and advanced features like paging.
 The change listener is notified if the number if items in the source changes - an addition or deletion - but not if items within it change.
 
 ```go
-type DataSource interface {
-  Count() int
-  Get(int) DataItem
-  AddListener(func(DataSource))
+type DataListListener interface {
+	DataChanged(DataList)
+}
+
+type DataList interface {
+	AddListener(DataListListener)
+	RemoveListener(DataListListener)
+	Length() int
+	Get(int) DataItem
 }
 ```
 
-The `Get(int)` from `DataSource` could also return a `DataMap`, if the widget you have built expects it.
+Future extensions such as PagedDataList may be added to bundle more complex data behaviours within the toolkit.
 
-Future extensions such as PagedDataSource may be added in the future.
+## Data Types
 
-## DataSource helpers
-
-We can add helper functions such as the creation of a data from string or data source from a slice.
+The bindings provide various implementations to handle standard types: bool, float64, int, string.
+These types all follow the same pattern, we use "string" to illustrate:
 
 ```go
-func NewDataItem(Stringer) DataItem {}
-func NewDataItemFromString(string) DataItem {}
+type String interface {
+	DataItem
+	Get() string
+	Set(string)
+}
 
-func NewDataMapFromMap([string]DataItem) DataMap {}
+func NewString() String {
+	blank := ""
+	return &stringBind{&blank}
+}
 
-func NewDataSourceFromSlice([]DataItem) DataSource
-func NewDataSourceFromStrings([]string) DataSource
+func BindString(s *string) String {
+	return &stringBind{val: s}
+}
 ```
+
+You will see that type bindings can be created using a new anonymous variable, or by binding to an existing variable using a pointer.
 
 # Impact on existing widgets
 
@@ -80,8 +101,8 @@ import "fmt"
 
 type Select struct {
 	baseWidget
-	Selected DataItem
-	Options  DataSource
+	Selected binding.String
+	Options  binding.StringList
 
 	OnChanged func(DataItem) `json:"-"`
 	hovered   bool
