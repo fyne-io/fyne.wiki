@@ -91,6 +91,7 @@ You will see that type bindings can be created using a new anonymous variable, o
 
 As a strictly typed API the data you wish to bind may not match the expected type of the widget. For these situations there will be conversion helpers that can format or parse one type from another.
 
+### Option 1
 If we updated the DataItem (or a sub-interface like ValueItem) includes a new function `func Get() interface{}` then we could do some conversions that take any binding, for example:
 
 ```go
@@ -98,6 +99,8 @@ func Format(string, DataItem) String // takes a format string (like fmt.Sprintf)
 func ParseFloat(String) Float // takes a string binding and parses the value to create a float binding, in error uses zero value
 func Trunc(Float) Int // takes a float binding and converts it to an int binding
 ```
+
+### Option 2
 
 If we decide to stick with the sapecific type binding we will need to generate many variations of each (which could make a very complex API). Although the Parse and Trunc examples don't become multiples, the format would - as follows:
 
@@ -109,6 +112,15 @@ func FloatToString(Float) String
 ```
 
 Having said that this is a more complex API, it does mean that we could more easily make these two-way bindings, such that IntToString which normally would render ints as a string, using "%d" format, would be able to convert that string back to an int if it is changed.
+
+### Option 3
+
+A third option assumes that most type conversion is for string representations of all types (including user defined bind types).
+In this version the DataItem interface would include add a new `String() String` method that adapts the type to a new string binding.
+The returned binding would need to support both encoding (so it can be displayed more easily) and decoding (so that if the string representation is written to it could update the original typed value).
+
+In this situation a `Label` could just advertise `Bind(DataItem)` instead of requiring `Bind(String)`.
+If used in an `Entry` then the string could be reversed to the (for example) int.
 
 # Impact on existing widgets
 
