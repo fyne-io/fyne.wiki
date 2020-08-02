@@ -93,7 +93,7 @@ As a strictly typed API the data you wish to bind may not match the expected typ
 
 If we updated the DataItem (or a sub-interface like ValueItem) includes a new function `func Get() interface{}` then we could do some conversions that take any binding, for example:
 
-```
+```go
 func Format(string, DataItem) String // takes a format string (like fmt.Sprintf) and a data binding to return a string binding
 func ParseFloat(String) Float // takes a string binding and parses the value to create a float binding, in error uses zero value
 func Trunc(Float) Int // takes a float binding and converts it to an int binding
@@ -101,7 +101,7 @@ func Trunc(Float) Int // takes a float binding and converts it to an int binding
 
 If we decide to stick with the sapecific type binding we will need to generate many variations of each (which could make a very complex API). Although the Parse and Trunc examples don't become multiples, the format would - as follows:
 
-```
+```go
 func FormatIntToString(string, Int) String // convert int to string bindng
 func IntToString(Int) String // because the type is known we could remove the format requirement
 func FormatFloatToString(string, Float) String
