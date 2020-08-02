@@ -87,6 +87,29 @@ func BindString(s *string) String {
 
 You will see that type bindings can be created using a new anonymous variable, or by binding to an existing variable using a pointer.
 
+## Converting types
+
+As a strictly typed API the data you wish to bind may not match the expected type of the widget. For these situations there will be conversion helpers that can format or parse one type from another.
+
+If we updated the DataItem (or a sub-interface like ValueItem) includes a new function `func Get() interface{}` then we could do some conversions that take any binding, for example:
+
+```
+func Format(string, DataItem) String // takes a format string (like fmt.Sprintf) and a data binding to return a string binding
+func ParseFloat(String) Float // takes a string binding and parses the value to create a float binding, in error uses zero value
+func Trunc(Float) Int // takes a float binding and converts it to an int binding
+```
+
+If we decide to stick with the sapecific type binding we will need to generate many variations of each (which could make a very complex API). Although the Parse and Trunc examples don't become multiples, the format would - as follows:
+
+```
+func FormatIntToString(string, Int) String // convert int to string bindng
+func IntToString(Int) String // because the type is known we could remove the format requirement
+func FormatFloatToString(string, Float) String
+func FloatToString(Float) String
+```
+
+Having said that this is a more complex API, it does mean that we could more easily make these two-way bindings, such that IntToString which normally would render ints as a string, using "%d" format, would be able to convert that string back to an int if it is changed.
+
 # Impact on existing widgets
 
 The introduction of the `DataItem` and `DataList` interfaces will **break** the current API for the `Radio` and `Checkbox` widgets.
