@@ -2,35 +2,7 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
-# fyne.File
-
-To support managing documents and files across multiple platforms we cannot simply pass around file paths for the generic `io` handling. On some platforms files use a URI instead of path. Some platforms also require that we call privileged API to read the data, so we should wrap them and handle this automatically.
-
-```go
-type FileReader interface {
-    io.ReadCloser
-    Name()     string
-    URI()      string
-}
-
-type FileWriter interface {
-    io.WriteCloser
-}
-```
-
-The `fyne.FileReader` type will be returned by the `dialog.ShowOpenFile()` callback and the `file.FileWriter` will be returned by the callback of `dialog.ShowSaveFile()`.
-Usage of the reader and writer streams will handle permissions etc automatically but **must** be Close()d after use.
-
-In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this the developer will use the file identifier (from previously calling `FileReader.URI()`), and then pass that to the following function:
-
-```go
-func OpenFileFromURI(uri string) (FileReader, error)
-func SaveFileToURI(uri string) (FileWriter, error)
-```
-
-In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
-
-# App.Documents 
+# App.Storage 
 
 A place where an application can store user documents - within the standard user documents directory.
 This will usually be a simple filesystem abstraction but may vary across different platforms.
@@ -57,7 +29,7 @@ Delete a named document from the storage.
 Return a list of available document names for the given application.
 
 ---
-> # After 1.3?
+> # After 1.4?
 ---
 
 # App.Preferences
@@ -95,6 +67,40 @@ Get the content of a named cache entry.
 ## Remove
 
 Clear the content of a named cache entry.
+
+---
+> # Released in 1.3
+---
+
+
+# fyne.URI
+
+To support managing documents and files across multiple platforms we cannot simply pass around file paths for the generic `io` handling. On some platforms files use a URI instead of path. Some platforms also require that we call privileged API to read the data, so we should wrap them and handle this automatically.
+
+```go
+type URIReadCloser interface {
+    io.ReadCloser
+    Name()     string
+    URI()      string
+}
+
+type URIWriteCloser interface {
+    io.WriteCloser
+    URI()      string
+}
+```
+
+The `fyne.URIReadCloser` type will be returned by the `dialog.ShowOpenFile()` callback and the `file.URIWriteCloser` will be returned by the callback of `dialog.ShowSaveFile()`.
+Usage of the reader and writer streams will handle permissions etc automatically but **must** be Close()d after use.
+
+In addition to this a developer may wish to re-open an existing file reference (for example, storing an accessed file in a "recent" list. To do this the developer will use the file identifier (from previously calling `URIReadCloser.URI()`), and then pass that to the following function:
+
+```go
+func OpenFileFromURI(uri string) (URIReadCloser, error)
+func SaveFileToURI(uri string) (URIWriteCloser, error)
+```
+
+In addition the documents section described below will use this type so that the storage behind the scenes can be appropriate to the operating system.
 
 ---
 > # Released in 1.2
