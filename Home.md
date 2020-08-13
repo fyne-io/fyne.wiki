@@ -28,6 +28,7 @@ These documents describe areas that we are currently working to define / explore
 * [[Typed Channel Bindings]]
 * [[Collection Widgets]]
 * [[Fyne List Proposal]]
+* [[Fyne Thumbnail Proposal]]
 
 ## Archive
 
