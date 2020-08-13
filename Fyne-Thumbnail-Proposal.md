@@ -1,6 +1,25 @@
 At some point in the near future Fyne will need the ability to create thumbnails and load them as well as load them from cache.  I am not familiar with thumbnailing outside of Linux using the xdg/fdo thumbnail manager spec.  At a brief glance it would seem to use Window's system we would need to do it natively using syscalls.  I would imagine we would need to do thumbnailing natively on ios/android as well due to storage locations and permissions.  For now I have a working solution in FyFoto that follows the xdg/fdo spec and adapts to fallbacks for cross platform.  Thumbnailing is done in a go routine and this is what the current code looks like:
 
 ```go
+package main
+
+import (
+	"crypto/md5"
+	"encoding/hex"
+	"fmt"
+	"image"
+	"image/png"
+	"math"
+	"os"
+	"os/user"
+	"time"
+
+	"fyne.io/fyne"
+	"fyne.io/fyne/canvas"
+
+	"golang.org/x/image/draw"
+)
+
 func thumbnail(ff *FyFoto, thumbQueue <-chan gridImage, quitQueue <-chan string) {
 	for {
 		select {
