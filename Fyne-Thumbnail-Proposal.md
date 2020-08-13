@@ -132,3 +132,4 @@ Considerations:
 * Should we consider doing the thumbnails natively on platforms that require them be done that way including syscalls?
 * Should we add in an API to switch the thumbnail size between the specs NORMAL and LARGE choices or should we just stick to NORMAL?
 * What milestone would this need to be a part of?
+* This code is taken from fyfoto and will need to better handle thumbnail storage paths/locations on platforms other than linux - We have a where to store API already in progress that this would use.
