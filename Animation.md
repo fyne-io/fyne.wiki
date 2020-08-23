@@ -65,5 +65,8 @@ If repeat is set the duration will not lapse, but reset after duration and loop.
 # Questions
 
 * How can we register animations on the canvas / canvasobject
+
+> Perhaps Canvas.Animate(CanvasObject, Animator)?
+
 * Should we do some reflection to manage properties directly? (i.e. `NewColorPropertyAnimation(start, stop, propName, duration, func)`)
 * What types of things might people do? :)
