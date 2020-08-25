@@ -1,16 +1,18 @@
-Using the upcoming Data API/Bindings we can begin to create widgets that can take advantage.
+A new List widget implementation is now in progress and you can see the status of the implementation here:
+https://github.com/fyne-io/fyne/pull/1253
 
-The most requested/needed of these widgets is likely a List.
+The List widget embeds a ScrollContainer, creates a listLayout internally that is the content of the ScrollContainer and manages items by keeping a pool of recycled canvas objects that are reused as the ScrollContainer scrolls.
 
-The list widget should be performant and to achieve that we have the following proposal:
-* The list widget will have a layout that contains a scroller
-* The list widget will use a layout that determines the visible viewport of the scroller and only creates/shows the visible list items +/- 3 items above and below the visible area.  This calculation can be done by determining the total number of list items through the data api and then determining the size of a list item.  For instance - if the list has 100 items, and each item has a height of 20, which will be determined from the height of the first item since items will expand horizontally and not vertically, the total height of the list will be 2000 pixels.  If the visible viewport of the scroller is y = 100 and h = 200, we know the visible items that will be 100 / 20 (the item height) - which will be item 5, through 300 / 20 - (300 being y + height) will be item 15. +/- 3 items above and below tells us that we will need to create list items 2 through 18.
-* As the scroller scrolls this math can be redone and the objects can be reused and updated with the new list item content that we get from the data api.
-* The items can be reused because list will assume all items are the same layout/widget/etc... I.e. all are labels, or all are an hbox with an icon and label, etc...  This information will be determined from the first item. This will keep the list performant and allow it to easily handle large lists.
+The current implementation of List requires that all objects be the same, aka homogeneous, and the sizing that List uses to determine it's recycling and layout are all based off the minimum size of a list item.
 
-One question that remains - how should we determine a minimum width for the list items.  Should it be:
-* Explicitly set by the developer?  
-* Maths based off of finding the largest list item and using it's width? Either on the fly or as data is set
-* Be ignored and allow the parent of the list to control?  I.e. a max width layout would just expand it but being in a border on a border layout would make it unviewable?
-* Based off the width of the first item?
-* And for any of the above, Should the scroller have the ability to disable scroll directions so that we truncate rather than expand items horizontally?
+List does not need any access to data as it is able to manage the List content by making use of CreateItem and UpdateItem fields providing only the index of the appropriate list item to the developer.  List is able to do this by knowing that all list items are the same size, and knowing the total count of list items.
+
+The List widget provides the following fields:
+* Length func() int - A function that the developer will set that List uses to ask for the total number of list items
+* CreateItem func() fyne.CanvasObject - A function that the developer will set that List uses to ask for a new list item.  This function will also be used to determine the minimum width and height of a list item which List will use to perform it's layout and recycling calculations. A CanvasObject must be returned to list.
+* UpdateItem func(index int, item fyne.CanvasObject) - A function that the developer will set that List calls to allow the developer to update the contents of a list item.  The List will prove the index of the list item and visible canvas object containing the list item.
+* OnItemSelected func(index int, item fyne.CanvasObject) - A function that the developer will set that List calls to alert the developer that an item has been selected.  List provides the index of the list item and visible canvas object containing the list item.
+
+The list widget provides the following api:
+* func NewList(length func() int, createItem func() fyne.CanvasObject, updateItem func(index int, item fyne.CanvasObject)) *List
+NewList is a constructor that takes the Length, CreateItem, and UpdateItem functions described above as arguments and returns a new List object.
