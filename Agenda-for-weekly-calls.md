@@ -2,7 +2,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 ## Sep 25th:
 
-
+- FileDialog -> ListableURI contributions
+- Table progress
 
 ## Sep 18th:
 
