@@ -1,5 +1,10 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Oct 9th:
+
+-
+- Android bugs & mobile release process
+
 ## Sep 25th:
 
 - FileDialog -> ListableURI contributions
