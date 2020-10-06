@@ -1,3 +1,5 @@
+The Card widget is available since 1.4 release.
+
 # Motivation
 
 The existing "group" container is lacking in certain features and requires some improvements. Rather than iterating on that concept, this proposal suggests replacing it with a new "card" widget that will implement a superset of the functionality the "group" offers.
