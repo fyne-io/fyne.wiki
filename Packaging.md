@@ -1,1 +1,0 @@
-Moved to [Fyne website](https://fyne.io//develop/distribution.html)
