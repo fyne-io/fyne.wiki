@@ -1,1 +1,0 @@
-This page moved to the [Fyne Tour](https://tour.fyne.io/widget/form.html) (widget section).
