@@ -2,7 +2,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 ## Oct 9th:
 
-- Landing Tree/Table 
+- Landing Tree/Table
+- LiveCD project :)
 - Android bugs & mobile release process
 - Start towards 1.4 release
 
