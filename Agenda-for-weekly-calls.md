@@ -3,6 +3,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Oct 9th:
 
 - Landing Tree/Table
+- File dialog locations merge
 - LiveCD project :)
 - Android bugs & mobile release process
 - Start towards 1.4 release
