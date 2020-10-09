@@ -21,6 +21,7 @@ To help ensure consistent code and user-experience we are building this list of 
   - imports
   - CGo
   - consts
+  - enums
   - vars
 
 * File should have a single exported type (with some small exceptions) and the following grouping of contents should be followed:
