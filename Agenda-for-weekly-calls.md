@@ -1,5 +1,9 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Oct 16th:
+
+- Prioritising 1.4 tickets
+
 ## Oct 9th:
 
 - Landing Tree/Table
