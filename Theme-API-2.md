@@ -38,7 +38,7 @@ An approach like this would allow us to use something like a JSON store or other
 A loaded theme could provide all the values, or delegate to a builtin fallback.
 Certain APIs such as "ThemeFromJSON" would load from a JSON string or "ThemeFromTheme" could create a new theme in code that overloads the values from the default theme...
 
-## Benefits
+## Benefits
 
 By taking this approach we can
 
