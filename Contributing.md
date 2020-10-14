@@ -30,15 +30,15 @@ To help ensure consistent code and user-experience, we are building this list of
   - exported type (i.e. Widget)
     - type constructor(s)
     - exported methods
-    - non-exported type methods
-  - additional non-exported types (i.e. a `WidgetRenderer` - in the same order as above)
+    - unexported type methods
+  - additional unexported types (i.e. a `WidgetRenderer` - in the same order as above)
 
 * Within each grouping above methods should be in alphabetical order.
 * Package functions (i.e. those functions without a type) should be in a separate file, named `pkgname.go`, with the following content order:
 
   - [header - see above]
   - exported functions
-  - non-exported functions
+  - unexported functions
 
 * Packages with a main function (normally applications) should have a `main.go` file that follows this structure:
 
