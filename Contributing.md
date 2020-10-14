@@ -1,21 +1,21 @@
 If you're thinking about contributing to the Fyne project - thanks!
 
-To help ensure consistent code and user-experience we are building this list of standards we follow and ask all contributors to consider this when working on anything to feed into the project.
+To help ensure consistent code and user-experience, we are building this list of standards we follow and ask all contributors to consider this when working on anything to feed into the project.
 
 # Commits
 
-* Source control is using GitFlow - this means that develop is our default branch and master always follows our most recent release. New features should be branched from, and merge back into, develop.
+* Source control is using GitFlow - this means that `develop` is our default branch and `master` always follows our most recent release. New features should be branched from, and merged back into, `develop`.
 * Each commit should have 1 purpose. Fixing whitespace or refactoring should be split from feature additions or bug fixing.
-* Continuous integration is run on our main branches and any pull request must pass our standard checks
+* Continuous integration is run on our main branches and any pull request must pass our standard checks.
 
 # Code style
 
-* All new code should have tests
-* Go code will be formatted in the Go default style - this means tab indents amongst other things. Your code can be updated with "goimports -w ." before pushing code
-* Try to keep methods short, with clear naming
-* Where possible check corner cases and input errors at the top of a method and exit early
-* The main body of a function should be the least-indented code, where possible
-* All Go files should have a standardised ordering of the header (everything apart from types and functions) as follows:
+* All new code should have tests.
+* Go code will be formatted in the Go default style - this means tab indents amongst other things. Your code can be updated with `goimports -w .` before pushing code.
+* Try to keep methods short, with clear naming.
+* Where possible, check corner cases and input errors at the top of a method and exit early.
+* The main body of a function should be the least-indented code, where possible.
+* All Go files should have a standardized ordering of the header (everything apart from types and functions) as follows:
 
   - package
   - imports
@@ -30,15 +30,15 @@ To help ensure consistent code and user-experience we are building this list of 
   - exported type (i.e. Widget)
     - type constructor(s)
     - exported methods
-    - unexported type methods
-  - additionnal unexported types (i.e. a WidgetRenderer - in the same order as above)
+    - non-exported type methods
+  - additional non-exported types (i.e. a `WidgetRenderer` - in the same order as above)
 
-* Within each grouping above methods should be in alphabetical order
+* Within each grouping above methods should be in alphabetical order.
 * Package functions (i.e. those functions without a type) should be in a separate file, named `pkgname.go`, with the following content order:
 
   - [header - see above]
   - exported functions
-  - unexported functions
+  - non-exported functions
 
 * Packages with a main function (normally applications) should have a `main.go` file that follows this structure:
 
