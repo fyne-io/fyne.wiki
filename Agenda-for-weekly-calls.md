@@ -2,6 +2,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 ## Oct 16th:
 
+- BuildMode enum states
+- Any further FileTree discussion?
 - Prioritising 1.4 tickets
 
 ## Oct 9th:
