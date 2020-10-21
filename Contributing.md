@@ -48,18 +48,11 @@ To help ensure consistent code and user-experience, we are building this list of
 * Struct initialization should either be single line, or with each field on a new line, but not a hybrid of the two.
 
 ```go
-// Yes
 myType{Foo: f, Bar: r, Baz: z}
 
-// Yes
 myType{
   Foo: f,
   Bar: r,
-  Baz: z,
-}
-
-// No
-myType{Foo: f, Bar: r,
   Baz: z,
 }
 ```
@@ -67,14 +60,7 @@ myType{Foo: f, Bar: r,
 * We prefer inline error assignment and check, unless the error is being used elsewhere, this helps keep the scope of the variable small.
 
 ```go
-// Yes
 if err := myFunc(); err != nil {
-  // Handle error
-}
-
-// No
-err := myFunc()
-if err != nil {
   // Handle error
 }
 ```
