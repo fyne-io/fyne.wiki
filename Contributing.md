@@ -45,4 +45,19 @@ To help ensure consistent code and user-experience, we are building this list of
   - [header - see above]
   - main
 
+# Naming
+
+As well as following the Go code style and our file format organisation mentioned above it is also important for code contributions to match our naming scheme. This makes code easier to read in the future and, for public APIs, helps with discoverability and documentation as well.
+
+The following aspects of naming will be checked during a review process (assuming the basic "golint" has already passed):
+
+* Naming should be clear and spelled using US English
+* Names should be unambiguous but not too long, full words are normally preferred with a few exceptions (such as 'a' for fyne.App or 'w' for a fyne.Window)
+* Public types should have a constructor function with prefix "New...", this function should take the parameters of elements required for a well functioning object.
+* Although optional items should not appear in constructors, a particularly common usage of some parameters could be presented through additional constructors.
+* Enum types (groups of consts using `iota`) should have a named type and would normally this type as a prefix for namespacing
+* Callback functions that can be set by external developers should be prefixed with "On...", for example "OnTapped" or "OnChanged"
+
+---
+
 More information about higher level contributions can be found on our [website](http://fyne.io/contribute).
