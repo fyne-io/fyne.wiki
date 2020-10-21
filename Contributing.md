@@ -64,6 +64,21 @@ myType{Foo: f, Bar: r,
 }
 ```
 
+* We prefer inline error assignment and check, unless the error is being used elsewhere, this helps keep the scope of the variable small.
+
+```go
+// Yes
+if err := myFunc(); err != nil {
+  // Handle error
+}
+
+// No
+err := myFunc()
+if err != nil {
+  // Handle error
+}
+```
+
 # Naming
 
 As well as following the Go code style and our file format organisation mentioned above it is also important for code contributions to match our naming scheme. This makes code easier to read in the future and, for public APIs, helps with discoverability and documentation as well.
