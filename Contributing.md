@@ -54,9 +54,9 @@ The following aspects of naming will be checked during a review process (assumin
 * Naming should be clear and spelled using US English
 * Names should be unambiguous but not too long, full words are normally preferred with a few exceptions (such as 'a' for fyne.App or 'w' for a fyne.Window)
 * Public types should have a constructor function with prefix "New...", this function should take the parameters of elements required for a well functioning object.
-* Although optional items should not appear in constructors, a particularly common usage of some parameters could be presented through additional constructors.
-* Enum types (groups of consts using `iota`) should have a named type and would normally this type as a prefix for namespacing
-* Callback functions that can be set by external developers should be prefixed with "On...", for example "OnTapped" or "OnChanged"
+* Although optional items should not appear in constructors, a particularly common usage of some parameters could be presented through additional constructors, using a "With..." suffix, like "NewButtonWithIcon".
+* Enum types (groups of consts using `iota`) should have a named type and would normally add this type name as a prefix for namespacing
+* Callback functions that can be set by external developers should be prefixed with "On..." and use the past tense, for example "OnTapped" or "OnChanged"
 
 ---
 
