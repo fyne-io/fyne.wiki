@@ -1,6 +1,6 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
-## Oct 25th:
+## Oct 23th:
 
 - What's still required for 1.4?
 - Final release plan
