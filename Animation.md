@@ -59,8 +59,8 @@ NewColorAnimation(color.Black, color.White, time.Second, func(c color.Color) {
 # Runtime
 
 When an animation is included on a canvas object it's Tick() is called every frame from when the item becomes visible to when the duration elapses
-(or when the item is hidden, if that is earlier).
-If repeat is set the duration will not lapse, but reset after duration and loop.
+(or when the animation ends, if that is earlier).
+If repeat is set the duration will not lapse, but reset after duration and start again.
 
 # Questions
 
@@ -70,3 +70,9 @@ If repeat is set the duration will not lapse, but reset after duration and loop.
 
 * Should we do some reflection to manage properties directly? (i.e. `NewColorPropertyAnimation(start, stop, propName, duration, func)`)
 * What types of things might people do? :)
+
+# Suggestions
+
+* Add Animation.Start() and Animation.Stop() to hide the details of canvas registration (rather like CanvasObject.Refresh() does).
+* Leaving CanvasObject specific registration for later, more object specific, API.
+* Leave out reflection for now - just pass functions until we learn more...
