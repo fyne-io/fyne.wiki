@@ -76,3 +76,5 @@ If repeat is set the duration will not lapse, but reset after duration and start
 * Add Animation.Start() and Animation.Stop() to hide the details of canvas registration (rather like CanvasObject.Refresh() does).
 * Leaving CanvasObject specific registration for later, more object specific, API.
 * Leave out reflection for now - just pass functions until we learn more...
+
+* Split animations between those that run without context, and those that control a canvas object (as hinted above). Items controlling a canvasobject may need to be registered on a canvas, but the former don't so we can just register them on the driver. Such as `Driver.StartAnimation`
