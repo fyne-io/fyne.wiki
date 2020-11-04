@@ -51,3 +51,9 @@ By taking this approach we can
 This is of course a massive change. All apps that currently provide a custom theme will fail to compile.
 As `SetTheme(Theme)` is part of the main `App` API this probably needs to be a breaking change. 
 To ease the transition we could rename the current `Theme` interface to `OldTheme` or similar, and provide a helper to convert, such as `theme.OldThemeAdapter(OldTheme) Theme` which will do the reverse lookups to avoid developers having to completely re-implement their code.
+
+## Other thoughts
+
+As pointed out in @jkvatne work we need to figure out how to add shading and other features so buttons can have clearly differentiated states whether default/high importance etc.
+
+![](https://user-images.githubusercontent.com/11456832/92357582-61ac9280-f0e8-11ea-929e-b086345a3084.png)
