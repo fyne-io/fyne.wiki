@@ -1,5 +1,10 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Nov 13th:
+
+- Collection widget "active" state discussion
+- Bugfix release 1.4.1 blockers / timescale
+
 ## Oct 23th:
 
 - What's still required for 1.4?
