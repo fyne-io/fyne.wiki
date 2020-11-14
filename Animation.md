@@ -11,7 +11,8 @@ Most of the animation basics are now on `develop` branch, there are things we sh
 
 * Auto-Reverse animation (loop or not)
 * Cursor blink
-* button tap animation (relpacing the simple delayed color change)
+* Button tap animation (replacing the simple delayed color change)
+* Select tap and hover animation
 
 ## Exploration
 
@@ -26,7 +27,7 @@ Taken from Slack / Twitter
 * Ripple effects
 * Loaders
 * Fade in from screen edge (mobile?), look at the C# UWP library
-* Storyboard animtion (see above)
+* Storyboard animation (see above)
 * Tweening.
 
 
