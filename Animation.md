@@ -15,6 +15,7 @@ Most of the animation basics are now on `develop` branch, there are things we sh
 
 ## Exploration
 
+* Debugging support - slowing frames or adding more to slow the animation in a debug mode
 * Should we do some reflection to manage properties directly? (i.e. `NewColorPropertyAnimation(start, stop, propName, duration, func)`) (also called "storyboard animation" it seems)
 
 ## Requests
