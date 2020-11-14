@@ -3,6 +3,36 @@ Whilst this is possible using goroutines and calculations with lots of refresh m
 
 This proposal amims to make it much simpler to animate elements that will refresh with the renderer - with the ability to optimise internally for the graphical context.
 
+# TODO
+
+Most of the animation basics are now on `develop` branch, there are things we should explore, as follows:
+
+## Features planned
+
+* Auto-Reverse animation (loop or not)
+* Cursor blink
+* button tap animation (relpacing the simple delayed color change)
+
+## Exploration
+
+* Should we do some reflection to manage properties directly? (i.e. `NewColorPropertyAnimation(start, stop, propName, duration, func)`) (also called "storyboard animation" it seems)
+
+## Requests
+
+Taken from Slack / Twitter
+
+* Window Transitions
+* Ripple effects
+* Loaders
+* Fade in from screen edge (mobile?), look at the C# UWP library
+* Storyboard animtion (see above)
+* Tweening.
+
+
+---
+
+# Archive
+
 # Basics
 
 The start of animator is anything that uses, or embeds the `Animator` struct.
@@ -63,10 +93,6 @@ When an animation is included on a canvas object it's Tick() is called every fra
 If repeat is set the duration will not lapse, but reset after duration and start again.
 
 # Questions
-
-* How can we register animations on the canvas / canvasobject
-
-> Perhaps Canvas.Animate(CanvasObject, Animator)?
 
 * Should we do some reflection to manage properties directly? (i.e. `NewColorPropertyAnimation(start, stop, propName, duration, func)`)
 * What types of things might people do? :)
