@@ -3,6 +3,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Nov 20th:
 
 - Too many custom dialogs in the `dialog` package?
+- Funding update
 
 ## Nov 13th:
 
