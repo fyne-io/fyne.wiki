@@ -1,5 +1,9 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Nov 20th:
+
+- Too many custom dialogs in the `dialog` package?
+
 ## Nov 13th:
 
 - Collection widget "active" state discussion
