@@ -24,10 +24,7 @@ These documents describe areas that we are currently working to define / explore
 * [[Animation]]
 * [[Theme API 2]]
 * [[Settings API]]
-* [[Data API]]
-* [[Data API 2: Binding Package]]
-* [[Typed Channel Bindings]]
-* [[Collection Widgets]]
+* [[Keyboard API]]
 * [[Fyne Thumbnail Proposal]]
 
 ## Archive
@@ -43,5 +40,9 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Fyne App Store Proposal]]
 * [[Scaling Revisited]]
 * [[Fyne List Proposal]]
+* [[Collection Widgets]]
+* [[Data API]]
+* [[Data API 2: Binding Package]]
+* [[Typed Channel Bindings]]
 
 There's lots to cover so if there's a topic missing please add!
