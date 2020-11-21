@@ -8,6 +8,12 @@ To help ensure consistent code and user-experience, we are building this list of
 * Each commit should have 1 purpose. Fixing whitespace or refactoring should be split from feature additions or bug fixing.
 * Continuous integration is run on our main branches and any pull request must pass our standard checks.
 
+# Adding API
+
+* Adding new (public) API needs to be done with careful thought - once added it must be maintained for a long time.
+* Try to match naming and terminology unless introducing a new concept
+* Every new API will need to have a "// Since: x.y.z" line that is the next version number - if you are unsure which version to use, ask in the pull request or chat room
+
 # Code style
 
 * All new code should have tests.
