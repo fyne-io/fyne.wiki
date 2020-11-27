@@ -1,8 +1,8 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
-## Nov 27th:
+## Dec 4th:
 
-- Proposal of 1.4.2 release next week
+- Final additions to 1.4.2 release
 - Theme 2 PR for discussion
 
 ## Nov 20th:
