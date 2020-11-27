@@ -1,5 +1,10 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Nov 27th:
+
+- Proposal of 1.4.2 release next week
+- Theme 2 PR for discussion
+
 ## Nov 20th:
 
 - Too many custom dialogs in the `dialog` package?
