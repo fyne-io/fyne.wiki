@@ -49,6 +49,15 @@ To capture the details here is the information we get for the top left alpha key
 
 **From this summary it seems like there are two modes of operation - sometimes users expect shortcuts to move (where other english letters are available) and sometimes they should stay (when the language is completely different)?**
 
+In the following table we attempt to locate the 'c' key, and then perform the copy shortcutkeykey
+
+| layout    | key      | scancode | name | shortcut | notes |
+|-----------|----------|----------|------|----------|-------|
+| en-US mac | 67 (KeyC)| 8        | c    | yes | |
+| AZERTY mac| 67       | 8        | c    | yes | |
+| Russian   | 67       | 8        | c    | yes | (could be coincidence) |
+| Dvorak    | 73 (KeyI)| 34       | c    | yes | |
+
 # Proposal
 
 Currently a Key is defined as: `type KeyName string`, which provides for an abstraction layer like GLFW does.
