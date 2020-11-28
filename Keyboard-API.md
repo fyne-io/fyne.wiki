@@ -35,6 +35,20 @@ Currently we simply:
 
 * (if visible char)
 
+## GLFW
+
+In the GLFW driver we deal with hardware keys, these have a scancode, an ID and a name.
+To capture the details here is the information we get for the top left alpha key ('Q' in Qwerty) in various scenarios:
+
+| layout    | key      | scancode | name | notes |
+|-----------|----------|----------|------|-------|
+| en-US mac | 81 (KeyQ)| 12       | q    | |
+| AZERTY mac| 81       | 12       | a    | (shortcurs mapped to different keys) |
+| Russian   | 81       | 12       | й    | (same shortcuts work) |
+| Dvorak    | 81       | 12       | '    | (shortcuts mapped to different keyskeys) |
+
+**From this summary it seems like there are two modes of operation - sometimes users expect shortcuts to move (where other english letters are available) and sometimes they should stay (when the language is completely different)?**
+
 # Proposal
 
 Currently a Key is defined as: `type KeyName string`, which provides for an abstraction layer like GLFW does.
