@@ -3,6 +3,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Dec 4th:
 
 - Final additions to 1.4.2 release
+- fyne.io/x/fyne repo proposal
 - Theme 2 PR for discussion
 
 ## Nov 20th:
