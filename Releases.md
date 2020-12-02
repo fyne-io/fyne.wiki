@@ -1,4 +1,4 @@
-
+This is our calendar of pending releases and important dates. For more information about what is in each see the [[Roadmap]] or the linked milestones.
 
 ## 1.4 (under maintenance)
 
