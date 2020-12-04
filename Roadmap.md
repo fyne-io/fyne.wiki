@@ -11,7 +11,7 @@ Upcoming releases:
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | [1.4](https://github.com/fyne-io/fyne/milestone/11) | TBC October | List, Table, Input Validation and UI Refresh |
-| [2.0](https://github.com/fyne-io/fyne/milestone/6)   | TBC December | Data binding, animations, flexible theming |
+| [2.0](https://github.com/fyne-io/fyne/milestone/6)   | TBC Jan 2021 | Data binding, animations, flexible theming |
 | [3.0](https://github.com/fyne-io/fyne/milestone/9)   | TBC 2021 | Multimedia, UI designer, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
