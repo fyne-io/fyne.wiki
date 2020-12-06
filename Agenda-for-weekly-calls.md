@@ -1,5 +1,9 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Dec 11th:
+
+- remaining breaking changes for 2.0
+
 ## Dec 4th:
 
 - Final additions to 1.4.2 release
