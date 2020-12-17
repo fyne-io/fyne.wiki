@@ -3,6 +3,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Dec 18th:
  - Removal of all old deprecations before 2.0.
  - Merry Christmas to everyone 🎄🎅.
+  - #1509
+  - #1665
 
 ## Dec 11th:
 
