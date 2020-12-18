@@ -5,6 +5,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 - Coordinate system to float32
 - #1509
 - #1665
+- MapData (last binding PR)
 - Removal of all old deprecations before 2.0.
 
 ## Dec 11th:
