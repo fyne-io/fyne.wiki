@@ -1,0 +1,76 @@
+# Introduction
+
+Following the discussion on 2020-12-18 relating to [#1509](https://github.com/fyne-io/fyne/issues/1509) and [#1665](https://github.com/fyne-io/fyne/pull/1665), several decisions have been made relating to what methods should be part of the `URI` interface, and which should be helper methods in the `storage` package. This proposal summarizes the decisions made, the rationale, and invites further discussion by the Fyne community. Please add any discussion to the *Discussion* section below.
+
+# Decision Reached 2020-12-18
+
+The `URI` and `ListableURI` interfaces should fully encapsulate all implementation functions required to interact with both the URI itself, as well as the resource that it references. Helper methods placed in the `storage` package will be used only to handle meta-level considerations, such as passing data between multiple URI implementations. A future "registry" system will be used for the purpose of allowing specific URI implementations to be associated with URI schemes for the purpose of hydrating URIs from strings.
+
+Note however that it is possible and allowed for a specific URI implementation to handle multiple schemes. For example, a URI of a given scheme might return a URI of a different scheme as it's parent. However, it is obviously necessary that the URI implementation must internally define or otherwise be aware of all other URI schemes it needs to interact with in such cases. This is expected that this will come up rarely.
+
+This means that nearly all current URI-related functionality will be rolled into either the `URI` or `ListableURI` implementations, including `Parent`, `Child`, `ReaderFrom`, and `WriterTo` will be folded into the interface implementations (as part of [#1665](https://github.com/fyne-io/fyne/pull/1665)). Methods that cannot be supported by the URI scheme will simply throw errors (and new error types will be created to allow this to be checked for in particular). We note that it may be possible to read or write data to a `ListableURI`, even though this may seem unintuitive sine it is normally impossible to obtain a reader or writer for a filesystem directory.
+
+The `Parent` of any URI must definitionally be listable, therefore `Parent` should return a `ListableURI`. Taken the other way around, it follows that only a `ListableURI` can have a `Child()`. Going forward, `Driver.ListerForURI` will be removed, and listing a URI will cause the produced list of children to be of the `ListableURI` type if they are listable (`ListerForURI` will become a utility method that performs a type conversion, to avoid breaking the API). 
+
+We further agreed that we should lean towards having more API endpoints to expose more semantic information to the underlying URI optimization. For example a `Rename` operation on a remote filesystem gives the implementation the opportunity to perform the rename on the remote end.
+
+
+## Proposed API Structure
+
+Changed items are marked with a **!** symbol.
+
+`URI`
+* `Extension() string`
+* `Name() string`
+* `MimeType() string`
+* `Scheme() string`
+* **!** `Parent() (ListableURI, error)`
+* **!** `ReaderFrom() (URIReadCloser, error)`
+* **!** `WriterTo() (URIWriteCloser, error)`
+* **!** `Copy(URI) error`
+    * This method should copy the referenced resource to some destination URI without modifying the original
+* **!** `Rename(URI) error`
+    * This method should rename the reference resource to some destination URI, deleting or otherwise overwriting the referenced URI if it exists already
+* **!** `Delete(URI) error`
+    * This method should delete, remove, or otherwise destroy the referenced resource
+
+`ListableURI`
+* `URI`
+* **!** `List() ([]URI, error)`
+    * The method signature remains unchanged, but this method will now ensure that returned children are of type `ListableURI` if appropriate, so they can be cast back to `ListableURI` using a normal type assertion.
+* **!** `Child(string) (URI, error)`
+    * This method should instantiate a new URI nested below the referenced resource. For example, creating a child of a directory.
+
+`Storage`
+* **!** `Move(URI, URI) error`
+    * This method reads the contents of it's first operand, writes the read data to the second operand, and then deletes the first operand. This is similar to `URI.Rename()`, but can work across URI schemes that do not know about each other.
+* **!** `Duplicate(URI, URI) error`
+    * This method works identically to `Move()`, but does not delete it's first operand. It is the counterpart to `URI.Copy()`.
+* **!** `RegisterURIImplementation(string, URIImplementation)`
+    * This method registers a URI implementation associated with a string scheme.
+* **!** `NewURI(string) (URI, error)`
+    * This method uses an internal registry to call the appropriate `NewURI()` method based on the scheme of the string URI.
+
+**!** `URIImplementation`
+* **!** `NewURI(string) (URI, error)`
+    * This method should create a new URI backed by the underlying URI implementation. If the URI is listable, it should be created as a `ListableURI` and returned as a `URI`, so it can later be upcast if needed.
+
+New error types:
+
+* `URIOperationNotSupported` - the requested `URI` or `ListableURI` API endpoint is not supported by the underlying implementation. For example, attempting to call `ReaderFrom()` on a `ListableURI` instance representing a filesystem directory would fail with this error.
+* `URIOperationImpossible` - the requested operation is supported by the underlying implementation, but violates some constraint internal to that implementation. For example, attempting to create an unrepresentable state on an LDAP server might fail with this error.
+
+## Rationale
+
+There was considerable dialog in the 2020-12-18 meeting about the tension between what should be accomplished via *registration* (having the developer register a callback function associated with a scheme), versus what can be accomplished by adding methods to interfaces. At various points, we tried to divide these ideas up along various lines, such as operations done on the URI, versus operations done on the resource that the URI references. The ultimate conclusion was that the vast majority of Fyne's users (developers) will be using URIs but not implementing them, and on that basis we should prioritize creating the easiest to use API, and that moving as much functionality as possible into the URI/ListableURI interfaces would make a more ergonomic API.
+
+This decision was made with the knowledge in mind that:
+
+* The basis on which functionality is moved into the URI/ListableURI interface is arbitrary and based on a subjective notion of what makes an API pleasant to use.
+* This will make it more difficult for people to implement new URIs.
+
+# Edit History
+
+* 2020-12-18 - Charles - Initial Version
+
+# Discussion
