@@ -74,3 +74,8 @@ This decision was made with the knowledge in mind that:
 * 2020-12-18 - Charles - Initial Version
 
 # Discussion
+
+This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
+
+I wonder if `URI.ReaderFrom` and `WriterTo` might be nicer as `Reader` and `Writer` names? Just a thought.
+Also should this cover the deprecated items for removal, or is that covered elsewhere do you think?
