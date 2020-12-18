@@ -2,10 +2,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 ## Dec 18th:
 - Merry Christmas to everyone 🎄🎅.
-
 - Removal of all old deprecations before 2.0.
 - Coordinate system to float32
-
 - #1509
 - #1665
 
