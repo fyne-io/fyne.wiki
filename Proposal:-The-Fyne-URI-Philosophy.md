@@ -80,13 +80,13 @@ Charles: This seems to capture our discussion well. `NewURI` probably does not n
 
 ---
 
-Charles: I wonder if `URI.ReaderFrom` and `WriterTo` might be nicer as `Reader` and `Writer` names? Just a thought.
+Andy: I wonder if `URI.ReaderFrom` and `WriterTo` might be nicer as `Reader` and `Writer` names? Just a thought.
 
 Stuart: Agreed
 
 ---
 
-Charles: Also should this cover the deprecated items for removal, or is that covered elsewhere do you think?
+Andy: Also should this cover the deprecated items for removal, or is that covered elsewhere do you think?
 
 Stuart: I don't see a huge upside to separating them
 
