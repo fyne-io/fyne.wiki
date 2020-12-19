@@ -6,9 +6,9 @@ Following the discussion on 2020-12-18 relating to [#1509](https://github.com/fy
 
 The `URI` and `ListableURI` interfaces should fully encapsulate all implementation functions required to interact with both the URI itself, as well as the resource that it references. Helper methods placed in the `storage` package will be used only to handle meta-level considerations, such as passing data between multiple URI implementations. A future "registry" system will be used for the purpose of allowing specific URI implementations to be associated with URI schemes for the purpose of hydrating URIs from strings.
 
-Note however that it is possible and allowed for a specific URI implementation to handle multiple schemes. For example, a URI of a given scheme might return a URI of a different scheme as it's parent. However, it is obviously necessary that the URI implementation must internally define or otherwise be aware of all other URI schemes it needs to interact with in such cases. This is expected that this will come up rarely.
+Note however that it is possible and allowed for a specific URI implementation to handle multiple schemes. For example, a URI of a given scheme might return a URI of a different scheme as it's parent. However, it is obviously necessary that the URI implementation must internally define or otherwise be aware of all other URI schemes it needs to interact with in such cases. It is expected that this will come up rarely.
 
-This means that nearly all current URI-related functionality will be rolled into either the `URI` or `ListableURI` implementations, including `Parent`, `Child`, `ReaderFrom`, and `WriterTo` will be folded into the interface implementations (as part of [#1665](https://github.com/fyne-io/fyne/pull/1665)). Methods that cannot be supported by the URI scheme will simply throw errors (and new error types will be created to allow this to be checked for in particular). We note that it may be possible to read or write data to a `ListableURI`, even though this may seem unintuitive sine it is normally impossible to obtain a reader or writer for a filesystem directory.
+This means that nearly all current URI-related functionality will be rolled into either the `URI` or `ListableURI` implementations. Methods including `Parent`, `Child`, `ReaderFrom`, and `WriterTo` will be folded into the interface implementations (as part of [#1665](https://github.com/fyne-io/fyne/pull/1665)). Methods that cannot be supported by the URI scheme will simply throw errors (and new error types will be created to allow this to be checked for in particular). We note that it may be possible to read or write data to a `ListableURI`, even though this may seem unintuitive since it is normally impossible to obtain a reader or writer for a filesystem directory.
 
 The `Parent` of any URI must definitionally be listable, therefore `Parent` should return a `ListableURI`. Taken the other way around, it follows that only a `ListableURI` can have a `Child()`. Going forward, `Driver.ListerForURI` will be removed, and listing a URI will cause the produced list of children to be of the `ListableURI` type if they are listable (`ListerForURI` will become a utility method that performs a type conversion, to avoid breaking the API). 
 
@@ -39,7 +39,7 @@ Changed items are marked with a **!** symbol.
 * **!** `List() ([]URI, error)`
     * The method signature remains unchanged, but this method will now ensure that returned children are of type `ListableURI` if appropriate, so they can be cast back to `ListableURI` using a normal type assertion.
 * **!** `Child(string) (URI, error)`
-    * This method should instantiate a new URI nested below the referenced resource. For example, creating a child of a directory.
+    * This method should instantiate a new URI nested below the referenced resource. For example, creating a child of a directory. Again, the returned child should be of type `ListableURI` if appropriate so it can be cast back to `ListableURI` using a normal type assertion.
 
 `Storage`
 * **!** `Move(URI, URI) error`
@@ -72,10 +72,36 @@ This decision was made with the knowledge in mind that:
 # Edit History
 
 * 2020-12-18 - Charles - Initial Version
+* 2020-12-18 - Stuart - Proposals and Typo Fixes
 
 # Discussion
 
-This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
+Charles: This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
 
-I wonder if `URI.ReaderFrom` and `WriterTo` might be nicer as `Reader` and `Writer` names? Just a thought.
-Also should this cover the deprecated items for removal, or is that covered elsewhere do you think?
+---
+
+Charles: I wonder if `URI.ReaderFrom` and `WriterTo` might be nicer as `Reader` and `Writer` names? Just a thought.
+
+Stuart: Agreed
+
+---
+
+Charles: Also should this cover the deprecated items for removal, or is that covered elsewhere do you think?
+
+Stuart: I don't see a huge upside to separating them
+
+---
+
+Stuart: Could `Duplicate` be called `Clone`?
+
+---
+
+Stuart: Could `RegisterURIImplementation` / `URIImplementation` be shortened?
+
+---
+
+Stuart: `URIOperationImpossible` sounds like it is outside the realm of possibility rather than something was attempted and did not succeed. How about `URIOperationFailed`, or just return the underlying error?
+
+---
+
+Stuart: Will there still be a `storage.NewFileURI` utility to avoid all the duplication of `storage.NewURI("file://"+path)` in the common case of file handling?
