@@ -105,3 +105,24 @@ Stuart: `URIOperationImpossible` sounds like it is outside the realm of possibil
 ---
 
 Stuart: Will there still be a `storage.NewFileURI` utility to avoid all the duplication of `storage.NewURI("file://"+path)` in the common case of file handling?
+
+---
+
+Charles:
+
+> Stuart: Could `Duplicate` be called `Clone`?
+
+Fine with me.
+
+> Stuart: Could `RegisterURIImplementation` / `URIImplementation` be shortened?
+
+Does anyone have a suggestion here? Perhaps Handler instead of Implementation?
+
+> Stuart: `URIOperationImpossible` sounds like it is outside the realm of possibility rather than something was attempted and did not succeed. How about `URIOperationFailed`, or just return the underlying error?
+
+Where appropriate, the underlying error should be returned. The idea with `URIOperationImpossible` was that some of the operations defined by the API may not make sense in the context of whatever resource the URI represents, and there isn't an underlying error that makes sense. It probably won't come up that much though, so we can drop it and re-add later if needed.
+
+> Stuart: Will there still be a `storage.NewFileURI` utility to avoid all the duplication of `storage.NewURI("file://"+path)` in the common case of file handling?
+
+I'm not opposed. Realistically dealing with local files is going to be the happy path and the common case. 
+
