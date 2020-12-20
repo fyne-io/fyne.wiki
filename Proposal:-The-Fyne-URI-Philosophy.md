@@ -76,7 +76,7 @@ This decision was made with the knowledge in mind that:
 
 # Discussion
 
-Charles: This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
+Andy: This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
 
 ---
 
