@@ -126,3 +126,18 @@ Where appropriate, the underlying error should be returned. The idea with `URIOp
 
 I'm not opposed. Realistically dealing with local files is going to be the happy path and the common case. 
 
+---
+
+Tilo: 
+
+**Note**: Unfortunately I missed the chat about this all. Therefore I might now have inappropriate objections that might vanish after I have a better understanding. 
+
+I think that the `URI` interface offers too much functionality. IMO an URI and a resource are two different things and the URI should only be used to reference a resource. Honestly, I can’t even see the need of an interface for `URI` at all. Why is one implementation not sufficient for the functionality that the _current_ `URI` interface provides?
+
+Regarding access (reader, writer) to the resource: I think, this is something a repository should provide. It would take an URI as key and then provide access to the resource for this URI. It also would know which kind of URIs (schemes) it supports.
+
+Regarding high-level convenience access (copy, move, delete): These should be limited to the storage package methods. I cannot see any advantage of `src.Copy(dest)` over `storage.Copy(src, dest)`. It just bloats the interface.
+
+The registry should not be for URIs but for repositories, e.g. one could register an `S3Repository` for the `s3` scheme which provides access to S3 objects. The registration could either be done via `RegisterRepostory(repo, scheme)` or `RegisterRepository(repo)` where the repository provides the supported schemes. I think both would have their use-cases. While the latter is more convenient, the former allows better control, especially when there are more than one repository for a scheme around.
+
+A repository would provide access to resources (reader, writer, rename/move (atomic), delete). I think the whole listing stuff (parent/children) would also belong to the repository.
