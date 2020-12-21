@@ -141,3 +141,27 @@ Regarding high-level convenience access (copy, move, delete): These should be li
 The registry should not be for URIs but for repositories, e.g. one could register an `S3Repository` for the `s3` scheme which provides access to S3 objects. The registration could either be done via `RegisterRepostory(repo, scheme)` or `RegisterRepository(repo)` where the repository provides the supported schemes. I think both would have their use-cases. While the latter is more convenient, the former allows better control, especially when there are more than one repository for a scheme around.
 
 A repository would provide access to resources (reader, writer, rename/move (atomic), delete). I think the whole listing stuff (parent/children) would also belong to the repository.
+
+---
+
+Charles:
+
+The points Tilo raised were indeed some of the things that came up in discussion. Unfortunately, I think my notes didn't capture things at a granular enough level...
+
+> I think that the `URI` interface offers too much functionality. IMO an URI and a resource are two different things and the URI should only be used to reference a resource. Honestly, I can’t even see the need of an interface for `URI` at all. Why is one implementation not sufficient for the functionality that the _current_ `URI` interface provides?
+
+The duality between a resource versus a reference to a resource is something we groused about for some time. The proposed implementation is not very philosophically pure in this regard. I think the simplest way to put it is that the `URI` interface is now really a way of mediating access to an implementation of all of the stuff you can do on a resource of a given type. It handles far more functionality than is required to simply manipulate a URI string.
+
+On closer examination, we found that many seemingly simple concepts like `Parent()`, `Child()`, and so on are in fact not so simple, and may require functionality specific to a given URI scheme. By moving these types of methods into the URI interface, it makes it possible for the individual implementation to define the behavior they need.
+
+> Regarding access (reader, writer) to the resource: I think, this is something a repository should provide. It would take an URI as key and then provide access to the resource for this URI. It also would know which kind of URIs (schemes) it supports.
+
+I think that is more or less equivalent, but with more steps/complexity. The notion with moving `ReaderTo` and `WriterFrom` into the `URI` interface is that we no longer have to maintain such a repository, and also allows moving that functionality out of the driver (which a registry based approach would also solve). Ultimately, the purpose of a URI is going to be to either read or write to it (or perform some higher-order operation that boils down to reads and writes). If you will grant that the `URI` interface handles functionality relevant to both the reference and to that-which-is-referenced, I think you will agree that mediating read and write access is appropriate to place here.
+
+> Regarding high-level convenience access (copy, move, delete): These should be limited to the storage package methods. I cannot see any advantage of `src.Copy(dest)` over `storage.Copy(src, dest)`. It just bloats the interface.
+
+Irrespective of the previous points, I must disagree on this strongly. What constitutes a Copy, Move, Delete, etc. will vary by the underlying implementation. Performing a copy on an `ssh://` by copying all of the data to the local end, then pushing it back up to the remote is clearly the wrong thing to do here. This was the rationale behind having `Copy()` versus `Duplicate()`, and `Rename()` versus `Move()`. The versions in the `URI` interface give the implementation the opportunity to do something more optimal (such as trigger an operation on a remote server, or leveraging an OS level API).
+
+This could also be solved by using a registry that allows URI implementors to register callbacks for these things a-la-cart. I think we (the folks on the call) all agreed that this would produce an un-ergonomic and complicated API.
+
+For clarity to future readers: that I think what you (Tilo) is calling a *repository*, we are calling a *registry* or *registration* in my notes and earlier in this article.
