@@ -165,3 +165,37 @@ Irrespective of the previous points, I must disagree on this strongly. What cons
 This could also be solved by using a registry that allows URI implementors to register callbacks for these things a-la-cart. I think we (the folks on the call) all agreed that this would produce an un-ergonomic and complicated API.
 
 For clarity to future readers: that I think what you (Tilo) is calling a *repository*, we are calling a *registry* or *registration* in my notes and earlier in this article.
+
+---
+
+Tilo:
+
+I’m still not convinced that a rich URI is the way to go.
+
+First regarding “repository”: I called it that way because this is what it is called in the Onion Architecture (which you probably already knew). In the end it does not matter if you call it repository, database, storage or whatever. I will stick to repository. And I don’t think that you meant this with “registry”. In my understanding a registry is basically some kind of mapping (like URI scheme to repository).
+
+> On closer examination, we found that many seemingly simple concepts like `Parent()`, `Child()`, and so on are in fact not so simple, and may require functionality specific to a given URI scheme. By moving these types of methods into the URI interface, it makes it possible for the individual implementation to define the behavior they need.
+
+`Parent()` and `Child()` (or `Children()`) are not a property or concept of URI at all. They are a properties or relations that the resource _might_ have. The resource is managed by the repository and therefore the hierarchical access to resources has to be implemented there.
+
+> I think that is more or less equivalent, but with more steps/complexity. 
+
+Yes, and no. Yes, it is equivalent. I cannot see where there are more steps involved. No, it is not more complex, only more obvious.
+
+> The notion with moving `ReaderTo` and `WriterFrom` into the `URI` interface is that we no longer have to maintain such a repository […].
+
+That’s not really an advantage because you only move the implementation into the URI (where it does not belong).
+
+> Ultimately, the purpose of a URI is going to be to either read or write to it (or perform some higher-order operation that boils down to reads and writes).
+
+I don’t think so. The ultimate purpose of a URI is already encoded in its name: “Resource Identifier”. It should identify a resource. The ultimate purpose of that _resource_ is to be accessed in some way. But this access is not performed through the URI but through some repository.
+
+> If you will grant that the `URI` interface handles functionality relevant to both the reference and to that-which-is-referenced, I think you will agree that mediating read and write access is appropriate to place here.
+
+I won’t grant that :). I think the URI should be restricted to what it is: an identifier. The resource access should be done by repositories.
+
+> Irrespective of the previous points, I must disagree on this strongly. What constitutes a Copy, Move, Delete, etc. will vary by the underlying implementation. Performing a copy on an `ssh://` by copying all of the data to the local end, then pushing it back up to the remote is clearly the wrong thing to do here. This was the rationale behind having `Copy()` versus `Duplicate()`, and `Rename()` versus `Move()`. The versions in the `URI` interface give the implementation the opportunity to do something more optimal (such as trigger an operation on a remote server, or leveraging an OS level API).
+
+I cannot see where a repository (let’s say an S3 repository or an SSH repository) cannot perform an optimized (server-side) copy when `.Copy(dest, src)` is called. Why do you think that only an implementation in a specific URI could do that?
+
+I still think it is better to implement a repository and register it for one or multiple URI schemes instead of bloating the interface of something that is meant to be an identifier.
