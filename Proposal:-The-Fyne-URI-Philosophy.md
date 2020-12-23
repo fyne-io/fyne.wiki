@@ -238,3 +238,16 @@ read := storage.ReadFromURIString(uriString)
 ```
 
 Plus, I’m still not convinced that we need an URI _interface_ at all. One could argue that special URI implementations (like `MailURI`, `S3URI`, `HTTPSURI`, `FileURI` etc.) allow special validation/parsing implementation. But also in this case, I think that this should not be part of the URI but of the repository that uses it as key. The repository knows exactly which URI values are valid. The URI implementation should not implement more than the URI RFC (3986 AFAIK).
+
+---
+Andy
+
+We are talking 15 - 20 methods to handle all the functionality of a storage provider - that feels cluttered if they are all package level definitions.
+We could move it to a `Repository` type that the user can look up like `storage.RepositoryFor(uri.Scheme())` but then you run the risk of the following, which would be really bad:
+
+```
+u := storage.NewFileURI("/my/path")
+r := storage.RepositoryFor(u.Scheme())
+u = storage.NewURI("https://google.com/favicon.ico")
+r.ReadFrom(u) // this either does nothing or goes boom...
+```
