@@ -199,3 +199,24 @@ I won’t grant that :). I think the URI should be restricted to what it is: an 
 I cannot see where a repository (let’s say an S3 repository or an SSH repository) cannot perform an optimized (server-side) copy when `.Copy(dest, src)` is called. Why do you think that only an implementation in a specific URI could do that?
 
 I still think it is better to implement a repository and register it for one or multiple URI schemes instead of bloating the interface of something that is meant to be an identifier.
+
+---
+
+Andy:
+
+As far as I can see these are conceptually similar. One proposal is URI for identification and access, the other is that URI is identification and Repositiory handles access.
+
+In this case the former would support shorthand like:
+```
+read := storage.NewURI(uriString).ReadFrom()
+```
+However if we expose the repository separately then it becomes
+```
+uri := storage.NewURI(uriString)
+read := storage.RepositoryFor(uri.Scheme()).ReadFrom(uri)
+```
+
+I hope that captures the discussion. Both require a repository / registry, but one is providing syntactic sugar over the look-up.
+In the implementation it will not be so straight forward, but from a users point of view this is the difference.
+
+My preference is to hide the details of the repository from day-to-day usaage, though registering custom providers would still need to be a public API.
