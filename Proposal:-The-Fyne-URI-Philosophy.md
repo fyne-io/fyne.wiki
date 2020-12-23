@@ -207,11 +207,11 @@ Andy:
 As far as I can see these are conceptually similar. One proposal is URI for identification and access, the other is that URI is identification and Repositiory handles access.
 
 In this case the former would support shorthand like:
-```
+```go
 read := storage.NewURI(uriString).ReadFrom()
 ```
 However if we expose the repository separately then it becomes
-```
+```go
 uri := storage.NewURI(uriString)
 read := storage.RepositoryFor(uri.Scheme()).ReadFrom(uri)
 ```
@@ -245,7 +245,7 @@ Andy
 We are talking 15 - 20 methods to handle all the functionality of a storage provider - that feels cluttered if they are all package level definitions.
 We could move it to a `Repository` type that the user can look up like `storage.RepositoryFor(uri.Scheme())` but then you run the risk of the following, which would be really bad:
 
-```
+```go
 u := storage.NewFileURI("/my/path")
 r := storage.RepositoryFor(u.Scheme())
 u = storage.NewURI("https://google.com/favicon.ico")
