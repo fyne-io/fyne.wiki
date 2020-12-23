@@ -219,4 +219,22 @@ read := storage.RepositoryFor(uri.Scheme()).ReadFrom(uri)
 I hope that captures the discussion. Both require a repository / registry, but one is providing syntactic sugar over the look-up.
 In the implementation it will not be so straight forward, but from a users point of view this is the difference.
 
-My preference is to hide the details of the repository from day-to-day usaage, though registering custom providers would still need to be a public API.
+My preference is to hide the details of the repository from day-to-day usage, though registering custom providers would still need to be a public API.
+
+---
+
+Tilo:
+
+Good summary, Andy.
+
+I don’t say there should not be convenience methods. I only say they should not be part of the URI interface:
+```go
+uri := storage.NewURI(uriString)
+read := storage.ReadFrom(uri)
+```
+Or even:
+```go
+read := storage.ReadFromURIString(uriString)
+```
+
+Plus, I’m still not convinced that we need an URI _interface_ at all. One could argue that special URI implementations (like `MailURI`, `S3URI`, `HTTPSURI`, `FileURI` etc.) allow special validation/parsing implementation. But also in this case, I think that this should not be part of the URI but of the repository that uses it as key. The repository knows exactly which URI values are valid. The URI implementation should not implement more than the URI RFC (3986 AFAIK).
