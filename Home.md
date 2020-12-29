@@ -26,6 +26,7 @@ These documents describe areas that we are currently working to define / explore
 * [[Settings API]]
 * [[Keyboard API]]
 * [[Fyne Thumbnail Proposal]]
+* [[File Dialog Design]]
 
 ## Archive
 
