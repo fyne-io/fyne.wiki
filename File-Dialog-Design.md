@@ -11,4 +11,3 @@ This section is for discussions and ideas that we can form into issues and pull 
 * multi select
 * create directory
 * path traversal (bread crumb) ?
-* extension/MIMEtype filtering ?
