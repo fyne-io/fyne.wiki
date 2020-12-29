@@ -251,3 +251,33 @@ r := storage.RepositoryFor(u.Scheme())
 u = storage.NewURI("https://google.com/favicon.ico")
 r.ReadFrom(u) // this either does nothing or goes boom...
 ```
+
+---
+Andy
+
+Another thought. We could keep the repository provider and URI completely seperate whilst delivering the same convenience.
+
+```go
+type StorageRepository interface // would implement the required functionality
+type URI interface // declares the helpers as with the convenience focused design
+
+type uriImpl struct {// would implement the core URI logic, plus helpers like the following
+    res string
+}
+
+func (u URI) Read() (fyne.URIReadCloser, error) {
+    repo := repoForScheme(u.Scheme())
+    if repo == nil {
+        return nil, errUnsupportedScheme
+    }
+
+    return repo.Read(u)
+}
+```
+
+This should provide a separation along with high levels of convenience.
+Developers looking to extend the functionality would do something like:
+
+```go
+storage.AddStorageProvider(scheme string, repo StorageRepository)
+```
