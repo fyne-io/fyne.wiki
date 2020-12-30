@@ -18,3 +18,5 @@ This section is for discussions and ideas that we can form into issues and pull 
   - can someone provide more information about how this would differ from the existin breadcrumb buttons?
 * choosing extension/mime type filtering inside ui
   - is this not normally set by developers?
+* sort by name, type, size, creation/modification time
+* cloud storage providers
