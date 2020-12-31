@@ -84,6 +84,10 @@ The following aspects of naming will be checked during a review process (assumin
 * Enum types (groups of consts using `iota`) should have a named type and would normally add this type name as a prefix for namespacing
 * Callback functions that can be set by external developers should be prefixed with "On..." and use the past tense, for example "OnTapped" or "OnChanged"
 
+# Proposals
+
+If you want to propose and discuss a change to the Fyne project, you should refer to the [[Contributing: Proposals]] page.
+
 ---
 
 More information about higher level contributions can be found on our [website](http://fyne.io/contribute).
