@@ -1,3 +1,7 @@
+Update 2020-12-31: this proposal has been implemented in [#1661](https://github.com/fyne-io/fyne/pull/1661).
+
+---
+
 I'm new around here, and this was something that niggled me while I was writing my first application to get a feel for Fyne.
 
 There are at least two different types: [fyne.Position](https://github.com/fyne-io/fyne/blob/a0665a73f46213ce9d9353858039132a09e15359/geometry.go#L5) and [fyne.Size](https://github.com/fyne-io/fyne/blob/a0665a73f46213ce9d9353858039132a09e15359/geometry.go#L33) that are different ways of thinking of a 2-tuple.
