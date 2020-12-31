@@ -47,5 +47,6 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Data API 2: Binding Package]]
 * [[Typed Channel Bindings]]
 * [[Proposal: Use Vectors to Represent Position, Size, Etc.]]
+* [[Proposal: Cards]]
 
 There's lots to cover so if there's a topic missing please add!
