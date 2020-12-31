@@ -357,3 +357,14 @@ New error types:
 * `URIOperationNotSupported` - the requested `URI` API endpoint is not supported by the underlying implementation. For example, attempting to call `ReaderFrom()` on a `URI` instance representing a filesystem directory would fail with this error.
 * `URIOperationImpossible` - the requested operation is supported by the underlying implementation, but violates some constraint internal to that implementation. For example, attempting to create an unrepresentable state on an LDAP server might fail with this error.
 * `URINotListable` - if `List()` is called on a URi which is not listable.
+
+---
+
+*Thu Dec 31 04:21:19 PM EST 2020 / Charles*
+
+Some additional comments pulled over from slack:
+
+* `Name()`, `Scheme()`, and `Extension()` do not belong to the `Repository` interface since they are simply URI string parsing ; they should not be implemented there (leaving the above unmodified for posterity). 
+* `ListableURI` is really just an implicit form of caching whether or not something is listable. A better argument than used above for moving `List()` to URI and adding `IsListable()` is that it allows caching of this information to be handled explicitly.
+* On that note, some performance optimizations (e.g. avoiding calling `stat()` on files on a remote machine to check `IsListable()` by caching this information) require caching. A `func (URI) Refresh()` should be added to the `URI` struct (and a corresponding function call in the `Repository` interface) as a way of explicitly telling the repository it needs to flush any caches relating to the URI.
+* We may want or need to add some kind of configuration method (e.g. a KVP store) to allow tuning repositories (e.g. configuring caching behavior, or passing flags to some underlying program or driver). This change can be made additively later, so is out-of-scope for this proposal.
