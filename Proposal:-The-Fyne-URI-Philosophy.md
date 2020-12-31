@@ -10,7 +10,7 @@ Note however that it is possible and allowed for a specific URI implementation t
 
 This means that nearly all current URI-related functionality will be rolled into either the `URI` or `ListableURI` implementations. Methods including `Parent`, `Child`, `ReaderFrom`, and `WriterTo` will be folded into the interface implementations (as part of [#1665](https://github.com/fyne-io/fyne/pull/1665)). Methods that cannot be supported by the URI scheme will simply throw errors (and new error types will be created to allow this to be checked for in particular). We note that it may be possible to read or write data to a `ListableURI`, even though this may seem unintuitive since it is normally impossible to obtain a reader or writer for a filesystem directory.
 
-The `Parent` of any URI must definitionally be listable, therefore `Parent` should return a `ListableURI`. Taken the other way around, it follows that only a `ListableURI` can have a `Child()`. Going forward, `Driver.ListerForURI` will be removed, and listing a URI will cause the produced list of children to be of the `ListableURI` type if they are listable (`ListerForURI` will become a utility method that performs a type conversion, to avoid breaking the API). 
+The `Parent` of any URI must definitionally be listable, therefore `Parent` should return a `ListableURI`. Taken the other way around, it follows that only a `ListableURI` can have a `Child()`. Going forward, `Driver.ListerForURI` will be removed, and listing a URI will cause the produced list of children to be of the `ListableURI` type if they are listable (`ListerForURI` will become a utility method that performs a type conversion, to avoid breaking the API).
 
 We further agreed that we should lean towards having more API endpoints to expose more semantic information to the underlying URI optimization. For example a `Rename` operation on a remote filesystem gives the implementation the opportunity to perform the rename on the remote end.
 
@@ -124,13 +124,13 @@ Where appropriate, the underlying error should be returned. The idea with `URIOp
 
 > Stuart: Will there still be a `storage.NewFileURI` utility to avoid all the duplication of `storage.NewURI("file://"+path)` in the common case of file handling?
 
-I'm not opposed. Realistically dealing with local files is going to be the happy path and the common case. 
+I'm not opposed. Realistically dealing with local files is going to be the happy path and the common case.
 
 ---
 
-Tilo: 
+Tilo:
 
-**Note**: Unfortunately I missed the chat about this all. Therefore I might now have inappropriate objections that might vanish after I have a better understanding. 
+**Note**: Unfortunately I missed the chat about this all. Therefore I might now have inappropriate objections that might vanish after I have a better understanding.
 
 I think that the `URI` interface offers too much functionality. IMO an URI and a resource are two different things and the URI should only be used to reference a resource. Honestly, I can’t even see the need of an interface for `URI` at all. Why is one implementation not sufficient for the functionality that the _current_ `URI` interface provides?
 
@@ -178,7 +178,7 @@ First regarding “repository”: I called it that way because this is what it i
 
 `Parent()` and `Child()` (or `Children()`) are not a property or concept of URI at all. They are a properties or relations that the resource _might_ have. The resource is managed by the repository and therefore the hierarchical access to resources has to be implemented there.
 
-> I think that is more or less equivalent, but with more steps/complexity. 
+> I think that is more or less equivalent, but with more steps/complexity.
 
 Yes, and no. Yes, it is equivalent. I cannot see where there are more steps involved. No, it is not more complex, only more obvious.
 
@@ -281,3 +281,79 @@ Developers looking to extend the functionality would do something like:
 ```go
 storage.AddStorageProvider(scheme string, repo StorageRepository)
 ```
+
+---
+
+*Thu Dec 31 02:32:50 PM EST 2020 / Charles*
+
+Based on discussions on Slack and in this proposal, here is a new API, which I hope will please everyone (or at least be OK for everyone). Note that this is aspirational - if everyone agrees that this is what we should shoot for, we can then go back and consider how to go from the 1.4.X URI implementation to this.
+
+`type rfc3986 struct`
+* Our internal implementation of [RFC3986](https://tools.ietf.org/html/rfc3986).
+* We can also consider either exporting this, or even placing it in an external project.
+* In my view, we shouldn't be directly handling this type on API endpoints, but only using it internally.
+* `func (rfc3986) Scheme() string` - returns the RFC3986 scheme for the URI
+* `func (rfc3986) Authority() string` - returns the RFC3986 authority for the URI
+* `func (rfc3986) Path() string` - returns the RFC3986 path for the URI
+* `func (rfc3986) Query() string` - returns the RFC3986 query for the URI
+* `func (rfc3986) Fragment() string` - returns the RFC3986 fragment for the URI
+* Components that are empty will be returned as empty-strings.
+* We may wish to make somethings like `Authority()` also return rich types, for example the authority might need it's own type to allow easily parsing the user, port, domain, etc. However, it might be better to leave it to the storage repository to deal with/parse.
+
+`type URI struct`
+* Our implementation of URIs in a developer-facing way, internally backed by `rfc3986`, possibly exposing those functions.
+  * `Repository` implementations will need access to these functions, so we **must** expose them one way or the other (either by wrapping them, or making `rfc3986` exported and exporting it's member in the `URI` implementation. Or by some other means.
+* Internally, these methods take the `Scheme()` of the underlying RFC3986-URI and look up an appropriate handler method in the relevant repository, or fail-over to a generic or primitive version if one is not available.
+* Unless otherwise noted, these methods all work as previously discussed.
+* My rationale for including the URI-related operations in this type rather than in the storage package is because these are indeed all operations that act *on* a specific URI. I believe that by separating out RFC3986 as it's own thing, separation of concerns between "dumb" string URIs and operations done on a URI is achieved.
+* By making this a struct rather than an interface, we can guarantee we are the only implementation, and can look up the underlying operations appropriately based on the repository system
+* My rationale for removing `ListableURI` is that it seems like a weird distinction in retrospect. It may require operations in the repository to determine. It may change at runtime. Readable/writeable URIs are also not separated in this way. From a performance perspective, I think there is no reason to prefer a type assertion. 
+* `func (URI) Extension() string`
+* `func (URI) Name() string`
+* `func (URI) MimeType() string`
+* `func (URI) Scheme() string`
+* `func (URI) Parent() (URI, error)`
+* `func (URI) ReaderFrom() (URIReadCloser, error)`
+* `func (URI) WriterTo (URIWriteCloser, error)`
+* `func (URI) Copy(URI) error`
+* `func (URI) Rename(URI) error`
+* `func (URI) Delete(URI) error`
+* `func (URI) Listable() bool, error`
+  * Check if the URI can be listed, can fail if this involves an operation in the underlying repository.
+* `func (URI) List() ([]URI, error)`
+* `func (URI) Child(string) (URI, error)`
+
+`type Repository interface`
+* This interface allows for outside developers to implement new URI-backends.
+* The methods in this interface return functions, rather than directly implementing the functions. This means that an implementation can choose not to implement a function.
+* The second return, the Boolean, is `true` if the `storage` package should fail-over to using generic, internal versions of un-implemented functions. If the `bool` options is omitted, it means that generic functions will be used unconditionally if none is defined (e.g. for mandatory functions).
+* Maybe we want to use names like `FooImpl` instead of just `Foo`?
+* This approach makes it easy to define new URIs, especially if you are on the happy-path, you can rely on built-in/generic methods by simply returning `nil,true` for functions you don't want to implement. For example, if you have `ReaderFrom()` and `WriterTo()`, but not `Copy()`, `storage` can transparently fail over to doing this the "dumb" way.
+* `func NewURI(string) (URI, error)`
+  * For obvious reasons, you **must** define a way to create a new URI.
+* `func Extension() func (URI) () string`
+* `func Name() func (URI) () string`
+* `func MimeName() func (URI) () string`
+* `func Scheme() func (URI) () string`
+* `func Parent() (func (URI) () (URI, error), bool)`
+* `func ReaderFrom() (func (URI) () (URIReadCloser, error), bool)`
+* `func WriterTo() (func (URI) () (URIWriteCloser, error), bool)`
+* `func Copy() (func (URI) () error, bool)`
+* `func Rename() (func (URI) () error, bool))`
+* `func Delete() (func (URI) () error, bool))`
+* `func Listable() (func (URI) () (bool, error), bool)`
+* `func List() (func (URI) () ([]URI, error), bool)`
+* `func Child() (func (URI) (string) (URI, error), bool)`
+
+`package storage`
+* `Move(URI, URI) error`
+* `Duplicate(URI, URI) error`
+* `RegisterRepository(string, Repository)`
+* `NewURI(string) (URI, error)`
+
+
+New error types:
+
+* `URIOperationNotSupported` - the requested `URI` API endpoint is not supported by the underlying implementation. For example, attempting to call `ReaderFrom()` on a `URI` instance representing a filesystem directory would fail with this error.
+* `URIOperationImpossible` - the requested operation is supported by the underlying implementation, but violates some constraint internal to that implementation. For example, attempting to create an unrepresentable state on an LDAP server might fail with this error.
+* `URINotListable` - if `List()` is called on a URi which is not listable.
