@@ -1,4 +1,6 @@
 The Card widget is available since 1.4 release.
+* [#1263](https://github.com/fyne-io/fyne/pull/1263)
+
 
 # Motivation
 
