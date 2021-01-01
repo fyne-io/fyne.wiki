@@ -412,3 +412,22 @@ The new proposal is far better but I still have some objections of different sev
     1. Rename `NewURI` to `ParseURI`. The latter make more explicit that there is parsing involved. Also, I don’t think that a constructor (method starting with `New`) should return an error.
 
 P.S.: Okay, turned out it was only one proposal and one strong objection but I won’t reformat this now :).
+
+---
+
+*Fri Jan  1 02:28:13 PM EST 2021 / Charles*
+
+In response to Tilo's above points:
+
+* 1.1 - func ReaderFrom() (func (URI) () (URIReadCloser, error), bool)` means a function that returns a pointer-receiver to a URI (should be `URI*` not `URI` in retrospect), which takes no args, and returns a `URIReadCloser, error`, followed by a boolean flag.
+* 1.2 - typo, should be `MimeType()`, I left this in since it was already there.
+* 2.2 - Maybe we should use a name other than `URI`. The notion was that it's separating the concerns about "what the RFC says", versus "what we have built on top of the RFC". I will advocate strongly for having this distinction internally (unexported), and weakly for exporting it.
+* 3.1 - I am amenable to this. I don't think this adds much complexity either way.
+* 4.1 - I like this idea, agree.
+
+Here is something I would propose, but I would like Andy and Damon to weigh in also:
+
+* Keep methods already on URI/ListableURI for backwards-compat, but mark as deprecated.
+* Expose the methods I have discussed related to the RFC (e.g. `Authority()`) on URI (or export the RFC3986 member).
+* Introduce the methods Tilo has discussed in the `storage` package only for now (not in the `URI` type).
+* As we move along, we can add those methods to the URI or some other helper type in an additive way if we feel it is necessary. This could be done without breaking backwards compat if the endpoints in the `storage` package are maintained.  
