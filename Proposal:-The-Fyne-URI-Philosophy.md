@@ -368,3 +368,47 @@ Some additional comments pulled over from slack:
 * `ListableURI` is really just an implicit form of caching whether or not something is listable. A better argument than used above for moving `List()` to URI and adding `IsListable()` is that it allows caching of this information to be handled explicitly.
 * On that note, some performance optimizations (e.g. avoiding calling `stat()` on files on a remote machine to check `IsListable()` by caching this information) require caching. A `func (URI) Refresh()` should be added to the `URI` struct (and a corresponding function call in the `Repository` interface) as a way of explicitly telling the repository it needs to flush any caches relating to the URI.
 * We may want or need to add some kind of configuration method (e.g. a KVP store) to allow tuning repositories (e.g. configuring caching behavior, or passing flags to some underlying program or driver). This change can be made additively later, so is out-of-scope for this proposal.
+
+---
+
+*Fri Jan 1 10:47:17 AM UTC 2021 / Tilo*
+
+The new proposal is far better but I still have some objections of different severity and also questions and proposals. 
+
+1. Questions
+
+    1. I had parsing errors when trying to understand some of the function definitions. For instance in `func ReaderFrom() (func (URI) () (URIReadCloser, error), bool)`: what does the `(URI)` part mean?
+    2. What is the purpose of `Repository.MimeName()`?
+
+2. Weak objections (I’m against but won’t insist)
+
+    1. Moving the `URI` into a type instead of an interface reduces the severity of my objections against its convenience methods. I still think it is wrong to have them there but at least we do not enforce others to implement them. The list of methods I don’t would introduce in `URI` is:
+        * `Child`
+        * `Copy`
+        * `Delete`
+        * `List`
+        * `Parent`
+        * `ReaderFrom`
+        * `Rename`
+        * `WriterTo`
+
+    2. I cannot see where the separation of `URI` and `rfc3986` is an improvement. It does not affect my opinion about the URI being a dump identifier.
+
+3. Strong objections (I’m against and won’t back this)
+
+    1. While I won’t insist on removing the convenience methods from the `URI`, I still want to have them in the `storage` package:
+        * `func Child(URI, string) (URI, error)`
+        * `func Copy(URI, URI) error`
+        * `func Delete(URI) error`
+        * `func List(URI) ([]URI, error)`
+        * `func Listable(URI) (bool, error)`
+        * `func Parent(URI) (URI, error)`
+        * `func ReaderFrom(URI) (URIReadCloser, error)`
+        * `func Rename(URI, URI) error`
+        * `func WriterTo(URI) (URIWriteCloser, error)`
+
+4. Proposals
+
+    1. Rename `NewURI` to `ParseURI`. The latter make more explicit that there is parsing involved. Also, I don’t think that a constructor (method starting with `New`) should return an error.
+
+P.S.: Okay, turned out it was only one proposal and one strong objection but I won’t reformat this now :).
