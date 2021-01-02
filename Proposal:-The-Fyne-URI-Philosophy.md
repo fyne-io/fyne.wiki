@@ -431,3 +431,12 @@ Here is something I would propose, but I would like Andy and Damon to weigh in a
 * Expose the methods I have discussed related to the RFC (e.g. `Authority()`) on URI (or export the RFC3986 member).
 * Introduce the methods Tilo has discussed in the `storage` package only for now (not in the `URI` type).
 * As we move along, we can add those methods to the URI or some other helper type in an additive way if we feel it is necessary. This could be done without breaking backwards compat if the endpoints in the `storage` package are maintained.  
+
+---
+
+*Sat Jan 2 18:12 UTC 2021 / Stuart*
+
+Thinking more about the longer term functionality, it becomes clearer to me that an abstraction above individual URIs such as Repository is a good idea. Consider these additions to File Dialog;
+* A Repository could provide a set of URIs to display in the Favourites section
+* A Repository could provide optimized Searching, Filtering, and Sorting
+* A Repository may need to handle identity/account management for remote file systems or cloud storage providers
