@@ -13,6 +13,7 @@ Most of the animation basics are now on `develop` branch, there are things we sh
 * Cursor blink
 * Button tap animation (replacing the simple delayed color change)
 * Select tap and hover animation
+* ProgressBarInfinite progress animation
 
 ## Exploration
 
