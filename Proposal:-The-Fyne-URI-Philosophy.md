@@ -450,6 +450,10 @@ Charles:
 
 This makes the assumption that the consumer of a URI or repository knows more about the external state and therefore need to refresh than the repository does. Unless you can show a real-world use-case where this is true I think that cache management should be handled internally.
 
+> As we move along, we can add those methods to the URI...
+
+Unfortunately not - the URI is a public interface, we cannot just add to it outside of a breaking release. That is basically the whole reason to settle this design ASAP, so that we can settle on a definition of URI that will need to stay for the forseeable future.
+
 Tilo:
 > While I won’t insist on removing the convenience methods from the `URI`, I still want to have them in the `storage` package
 
