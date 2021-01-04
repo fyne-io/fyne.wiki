@@ -475,3 +475,14 @@ OK, granted the repository could add it's own goroutine, mutexes, etc. to deal w
 > Unfortunately not - the URI is a public interface, we cannot just add to it outside of a breaking release. That is basically the whole reason to settle this design ASAP, so that we can settle on a definition of URI that will need to stay for the forseeable future.
 
 Are you opposed to making URI a struct then? I don't see any reason it should continue to be an interface, since the functionality that would accomplish would be handled by the repository system.
+
+---
+
+Andy 4 Jan:
+
+> Are you opposed to making URI a struct then?
+
+Whatever changes seem appropriate, and can be made in a backwards compatible or deprecation-path manner should be explored. I don't know if struct is better than interface without exploring the implementation I guess.
+
+What I will say, however, is that using an interface at the top level allows us to pass around values of that type and yet have the implementation within the storage package. If it becomes a struct then it would follow that this implementation moves out of storage. At this point you can't simply call into storage functions from helper methods on the struct as you would create a circular dependency.
+The root package should not depend on any child packages - as it contains the definition of all the common types.
