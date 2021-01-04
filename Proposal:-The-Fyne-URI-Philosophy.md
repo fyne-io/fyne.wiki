@@ -419,7 +419,7 @@ P.S.: Okay, turned out it was only one proposal and one strong objection but I w
 
 In response to Tilo's above points:
 
-* 1.1 - func ReaderFrom() (func (URI) () (URIReadCloser, error), bool)` means a function that returns a pointer-receiver to a URI (should be `URI*` not `URI` in retrospect), which takes no args, and returns a `URIReadCloser, error`, followed by a boolean flag.
+* 1.1 - `func ReaderFrom() (func (URI) () (URIReadCloser, error), bool)` means a function that returns a pointer-receiver to a URI (should be `URI*` not `URI` in retrospect), which takes no args, and returns a `URIReadCloser, error`, followed by a boolean flag.
 * 1.2 - typo, should be `MimeType()`, I left this in since it was already there.
 * 2.2 - Maybe we should use a name other than `URI`. The notion was that it's separating the concerns about "what the RFC says", versus "what we have built on top of the RFC". I will advocate strongly for having this distinction internally (unexported), and weakly for exporting it.
 * 3.1 - I am amenable to this. I don't think this adds much complexity either way.
@@ -440,3 +440,22 @@ Thinking more about the longer term functionality, it becomes clearer to me that
 * A Repository could provide a set of URIs to display in the Favourites section
 * A Repository could provide optimized Searching, Filtering, and Sorting
 * A Repository may need to handle identity/account management for remote file systems or cloud storage providers
+
+---
+
+Andy 4 Jan:
+
+Charles:
+> A func (URI) Refresh() should be added to the URI struct (and a corresponding function call in the Repository interface) as a way of explicitly telling the repository it needs to flush any caches relating to the URI.
+
+This makes the assumption that the consumer of a URI or repository knows more about the external state and therefore need to refresh than the repository does. Unless you can show a real-world use-case where this is true I think that cache management should be handled internally.
+
+Tilo:
+> While I won’t insist on removing the convenience methods from the `URI`, I still want to have them in the `storage` package
+
+Rather than expressing an opinion that you say is blocking can you please provide the reasoning? We have discussed this before and it was regarding separation of concerns. What Charles has recently provided keeps these concerns separate - therefore I would like to understand why you object to this new design.
+I am, in general, against the idea of providing 2 ways to do all these operations - preferring instead the single, correct, way - that makes documentation, and support, a lot easier.
+
+> The list of methods I don’t would introduce in `URI` is:
+
+In the list is `Child` and `Parent`. Unfortunately, as we have identified through some discussions, is that the parent/ child relationship of a URI is not pre-determined by string parsing. I don't see how we can choose to make these optional whilst still having a self-contained URI definition. For LDAP or other non-path-based identifiers the parent or child cannot be inferred. This surely means that the child/parent relationship needs to be returned from the URI - otherwise we start coding specific URI knowledge in other areas, which in my mind would break separation of concerns again.
