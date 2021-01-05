@@ -494,3 +494,9 @@ The root package should not depend on any child packages - as it contains the de
 I think this has convinced me that we should follow Tilo's suggestion, and implement these methods in the top-level `storage` package, rather than as members of the URI interface/struct. I think we want URI to stay an interface for backwards compatibility. In principle, nobody should be implementing their own interface, but it is part of the public API. The philosophical purity of Tilo's argument did not win me over, but the ability to be able to iterate (make additive changes to the API later) is something I think we really want. If it's going to stay as an interface, using package methods also means we have control over the methods (nobody can override URI.Copy if it's storage.Copy instead).
 
 Aside: I have started work on implementing the Repository interface locally, nothing pushed yet. It's taking a while, since I'm also using it as a place to write documentation about what everything is supposed to do.
+
+---
+
+*Tue Jan  5 04:13:09 PM EST 2021 / Charles*
+
+I have written a [first pass](https://github.com/fyne-io/fyne/pull/1665/commits/c363bbc4b4120caa054f948dff88f545fdae30fd) at the `Repository` interface discussed here.
