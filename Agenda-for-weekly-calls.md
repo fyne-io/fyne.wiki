@@ -1,5 +1,10 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Jan 8 2021:
+
+* Feature freeze for 2.0 (later this day)
+* What didn't make it and what we can do about it
+
 ## Dec 18th:
 - Merry Christmas to everyone 🎄🎅.
 - Coordinate system to float32
