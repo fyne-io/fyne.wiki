@@ -500,3 +500,11 @@ Aside: I have started work on implementing the Repository interface locally, not
 *Tue Jan  5 04:13:09 PM EST 2021 / Charles*
 
 I have written a [first pass](https://github.com/fyne-io/fyne/pull/1665/commits/c363bbc4b4120caa054f948dff88f545fdae30fd) at the `Repository` interface discussed here.
+
+---
+
+*Tue Jan  5 16:45 PST 2021 / Stuart*
+
+Couple of style comments;
+- The `Impl` suffix is not a convention Fyne has used before. The approach of exporting the interface and hiding the struct typically works better: `type FooBar interface {}` implemented by `type foobar struct {}`
+- The pattern of registering a repository with methods to return functions to perform the operations seems overly complex. Couldn't a repository simply register its supported functions? ie `storage.RegisterCopier, `storage.RegisterNamer`, etc. Internally storage would have a `map[string]func(params)(returns)` for each operation, keyed by URL scheme. ie `storage.Copy` would use `copiers[url.Scheme()]` whose value is a `type Copier func(URI, URI) error` and `storage.Name` would use `namers[url.Scheme()]` whose value is a `type Namer func(URI) string`
