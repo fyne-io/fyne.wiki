@@ -7,7 +7,7 @@ This is our calendar of pending releases and important dates. For more informati
 | [1.4](https://github.com/fyne-io/fyne/milestone/11) | 1 Nov | List, Table, Input Validation and UI Refresh |
 | 1.4.1 | 20 Nov | iOS App Store signing, bug fixes |
 | 1.4.2 | 9 Dec | macOS App Store signing, bug fixes |
-| 1.4.3 | late Dec | TBC |
+| 1.4.3 | 4 Jan 2021 | various bug fixes |
 
 
 ## 2.0 (next Major)
