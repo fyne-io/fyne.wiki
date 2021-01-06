@@ -508,3 +508,15 @@ I have written a [first pass](https://github.com/fyne-io/fyne/pull/1665/commits/
 Couple of style comments;
 - The `Impl` suffix is not a convention Fyne has used before. The approach of exporting the interface and hiding the struct typically works better: `type FooBar interface {}` implemented by `type foobar struct {}`
 - The pattern of registering a repository with methods to return functions to perform the operations seems overly complex. Couldn't a repository simply register its supported functions? ie `storage.RegisterCopier`, `storage.RegisterNamer`, etc. Internally storage would have a `map[string]func(params)(returns)` for each operation, keyed by URL scheme. ie `storage.Copy` would use `copiers[url.Scheme()]` whose value is a `type Copier func(URI, URI) error` and `storage.Name` would use `namers[url.Scheme()]` whose value is a `type Namer func(URI) string`
+
+---
+
+*Tue Jan  5 08:08:48 PM EST 2021 / Charles*
+
+The Impl thing was because I wanted to make it clear that it was returning the implementation of the thing, rather than the thing itself. If this isn't well liked, I am OK with dropping it.
+
+With respect to your other point, I'm not sure it's really any simpler. Also, I would argue that having to explicitly write a function which returns `nil` makes it harder to accidentally forget to implement something/hook it up. On the other hand, with your approach, the `Repository` interface would mostly be providing an callback which then calls the appropraite `RegisterFoo()` methods, which would make it easier to extend in the future, since those methods would no longer be part of the exported `Repository` interface.
+
+I think if I am being self consistant, I have to agree with your `storage.RegisterFoo` idea if I am also in support of Tilo's idea of exporting the actual functions themselves in `storage` rather than as part of the `URI` interface, which I still am for the same reason (makes it easier to extend without backwards-incompatible changes later).
+
+I may still put the `Register*()` methods in `storage/repository` rather than `storage`, to avoid it being too cluttere, and because most users will not utilzie those methods.
