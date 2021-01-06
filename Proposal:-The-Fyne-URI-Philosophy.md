@@ -533,3 +533,17 @@ I do agree with Stuart that the "Impl" is not needed - but I also think that ret
 Alternatively, depending on what a default implementation even means, it could be performed by looking up the "file" scheme provider and calling it - perhaps?
 
 Sorry that paragraph was quite long. I will leave it there as there are random ideas scattered in it. But the tl;dr would be that the repository interface functionality looks great, but allowing every method to return nil instead of an implementation could lead to the same partial, and so non-functional, storage providers.
+
+---
+
+*Wed Jan  6 12:47:09 PM EST 2021 / Charles*
+
+I will drop the "Impl" thing then. I agree that maybe having the Repository methods return functions is a little clunky.
+
+How do people feel about a hybrid approach, where `Repository` has functions that directly implement the core functionality required for the repository, along with methods to register or mark as unsupported other functions on a case-by-case basis where those methods are optional.
+
+I think to handle cases where groups of methods have to be implemented, we could have other interfaces. For example, `ListableRepository` might be an interface that includes`IsListable()` and `List()`, and the `Register*()` function accepts a `ListableRepository`. This guarantees that both functions are implemented. In other cases where there is just one function to implement, the `Register*()` method could just accept the function signature as an argument rather than an interface.
+
+To signal something optional isn't supported (e.g. disable the builtin version but don't provide your own), I think the way to go is to still register a function that just returns a `NotSupportedError`, since that can just be passed along to the helper in `storage`.
+
+@Andy - I'm not sure what you mean by Theme2? I poked around in `theme/` and in some PRs and am still confused. Could you direct link me to it?
