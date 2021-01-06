@@ -520,3 +520,16 @@ With respect to your other point, I'm not sure it's really any simpler. Also, I 
 I think if I am being self consistant, I have to agree with your `storage.RegisterFoo` idea if I am also in support of Tilo's idea of exporting the actual functions themselves in `storage` rather than as part of the `URI` interface, which I still am for the same reason (makes it easier to extend without backwards-incompatible changes later).
 
 I may still put the `Register*()` methods in `storage/repository` rather than `storage`, to avoid it being too cluttere, and because most users will not utilzie those methods.
+
+---
+
+Andy Jan 6:
+
+Thanks, this looks like good progress. I would also worry about adding a repository provider one method at a time - lots of scope to miss certain methods that would result in strange or unusable storage lookups that could easily look like internal errors with Fyne.
+
+It would seem to me that we don't have to take an "all or nothing" approach. We could define the Repository interface that lists the required methods, and then in the future allow the registering of more things outside the core scope. This seems reasonable to me as a partial implementation of the basics just doesn't make sense.
+
+I do agree with Stuart that the "Impl" is not needed - but I also think that returning methods is not needed - we could just implement the functions directly. Look at the work that was done on Theme2 - initially I supported a "partial theme" approach that allowed certain methods to be not present, but I was pushed in the direction of enforcing them all and allowing a hook to use the default functionality. Having gone through that process it feels cleaner. Every implementation is complete and you're not returning nil and then forgetting. Can we match that pattern to simplify this interface and the implementations of it by providing helpful fallback implementaitons where they would be required? With a new `storage/repository` namespace I imagine that there is less concern about cluttering the main `storage` API with such utilities?
+Alternatively, depending on what a default implementation even means, it could be performed by looking up the "file" scheme provider and calling it - perhaps?
+
+Sorry that paragraph was quite long. I will leave it there as there are random ideas scattered in it. But the tl;dr would be that the repository interface functionality looks great, but allowing every method to return nil instead of an implementation could lead to the same partial, and so non-functional, storage providers.
