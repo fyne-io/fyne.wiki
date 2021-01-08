@@ -14,6 +14,6 @@ This is our calendar of pending releases and important dates. For more informati
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature Freeze | 8 Jan | Only bug fixes from here |
+| Feature Freeze | 11 Jan | Only bug fixes from here |
 | Code Freeze | 18 Jan | Changes closed, vote open |
 | [2.0](https://github.com/fyne-io/fyne/milestone/6)   | 22 Jan | Data binding, animations, flexible theming |
