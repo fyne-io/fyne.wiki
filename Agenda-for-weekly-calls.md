@@ -5,6 +5,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 * Feature freeze for 2.0 (later this day)
 * URI Proposal / development
 * What didn't make it and what we can do about it
+* Deprecation removals?
 
 ## Dec 18th:
 - Merry Christmas to everyone 🎄🎅.
