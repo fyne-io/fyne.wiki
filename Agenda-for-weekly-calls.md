@@ -2,8 +2,8 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 ## Jan 8 2021:
 
-* Feature freeze for 2.0 (later this day)
 * URI Proposal / development
+* Feature freeze for 2.0 (later this day)
 * What didn't make it and what we can do about it
 * Deprecation removals?
 
