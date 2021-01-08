@@ -37,8 +37,8 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func Move(source  fyne.URI, destination fyne.URI) error`
 * `func CanList(u fyne.URI) (bool, error)`
 * `func List(u fyne.URI)`
-* `URIOperationNotSupportedError
-* `URIOperationImpossibleError
+* `URIOperationNotSupportedError`
+* `URIOperationImpossibleError`
 * `URIOperationGenericError`
 
 `package fyne`
