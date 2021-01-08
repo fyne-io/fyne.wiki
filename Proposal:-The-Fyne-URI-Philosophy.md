@@ -2,7 +2,87 @@
 
 Following the discussion on 2020-12-18 relating to [#1509](https://github.com/fyne-io/fyne/issues/1509) and [#1665](https://github.com/fyne-io/fyne/pull/1665), several decisions have been made relating to what methods should be part of the `URI` interface, and which should be helper methods in the `storage` package. This proposal summarizes the decisions made, the rationale, and invites further discussion by the Fyne community. Please add any discussion to the *Discussion* section below.
 
-# Decision Reached 2020-12-18
+# Revised Proposal
+
+Based on the 2021-01-08 meeting, this is the final revised version of this proposal. A new discussion section has been created for any final revisions or comments.
+
+## Proposed API Changes
+
+`package storage`
+* `type Repository interface`
+    * `ParseURI(string) (fyne.URI, error)`
+    * `Exists(fyne.URI) (bool, error)`
+    * `Delete(fyne.URI) error`
+    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
+    * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
+    * `Destroy()`
+* `type ListableRepository interface`
+    * `Repository`
+    * `CanList(fyne.URI) (bool, error)`
+    * `List(fyne.URI) ([]URI, error)`
+* `type CopyableRepository interface`
+    * `Repository`
+    * `Copy(fyne.URI, fyne.URI) error`
+* `type MoveableRepository interface`
+    * `Repository`
+    * `Move(fyne.URI, fyne.URI) error`
+* `func Register(scheme string, repository Repository)`
+* `func Parent(u fyne.URI) (fyne.URI, error)`
+* `func Child(u fyne.URI, component string) (fyne.URI, error)`
+* `func Exists(u fyne.URI) (bool, error)`
+* `func Delete(u fyne.URI) error`
+* `func ReaderFrom(u fyne.URI) (fyne.URIReadCloser, error)`
+* `func WriterTo(u fyne.URI) (fyne.URIWriteCloser, error)`
+* `func Copy(source fyne.URI, destination fyne.URI) error`
+* `func Move(source  fyne.URI, destination fyne.URI) error`
+* `func CanList(u fyne.URI) (bool, error)`
+* `func List(u fyne.URI)`
+* `URIOperationNotSupportedError
+* `URIOperationImpossibleError
+* `URIOperationGenericError`
+
+`package fyne`
+* `type URI interface`
+    * `Extension() string`
+    * `Name() string`
+    * `MimeType() string`
+    * `Scheme() string`
+    * `Authority() string`
+    * `Path() string`
+    * `Query() string`
+    * `Fragment() string`
+
+## Commentary
+
+This approach ended up looking a lot like Tilo's origonal suggestion. We went with this style because it makes it easier to do additive API changes in a backwards compatible way later. If all of the new methods in `storage` were instead in the `URI` interface, we would need to break the public API any time we wanted to add a new method.
+
+Using interfaces to implement all of the different types of `Repository` buys us three things. First, it means we can expand what is possible with repositories in the future by adding new interfaces that embed `Repository`. Second, it simplifies registration, as the `Register()` function can internally use type assertions to determine which operations are implemented. Finally, it allows us to force certain methods to be implemented together, such as `CanList` and `List`, and also guarntees that optional methods like these cannot be registered without a base repository. `Repository` implementations that need to go off the rails can use `URIOperatonNotSupported` errors - for example, some repositories might decide not to implement `parent`/`child` in this way.
+
+The `URIOperationGenericError` is included as a way for the storage repository implementation to explicitly tell the runtime that it would like the storage API to use a generic version of whatever operation was just requested. This can come into play in two cases; first if the method is stubbed out and the generic implementation is all that is needed (e.g. for `Child()`). Second, this can be used when two-parameter URI operations have a second URI that the repository does not know how to handle. For example, when a `Copy(A, B)` is requested, then the repository for the `A` URI will be used to perform the copy. However, it may not understand the scheme for the `B` API, and in this case it may ask the storage API to use the generic implementation by returning a `URIOperationGenericError`.
+
+The `URIOperationNotSupported` and `URIOperationImpossible` errors distinguish between the operations that are not supported for *any* of the URIs of a given scheme, and operations that are not supported for only one specific URI, respectively.
+
+The `Destroy()` function is introduced into `Repository` in this final version, because the `Register()` function overwrites any previously registered repository for a given scheme. For some repositories, it may be necessary to perform cleanup in this event. Repositories that don't need to do this can simply stub out this method.
+
+We note that there may be cases whe a single scheme may need different repositories. To this end, we propose that in the future, a `RepositoryRouter` can be introduced, which implements the `Repository` interface externally, but then allows other `Repository` instances to be registered with it internally, distributing API calls to them as appropriate based on some criteria. This is out of scope for this particular proposal and the work being done in the context of 2.X however.
+
+We note that the `Repository` interface is not intended to be used by the typical Fyne developer, only those who are implementing new storage back-ends. For the vast majority of people who will use the `storage` package, `Repository` can remain opaque and untouched.
+
+### Optimization & Caching
+
+The `Repository` interface is specifically intended to enable optimized operations for storage back-ends, and to give them the necessary hooks to perform their own caching. For example, an `ssh:` back-end might choose to implement the optional `CopyableRepository` to allow it to run `cp` on the remote system. If it did not implement this, then the `storage` API would automatically fail-over to a generic implementation which uses `ReaderFrom()` and `WriterTo()` to create a new URI and write the contents of the source over top of it. If an implementation wanted to specifically prevent copying from being added, it could implement a stub `CopyableRepository.Copy()` which returns a `URIOperationNotSupported` error, which would be propogated out to the developer-facing `storage.Copy()`.
+
+`Repository` implementations are encouraged to implement their own caching where it is appropriate. For example, they might choose to run a goroutine after `Register()` has been called to maintain state, handle authentication, etc.
+
+### Authentication & State
+
+`Repository` is an interface, meaning it must have some kind of lower level struct to implement it. It is appropriate and encouraged for this struct to handle matters of authentication, such as storing an authentication token. For the time being, such structs can and should implement their own methods for intercting with implementation details - "authentication" varies between services, and we do not want to define a specific authentication API until it is more clear in what contexts it might be used. If this is done in the future, it will be an additive change, with an `AuthenticatedRepository` interface or something to that effect being added.
+
+## Discussion
+
+# Previous Proposal & Discussion
+
+## Decision Reached 2020-12-18
 
 The `URI` and `ListableURI` interfaces should fully encapsulate all implementation functions required to interact with both the URI itself, as well as the resource that it references. Helper methods placed in the `storage` package will be used only to handle meta-level considerations, such as passing data between multiple URI implementations. A future "registry" system will be used for the purpose of allowing specific URI implementations to be associated with URI schemes for the purpose of hydrating URIs from strings.
 
@@ -15,7 +95,7 @@ The `Parent` of any URI must definitionally be listable, therefore `Parent` shou
 We further agreed that we should lean towards having more API endpoints to expose more semantic information to the underlying URI optimization. For example a `Rename` operation on a remote filesystem gives the implementation the opportunity to perform the rename on the remote end.
 
 
-## Proposed API Structure
+### Proposed API Structure
 
 Changed items are marked with a **!** symbol.
 
@@ -60,7 +140,7 @@ New error types:
 * `URIOperationNotSupported` - the requested `URI` or `ListableURI` API endpoint is not supported by the underlying implementation. For example, attempting to call `ReaderFrom()` on a `ListableURI` instance representing a filesystem directory would fail with this error.
 * `URIOperationImpossible` - the requested operation is supported by the underlying implementation, but violates some constraint internal to that implementation. For example, attempting to create an unrepresentable state on an LDAP server might fail with this error.
 
-## Rationale
+### Rationale
 
 There was considerable dialog in the 2020-12-18 meeting about the tension between what should be accomplished via *registration* (having the developer register a callback function associated with a scheme), versus what can be accomplished by adding methods to interfaces. At various points, we tried to divide these ideas up along various lines, such as operations done on the URI, versus operations done on the resource that the URI references. The ultimate conclusion was that the vast majority of Fyne's users (developers) will be using URIs but not implementing them, and on that basis we should prioritize creating the easiest to use API, and that moving as much functionality as possible into the URI/ListableURI interfaces would make a more ergonomic API.
 
@@ -69,12 +149,12 @@ This decision was made with the knowledge in mind that:
 * The basis on which functionality is moved into the URI/ListableURI interface is arbitrary and based on a subjective notion of what makes an API pleasant to use.
 * This will make it more difficult for people to implement new URIs.
 
-# Edit History
+## Edit History
 
 * 2020-12-18 - Charles - Initial Version
 * 2020-12-18 - Stuart - Proposals and Typo Fixes
 
-# Discussion
+## Discussion
 
 Andy: This seems to capture our discussion well. `NewURI` probably does not need the **!** next to it, as it's broadly the same definition as before (though it will look up a registry too).
 
