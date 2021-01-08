@@ -547,3 +547,22 @@ I think to handle cases where groups of methods have to be implemented, we could
 To signal something optional isn't supported (e.g. disable the builtin version but don't provide your own), I think the way to go is to still register a function that just returns a `NotSupportedError`, since that can just be passed along to the helper in `storage`.
 
 @Andy - I'm not sure what you mean by Theme2? I poked around in `theme/` and in some PRs and am still confused. Could you direct link me to it?
+
+---
+
+Andy 8 Jan:
+
+By Theme2 I just meant the `theme.Theme` design in the v2.0 implementation. Noticing the `DefaultTheme` implementation that allows someone to not implement their own icon handling, though it is a required method. They can do:
+```go
+func Icon(name string) fyne.Resource {
+    return DefaultTheme().Icon(name)
+}
+```
+
+I don't know if it helps - but as the new approach does not use functions returned from an interface it may be moot.
+
+I'd say that the hybrid you propose is a good solution - we ensure consistency but allow for optional extras.
+The idea of "future interface for grouping" is a good one - though I hope we won't find too many use cases that were omitted.
+
+My only concern is the usage of `UnsupportedError` as a flag for using default implementation. I may want to mark an operation as unsupported in my `Repository` and would be surprised to then find it working using other code.
+If using errors to propagate the request for a default implementation I think the error should be for that purpose only.
