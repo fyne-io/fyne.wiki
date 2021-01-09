@@ -13,9 +13,17 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `ParseURI(string) (fyne.URI, error)`
     * `Exists(fyne.URI) (bool, error)`
     * `Delete(fyne.URI) error`
-    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
-    * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
     * `Destroy()`
+* `type WriteableRepository interface`
+    * `Repository`
+    * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
+* `type ReadableRepository interface`
+    * `Repository`
+    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
+* `type HierarchicalURI interface`
+    * `Repository`
+    * `Parent(fyne.URI) (fyne.URI, error)`
+    * `Child(fyne.URI) (fyne.URI, error)`
 * `type ListableRepository interface`
     * `Repository`
     * `CanList(fyne.URI) (bool, error)`
@@ -78,7 +86,14 @@ The `Repository` interface is specifically intended to enable optimized operatio
 
 `Repository` is an interface, meaning it must have some kind of lower level struct to implement it. It is appropriate and encouraged for this struct to handle matters of authentication, such as storing an authentication token. For the time being, such structs can and should implement their own methods for intercting with implementation details - "authentication" varies between services, and we do not want to define a specific authentication API until it is more clear in what contexts it might be used. If this is done in the future, it will be an additive change, with an `AuthenticatedRepository` interface or something to that effect being added.
 
+## Change History
+
+* Fri Jan  8 11:59:06 PM EST 2021 - Charles - Updated the proposal to break out `HierarchicalURI`, `ReadableURI`, and `WriteableURI` per Slack discussion.
+
+
 ## Discussion
+
+
 
 # Previous Proposal & Discussion
 
