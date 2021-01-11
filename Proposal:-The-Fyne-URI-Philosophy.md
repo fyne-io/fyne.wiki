@@ -34,6 +34,12 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `Repository`
     * `Move(fyne.URI, fyne.URI) error`
 * `func Register(scheme string, repository Repository)`
+* `func GenericParent(u fyne.URI) (u fyne.URI, error)`
+* `func GenericChild(u fyne.URI, component string) (u fyne.URI, error)`
+* `func GenericCopy(source fyne.URI, destination fyne.URI) error`
+* `func GenericMove(source fyne.URI, destination fyne.URI) error`
+
+`package storage`
 * `func Exists(u fyne.URI) (bool, error)`
 * `func Reader(u fyne.URI) (fyne.URIReadCloser, error)`
 * `func CanRead(u fyne.URI) (bool, error)`
@@ -100,6 +106,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 02:47:27 PM EST 2021 - Charles - Change `ReaderFrom` and `WriterTo` to `Reader` and `Writer`.
 
 * Mon Jan 11 02:51:22 PM EST 2021 - Charles - `s/URIOperationGenericError/URIRequestFallbackError/g`
+
+* Mon Jan 11 04:19:37 PM EST 2021 - Charles - Split `repository` package and add `Generic` methods.
 
 ## Discussion
 
