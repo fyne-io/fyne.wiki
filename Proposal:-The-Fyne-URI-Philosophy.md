@@ -38,6 +38,9 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func GenericChild(u fyne.URI, component string) (u fyne.URI, error)`
 * `func GenericCopy(source fyne.URI, destination fyne.URI) error`
 * `func GenericMove(source fyne.URI, destination fyne.URI) error`
+* `URIOperationNotSupportedError`
+* `URIOperationImpossibleError`
+* `URIRequestFallbackError`
 
 `package storage`
 * `func Exists(u fyne.URI) (bool, error)`
@@ -52,9 +55,7 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func CanList(u fyne.URI) (bool, error)`
 * `func Copy(source fyne.URI, destination fyne.URI) error`
 * `func Move(source fyne.URI, destination fyne.URI) error`
-* `URIOperationNotSupportedError`
-* `URIOperationImpossibleError`
-* `URIRequestFallbackError`
+
 
 `package fyne`
 * `type URI interface`
@@ -108,6 +109,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 02:51:22 PM EST 2021 - Charles - `s/URIOperationGenericError/URIRequestFallbackError/g`
 
 * Mon Jan 11 04:19:37 PM EST 2021 - Charles - Split `repository` package and add `Generic` methods.
+
+* Mon Jan 11 04:22:39 PM EST 2021 - Charles - Move errors to `storage/repository`.
 
 ## Discussion
 
