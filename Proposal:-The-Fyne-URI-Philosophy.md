@@ -39,8 +39,6 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func GenericCopy(source fyne.URI, destination fyne.URI) error`
 * `func GenericMove(source fyne.URI, destination fyne.URI) error`
 * `URIOperationNotSupportedError`
-* `URIOperationImpossibleError`
-* `URIRequestFallbackError`
 
 `package storage`
 * `func Exists(u fyne.URI) (bool, error)`
@@ -72,11 +70,11 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 
 This approach ended up looking a lot like Tilo's original suggestion. We went with this style because it makes it easier to do additive API changes in a backwards compatible way later. If all of the new methods in `storage` were instead in the `URI` interface, we would need to break the public API any time we wanted to add a new method.
 
-Using interfaces to implement all of the different types of `Repository` buys us three things. First, it means we can expand what is possible with repositories in the future by adding new interfaces that embed `Repository`. Second, it simplifies registration, as the `Register()` function can internally use type assertions to determine which operations are implemented. Finally, it allows us to force certain methods to be implemented together, such as `CanList` and `List`, and also guarantees that optional methods like these cannot be registered without a base repository. `Repository` implementations that need to go off the rails can use `URIOperationNotSupported` errors - for example, some repositories might decide not to implement `parent`/`child` in this way.
+Using interfaces to implement all of the different types of `Repository` buys us three things. First, it means we can expand what is possible with repositories in the future by adding new interfaces that embed `Repository`. Second, it simplifies registration, as the `Register()` function can internally use type assertions to determine which operations are implemented. Finally, it allows us to force certain methods to be implemented together, such as `CanList` and `List`, and also guarantees that optional methods like these cannot be registered without a base repository.
 
-The `URIRequestFallback` is included as a way for the storage repository implementation to explicitly tell the runtime that it would like the storage API to use a generic version of whatever operation was just requested. This can come into play in two cases; first if the method is stubbed out and the generic implementation is all that is needed (e.g. for `Child()`). Second, this can be used when two-parameter URI operations have a second URI that the repository does not know how to handle. For example, when a `Copy(A, B)` is requested, then the repository for the `A` URI will be used to perform the copy. However, it may not understand the scheme for the `B` API, and in this case it may ask the storage API to use the generic implementation by returning a `URIRequestFallback`.
+`Repository` implementations must implement all interfaces for methods they wish to support, and any attempts to call higher-order functions in the `storage` will fail with `URIOperationNotSupported` errors if the underlying interfaces are not implemented. To make this easier for `Repository` developers, `Generic...()` methods are provided in the `repository` package which implement common-case but unoptimized versions of many methods.
 
-The `URIOperationNotSupported` and `URIOperationImpossible` errors distinguish between the operations that are not supported for *any* of the URIs of a given scheme, and operations that are not supported for only one specific URI, respectively.
+The `URIOperationNotSupported` error indicates that the operation is not supported for *any* URI of the given scheme. The `Repository` implementation may also pass along it's own error types which indicate more specific failures. 
 
 The `Destroy()` function is introduced into `Repository` in this final version, because the `Register()` function overwrites any previously registered repository for a given scheme. For some repositories, it may be necessary to perform clean-up in this event. Repositories that don't need to do this can simply stub out this method.
 
@@ -86,7 +84,7 @@ We note that the `Repository` interface is not intended to be used by the typica
 
 ### Optimization & Caching
 
-The `Repository` interface is specifically intended to enable optimized operations for storage back-ends, and to give them the necessary hooks to perform their own caching. For example, an `ssh:` back-end might choose to implement the optional `CopyableRepository` to allow it to run `cp` on the remote system. If it did not implement this, then the `storage` API would automatically fail-over to a generic implementation which uses `ReaderFrom()` and `WriterTo()` to create a new URI and write the contents of the source over top of it. If an implementation wanted to specifically prevent copying from being added, it could implement a stub `CopyableRepository.Copy()` which returns a `URIOperationNotSupported` error, which would be propagated out to the developer-facing `storage.Copy()`.
+The `Repository` interface is specifically intended to enable optimized operations for storage back-ends, and to give them the necessary hooks to perform their own caching. For example, an `ssh:` back-end might choose to implement the optional `CopyableRepository` to allow it to run `cp` on the remote system. If it wished to use a generic version based on `Reader` and `Writer`, it could use the `repository.GenericCopy()` helper method, which would forego any such optimizations.
 
 `Repository` implementations are encouraged to implement their own caching where it is appropriate. For example, they might choose to run a goroutine after `Register()` has been called to maintain state, handle authentication, etc.
 
@@ -111,6 +109,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 04:19:37 PM EST 2021 - Charles - Split `repository` package and add `Generic` methods.
 
 * Mon Jan 11 04:22:39 PM EST 2021 - Charles - Move errors to `storage/repository`.
+
+* Mon Jan 11 04:43:01 PM EST 2021 - Charles - remove `URIRequestFallbackError` and `URIOperationImpossible`
 
 ## Discussion
 
