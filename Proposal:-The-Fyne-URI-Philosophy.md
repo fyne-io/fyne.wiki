@@ -1,6 +1,19 @@
+# Cross-References
+
+* [#1768](https://github.com/fyne-io/fyne/pull/1768)
+* [#1665](https://github.com/fyne-io/fyne/pull/1665)
+* [#1509](https://github.com/fyne-io/fyne/issues/1509)
+
+
 # Introduction
 
 Following the discussion on 2020-12-18 relating to [#1509](https://github.com/fyne-io/fyne/issues/1509) and [#1665](https://github.com/fyne-io/fyne/pull/1665), several decisions have been made relating to what methods should be part of the `URI` interface, and which should be helper methods in the `storage` package. This proposal summarizes the decisions made, the rationale, and invites further discussion by the Fyne community. Please add any discussion to the *Discussion* section below.
+
+# Sign Off
+
+This proposal is considered final and is slated to be implemented. Core developers who have signed off on this decision should list themselves below:
+
+* Charles Daniels - @charlesdaniels
 
 # Revised Proposal
 
