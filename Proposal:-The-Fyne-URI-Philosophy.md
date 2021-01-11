@@ -11,12 +11,12 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 `package storage`
 * `type Repository interface`
     * `Exists(fyne.URI) (bool, error)`
-    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
+    * `Reader(fyne.URI) (fyne.URIReadCloser, error)`
     * `CanRead(fyne.URI) (bool, error)`
     * `Destroy()`
 * `type WriteableRepository interface`
     * `Repository`
-    * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
+    * `Writer(fyne.URI) (fyne.URIWriteCloser, error)`
     * `CanWrite(fyne.URI) (bool, error)`
     * `Delete(fyne.URI) error`
 * `type HierarchicalRepository interface`
@@ -38,8 +38,8 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func Child(u fyne.URI, component string) (fyne.URI, error)`
 * `func Exists(u fyne.URI) (bool, error)`
 * `func Delete(u fyne.URI) error`
-* `func ReaderFrom(u fyne.URI) (fyne.URIReadCloser, error)`
-* `func WriterTo(u fyne.URI) (fyne.URIWriteCloser, error)`
+* `func Reader(u fyne.URI) (fyne.URIReadCloser, error)`
+* `func Writer(u fyne.URI) (fyne.URIWriteCloser, error)`
 * `func Copy(source fyne.URI, destination fyne.URI) error`
 * `func Move(source  fyne.URI, destination fyne.URI) error`
 * `func CanList(u fyne.URI) (bool, error)`
@@ -96,6 +96,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 02:40:26 PM EST 2021 - Charles - pull out `HierarchicalRepository` again, remove `ParseURI`, move `Delete()` into `WriteableRepository`.
 
 * Mon Jan 11 02:46:24 PM EST 2021 - Charles - Add `storage.CanWrite` and `storage.CanRead`.
+
+* Mon Jan 11 02:47:27 PM EST 2021 - Charles - Change `ReaderFrom` and `WriterTo` to `Reader` and `Writer`.
 
 ## Discussion
 
