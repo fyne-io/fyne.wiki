@@ -48,7 +48,7 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func CanRead(u fyne.URI) (bool, error)`
 * `URIOperationNotSupportedError`
 * `URIOperationImpossibleError`
-* `URIOperationGenericError`
+* `URIRequestFallbackError`
 
 `package fyne`
 * `type URI interface`
@@ -67,7 +67,7 @@ This approach ended up looking a lot like Tilo's origonal suggestion. We went wi
 
 Using interfaces to implement all of the different types of `Repository` buys us three things. First, it means we can expand what is possible with repositories in the future by adding new interfaces that embed `Repository`. Second, it simplifies registration, as the `Register()` function can internally use type assertions to determine which operations are implemented. Finally, it allows us to force certain methods to be implemented together, such as `CanList` and `List`, and also guarntees that optional methods like these cannot be registered without a base repository. `Repository` implementations that need to go off the rails can use `URIOperatonNotSupported` errors - for example, some repositories might decide not to implement `parent`/`child` in this way.
 
-The `URIOperationGenericError` is included as a way for the storage repository implementation to explicitly tell the runtime that it would like the storage API to use a generic version of whatever operation was just requested. This can come into play in two cases; first if the method is stubbed out and the generic implementation is all that is needed (e.g. for `Child()`). Second, this can be used when two-parameter URI operations have a second URI that the repository does not know how to handle. For example, when a `Copy(A, B)` is requested, then the repository for the `A` URI will be used to perform the copy. However, it may not understand the scheme for the `B` API, and in this case it may ask the storage API to use the generic implementation by returning a `URIOperationGenericError`.
+The `URIRequestFallback` is included as a way for the storage repository implementation to explicitly tell the runtime that it would like the storage API to use a generic version of whatever operation was just requested. This can come into play in two cases; first if the method is stubbed out and the generic implementation is all that is needed (e.g. for `Child()`). Second, this can be used when two-parameter URI operations have a second URI that the repository does not know how to handle. For example, when a `Copy(A, B)` is requested, then the repository for the `A` URI will be used to perform the copy. However, it may not understand the scheme for the `B` API, and in this case it may ask the storage API to use the generic implementation by returning a `URIRequestFallback`.
 
 The `URIOperationNotSupported` and `URIOperationImpossible` errors distinguish between the operations that are not supported for *any* of the URIs of a given scheme, and operations that are not supported for only one specific URI, respectively.
 
@@ -98,6 +98,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 02:46:24 PM EST 2021 - Charles - Add `storage.CanWrite` and `storage.CanRead`.
 
 * Mon Jan 11 02:47:27 PM EST 2021 - Charles - Change `ReaderFrom` and `WriterTo` to `Reader` and `Writer`.
+
+* Mon Jan 11 02:51:22 PM EST 2021 - Charles - `s/URIOperationGenericError/URIRequestFallbackError/g`
 
 ## Discussion
 
