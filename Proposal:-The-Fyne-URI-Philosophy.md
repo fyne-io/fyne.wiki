@@ -44,6 +44,8 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func Move(source  fyne.URI, destination fyne.URI) error`
 * `func CanList(u fyne.URI) (bool, error)`
 * `func List(u fyne.URI)`
+* `func CanWrite(u fyne.URI) (bool, error)`
+* `func CanRead(u fyne.URI) (bool, error)`
 * `URIOperationNotSupportedError`
 * `URIOperationImpossibleError`
 * `URIOperationGenericError`
@@ -92,6 +94,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 02:16:40 PM EST 2021 - Charles - move `ReadableRepository` and `HierarchicalRepository` back into the `Repository` interface.
 
 * Mon Jan 11 02:40:26 PM EST 2021 - Charles - pull out `HierarchicalRepository` again, remove `ParseURI`, move `Delete()` into `WriteableRepository`.
+
+* Mon Jan 11 02:46:24 PM EST 2021 - Charles - Add `storage.CanWrite` and `storage.CanRead`.
 
 ## Discussion
 
