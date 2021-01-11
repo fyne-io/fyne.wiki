@@ -8,7 +8,7 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 
 ## Proposed API Changes
 
-`package storage`
+`package repository`
 * `type Repository interface`
     * `Exists(fyne.URI) (bool, error)`
     * `Reader(fyne.URI) (fyne.URIReadCloser, error)`
@@ -21,12 +21,12 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `Delete(fyne.URI) error`
 * `type HierarchicalRepository interface`
     * `Repository`
-    * `Parent(fyne.URI) (fyne.URI, error)`
     * `Child(fyne.URI) (fyne.URI, error)`
+    * `Parent(fyne.URI) (fyne.URI, error)`
 * `type ListableRepository interface`
     * `Repository`
-    * `CanList(fyne.URI) (bool, error)`
     * `List(fyne.URI) ([]URI, error)`
+    * `CanList(fyne.URI) (bool, error)`
 * `type CopyableRepository interface`
     * `Repository`
     * `Copy(fyne.URI, fyne.URI) error`
@@ -34,18 +34,18 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `Repository`
     * `Move(fyne.URI, fyne.URI) error`
 * `func Register(scheme string, repository Repository)`
-* `func Parent(u fyne.URI) (fyne.URI, error)`
-* `func Child(u fyne.URI, component string) (fyne.URI, error)`
 * `func Exists(u fyne.URI) (bool, error)`
-* `func Delete(u fyne.URI) error`
 * `func Reader(u fyne.URI) (fyne.URIReadCloser, error)`
-* `func Writer(u fyne.URI) (fyne.URIWriteCloser, error)`
-* `func Copy(source fyne.URI, destination fyne.URI) error`
-* `func Move(source  fyne.URI, destination fyne.URI) error`
-* `func CanList(u fyne.URI) (bool, error)`
-* `func List(u fyne.URI)`
-* `func CanWrite(u fyne.URI) (bool, error)`
 * `func CanRead(u fyne.URI) (bool, error)`
+* `func Writer(u fyne.URI) (fyne.URIWriteCloser, error)`
+* `func CanWrite(u fyne.URI) (bool, error)`
+* `func Delete(u fyne.URI) error`
+* `func Child(u fyne.URI, component string) (fyne.URI, error)`
+* `func Parent(u fyne.URI) (fyne.URI, error)`
+* `func List(u fyne.URI)`
+* `func CanList(u fyne.URI) (bool, error)`
+* `func Copy(source fyne.URI, destination fyne.URI) error`
+* `func Move(source fyne.URI, destination fyne.URI) error`
 * `URIOperationNotSupportedError`
 * `URIOperationImpossibleError`
 * `URIRequestFallbackError`
