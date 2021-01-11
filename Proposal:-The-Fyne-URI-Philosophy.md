@@ -14,6 +14,7 @@ Following the discussion on 2020-12-18 relating to [#1509](https://github.com/fy
 This proposal is considered final and is slated to be implemented. Core developers who have signed off on this decision should list themselves below:
 
 * Charles Daniels - @charlesdaniels
+* Andy Williams - @andydotxyz
 
 # Revised Proposal
 
