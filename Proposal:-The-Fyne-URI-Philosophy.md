@@ -10,11 +10,7 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 
 `package storage`
 * `type Repository interface`
-    * `ParseURI(string) (fyne.URI, error)`
     * `Exists(fyne.URI) (bool, error)`
-    * `Delete(fyne.URI) error`
-    * `Parent(fyne.URI) (fyne.URI, error)`
-    * `Child(fyne.URI) (fyne.URI, error)`
     * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
     * `CanRead(fyne.URI) (bool, error)`
     * `Destroy()`
@@ -22,6 +18,11 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `Repository`
     * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
     * `CanWrite(fyne.URI) (bool, error)`
+    * `Delete(fyne.URI) error`
+* `type HierarchicalRepository interface`
+    * `Repository`
+    * `Parent(fyne.URI) (fyne.URI, error)`
+    * `Child(fyne.URI) (fyne.URI, error)`
 * `type ListableRepository interface`
     * `Repository`
     * `CanList(fyne.URI) (bool, error)`
@@ -88,7 +89,9 @@ The `Repository` interface is specifically intended to enable optimized operatio
 
 * Fri Jan  8 11:59:06 PM EST 2021 - Charles - Updated the proposal to break out `HierarchicalURI`, `ReadableURI`, and `WriteableURI` per Slack discussion.
 
-* Mon Jan 11 02:16:40 PM EST 2021 - Charles - move `ReadableRepository` and `HierarchicalRepository` back into the `Repository` interface
+* Mon Jan 11 02:16:40 PM EST 2021 - Charles - move `ReadableRepository` and `HierarchicalRepository` back into the `Repository` interface.
+
+* Mon Jan 11 02:40:26 PM EST 2021 - Charles - pull out `HierarchicalRepository` again, remove `ParseURI`, move `Delete()` into `WriteableRepository`.
 
 ## Discussion
 
@@ -102,7 +105,15 @@ I have added `CanRead` and `CanWrite` methods as a surface area for performance 
 
 I think there was some discussion on Slack about adding stuff into `Repository` to make registered repositories be able to contribute things to the file dialog "favorites" section. I think this is a good idea, but is out of scope for 2.0.0. We can revisit this later, possibly by adding a new interface to add this functionality.
 
+---
 
+*Mon Jan 11 02:41:10 PM EST 2021 / Charles*
+
+After some discussion with Stuart, I realized my previous changes didn't quite line up with what we have planned. `HierarchicalRepository` has been pulled back out, on the basis that in the common case, people will want to use the default implementation rather than writing these methods themselves.
+
+`ParseURI` has been removed, since we expect that the default implementation using `net/url` and the `storage.ParseURI` end point will satisfy most forseeable use cases. If necessary in the future, we can re-add a `ParseableRepository` interface.
+
+I have moved `Delete()` into `WriteableRepository` because we had discussed that in Slack, and I forgot to make the change in my previous edit. It seems fairly obvious that if the baseline `Repository` only does read-only things, `Delete()` does not fit in.
 
 
 # Previous Proposal & Discussion
