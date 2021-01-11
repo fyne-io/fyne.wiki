@@ -13,17 +13,15 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
     * `ParseURI(string) (fyne.URI, error)`
     * `Exists(fyne.URI) (bool, error)`
     * `Delete(fyne.URI) error`
+    * `Parent(fyne.URI) (fyne.URI, error)`
+    * `Child(fyne.URI) (fyne.URI, error)`
+    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
+    * `CanRead(fyne.URI) (bool, error)`
     * `Destroy()`
 * `type WriteableRepository interface`
     * `Repository`
     * `WriterTo(fyne.URI) (fyne.URIWriteCloser, error)`
-* `type ReadableRepository interface`
-    * `Repository`
-    * `ReaderFrom(fyne.URI) (fyne.URIReadCloser, error)`
-* `type HierarchicalURI interface`
-    * `Repository`
-    * `Parent(fyne.URI) (fyne.URI, error)`
-    * `Child(fyne.URI) (fyne.URI, error)`
+    * `CanWrite(fyne.URI) (bool, error)`
 * `type ListableRepository interface`
     * `Repository`
     * `CanList(fyne.URI) (bool, error)`
@@ -90,8 +88,20 @@ The `Repository` interface is specifically intended to enable optimized operatio
 
 * Fri Jan  8 11:59:06 PM EST 2021 - Charles - Updated the proposal to break out `HierarchicalURI`, `ReadableURI`, and `WriteableURI` per Slack discussion.
 
+* Mon Jan 11 02:16:40 PM EST 2021 - Charles - move `ReadableRepository` and `HierarchicalRepository` back into the `Repository` interface
 
 ## Discussion
+
+*Mon Jan 11 02:17:01 PM EST 2021 / Charles*
+
+I havemoved the `ReadableRepository` and `HierarchicalRepository` methods back into `Repository`. There appeared to be a lot of waffling in our discussion in Slack. I don't think there was much strong conviction for one direction or another. I feel stongly that these methods belong in `Repository`, so in the absence of a good technical reason to do something else, this is the decision I'm making, since we *have* to make some decision on this front.
+
+I am keeping `WriteableRepository` separate, since I think there are a decent number of potential use cases for repositories that don't implement write support.
+
+I have added `CanRead` and `CanWrite` methods as a surface area for performance optimization for implementations, since it may be cheaper compared to trying to do it and checking for an error in certain contexts.
+
+I think there was some discussion on Slack about adding stuff into `Repository` to make registered repositories be able to contribute things to the file dialog "favorites" section. I think this is a good idea, but is out of scope for 2.0.0. We can revisit this later, possibly by adding a new interface to add this functionality.
+
 
 
 
