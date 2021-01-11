@@ -38,7 +38,7 @@ Based on the 2021-01-08 meeting, this is the final revised version of this propo
 * `func GenericChild(u fyne.URI, component string) (u fyne.URI, error)`
 * `func GenericCopy(source fyne.URI, destination fyne.URI) error`
 * `func GenericMove(source fyne.URI, destination fyne.URI) error`
-* `RepositoryOperationNotSupportedError`
+* `OperationNotSupportedError`
 
 `package storage`
 * `func Exists(u fyne.URI) (bool, error)`
@@ -72,9 +72,9 @@ This approach ended up looking a lot like Tilo's original suggestion. We went wi
 
 Using interfaces to implement all of the different types of `Repository` buys us three things. First, it means we can expand what is possible with repositories in the future by adding new interfaces that embed `Repository`. Second, it simplifies registration, as the `Register()` function can internally use type assertions to determine which operations are implemented. Finally, it allows us to force certain methods to be implemented together, such as `CanList` and `List`, and also guarantees that optional methods like these cannot be registered without a base repository.
 
-`Repository` implementations must implement all interfaces for methods they wish to support, and any attempts to call higher-order functions in the `storage` will fail with `RepositoryOperationNotSupportedError` errors if the underlying interfaces are not implemented. To make this easier for `Repository` developers, `Generic...()` methods are provided in the `repository` package which implement common-case but unoptimized versions of many methods.
+`Repository` implementations must implement all interfaces for methods they wish to support, and any attempts to call higher-order functions in the `storage` will fail with `OperationNotSupportedError` errors if the underlying interfaces are not implemented. To make this easier for `Repository` developers, `Generic...()` methods are provided in the `repository` package which implement common-case but unoptimized versions of many methods.
 
-The `RepositoryOperationNotSupportedError` error indicates that the operation is not supported for *any* URI of the given scheme. The `Repository` implementation may also pass along it's own error types which indicate more specific failures. 
+The `OperationNotSupportedError` error indicates that the operation is not supported for *any* URI of the given scheme. The `Repository` implementation may also pass along it's own error types which indicate more specific failures. 
 
 The `Destroy()` function is introduced into `Repository` in this final version, because the `Register()` function overwrites any previously registered repository for a given scheme. For some repositories, it may be necessary to perform clean-up in this event. Repositories that don't need to do this can simply stub out this method.
 
@@ -113,6 +113,8 @@ The `Repository` interface is specifically intended to enable optimized operatio
 * Mon Jan 11 04:43:01 PM EST 2021 - Charles - remove `URIRequestFallbackError` and `URIOperationImpossible`
 
 * Mon Jan 11 04:55:03 PM EST 2021 - Charles - `s/URIOperationNotSupportedError/RepositoryOperationNotSupportedError`
+
+* Mon Jan 11 04:56:17 PM EST 2021 - Charles - `s/RepositoryOperationNotSupportedError/OperationNotSupportedError`
 
 ## Discussion
 
