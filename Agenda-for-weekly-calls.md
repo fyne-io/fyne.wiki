@@ -1,5 +1,9 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+## Jan 15 2021:
+
+* Prioritise last few bugs for 2.0
+
 ## Jan 8 2021:
 
 * URI Proposal / development
