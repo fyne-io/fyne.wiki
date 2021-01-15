@@ -10,7 +10,7 @@ This is our calendar of pending releases and important dates. For more informati
 | 1.4.3 | 4 Jan 2021 | various bug fixes |
 
 
-## 2.0 (next Major)
+## 2.0 (preparing release)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
