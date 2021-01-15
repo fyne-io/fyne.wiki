@@ -3,6 +3,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Jan 15 2021:
 
 * Prioritise last few bugs for 2.0
+* Plan for v2.0.0 rollout (tag, master vs new branch etc)
 
 ## Jan 8 2021:
 
