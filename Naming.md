@@ -13,19 +13,19 @@ The following aspects of naming will be checked during a review process (assumin
 
 # Version naming
 
-# Release artefacts
+## Release artefacts
 
 Fyne broadly follows a semver approach - our releases are numbered `vx.y.z` where:
 * We will increment `x` if a release will contain breaking API changes (a major release)
 * API additions and non-breaking public changes will cause a `y` increment (a minor release)
 * All other versions will increment `z` (a patch release)
 
-# API numbering
+## API numbering
 
 Because APIs should not change between minor releases (see above) we follow a shorthand for referring to an API number.
 This allows us to use shorter numbers in our marketing and in URLs for API documentation.
 
-# Future releases
+## Future releases
 
 When planning we will try to avoid focus on which version number comes next by using code names.
 In planning sessions we will pick a codename to refer to the future release and the actual version number will be chosen according to the rules above once we know the scope of the release.
