@@ -1,11 +1,16 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
-## Jan 15 2021:
+## Jan 22nd:
+
+* Wrap-up of v2.0.0 release
+* Next release codename, planning and proposals process
+
+## Jan 15th:
 
 * Prioritise last few bugs for 2.0
 * Plan for v2.0.0 rollout (tag, master vs new branch etc)
 
-## Jan 8 2021:
+## Jan 8th 2021:
 
 * URI Proposal / development
 * Feature freeze for 2.0 (later this day)
