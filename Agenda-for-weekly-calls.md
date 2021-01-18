@@ -3,7 +3,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 ## Jan 22nd:
 
 * Wrap-up of v2.0.0 release
-* Next release codename, planning and proposals process
+* [Next release](https://github.com/fyne-io/fyne/milestone/14) codename, planning and proposals process
 
 ## Jan 15th:
 
