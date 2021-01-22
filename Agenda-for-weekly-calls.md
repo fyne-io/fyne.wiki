@@ -4,6 +4,7 @@ Welcome to the agenda list for the weekly calls. This is the place to add topics
 
 * Wrap-up of v2.0.0 release
 * FynePress partnership discussion
+* Short update on cmd/fyne cli rewrite (Jacob)
 * [Next release](https://github.com/fyne-io/fyne/milestone/14) codename, planning and proposals process
 
 ## Jan 15th:
