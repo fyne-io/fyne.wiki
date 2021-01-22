@@ -1,6 +1,6 @@
 This is our calendar of pending releases and important dates. For more information about what is in each see the [[Roadmap]] or the linked milestones.
 
-## 1.4 (under maintenance)
+## 1.4 (Legacy)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -10,7 +10,7 @@ This is our calendar of pending releases and important dates. For more informati
 | 1.4.3 | 4 Jan 2021 | various bug fixes |
 
 
-## 2.0 (preparing release)
+## 2.0 (Current)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -18,7 +18,7 @@ This is our calendar of pending releases and important dates. For more informati
 | Code Freeze | 18 Jan | Changes closed, vote open |
 | [2.0](https://github.com/fyne-io/fyne/milestone/6)   | 22 Jan | Data binding, animations, storage repositories, flexible theming |
 
-## Codename to be defined (next Major)
+## Aberlour (next Major)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
