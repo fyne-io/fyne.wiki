@@ -1,5 +1,16 @@
 Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
 
+Calls typically follow the forrmat:
+* Welcome and catchup (15 mins)
+* Agenda as listed below
+* Any other Business (15min or less, as agenda is collaborative).
+
+Anyone can join if they wish, at https://chat.fyne.io.
+
+## Jan 29th:
+
+* Updated voting rules and team membership (30 min)
+
 ## Jan 22nd:
 
 * Wrap-up of v2.0.0 release
