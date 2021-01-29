@@ -9,7 +9,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## Jan 29th:
 
-* Congratulations and thanks! (5 min)
+* Congratulations and thanks! (10 min)
 * Updated voting rules and team membership (30 min)
 
 ## Jan 22nd:
