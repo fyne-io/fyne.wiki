@@ -2,6 +2,16 @@ If you're thinking about contributing to the Fyne project - thanks!
 
 To help ensure consistent code and user-experience, we are building this list of standards we follow and ask all contributors to consider this when working on anything to feed into the project.
 
+# Contributor agreement
+
+For any non-trivial contributions (for example larger than text change, single line bug fix or rearranging of source code) we require
+that developers sign our contributor license agreement (CLA). This can be found, and signed, in the 
+[fyne cloud developer section](https://fyne.cloud/contribute/cla).
+
+# Team membership
+
+Regular contributors are welcome to join our team. We have a lot more information about that in the [[Contributing: Membership]] page.
+
 # Commits
 
 * Source control is using GitFlow - this means that `develop` is our default branch and `master` always follows our most recent release. New features should be branched from, and merged back into, `develop`.
