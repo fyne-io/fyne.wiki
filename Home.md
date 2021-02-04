@@ -28,6 +28,7 @@ These documents describe areas that we are currently working to define / explore
 * [[Fyne Thumbnail Proposal]]
 * [[File Dialog Design]]
 * [[Proposal: The Fyne URI Philosophy]]
+* [[Proposal: Aligned and Expandable BoxLayout]]
 
 ## Archive
 
