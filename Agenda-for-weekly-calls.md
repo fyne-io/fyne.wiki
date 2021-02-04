@@ -7,6 +7,10 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## Feb 5th:
+
+* Containers - support extending or not? (15min)
+
 ## Jan 29th:
 
 * Congratulations and thanks! (10 min)
