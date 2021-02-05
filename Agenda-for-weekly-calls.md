@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 * Containers - support extending or not? (15min)
 * Questions about new CLA or signing process (15min)
 * Fyne App Store - barriers to mainstream adoption (15min)
+* Clarification and discussion about the new team membership proposal
 
 ## Jan 29th:
 
