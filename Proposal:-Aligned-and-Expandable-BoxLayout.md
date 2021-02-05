@@ -132,6 +132,21 @@ Then, we would have new box layout containers like:
 * `container.NewHBoxExpanded(objects...)`: It would resize the objects to have the same size in the horizontal axis, and stretching their vertical axis (setting crossAlignment to CrossAlignmentStretch).
 * `container.NewHBoxExpandedAligned(crossAlignment, objects...)`: It would work just like `NewHBoxExpanded`, but instead of stretching the cross axis by default, user can set the desired cross alignment.
 
+# Alternative approach
+
+A lot of constructors for BoxLayouts would maybe be quite confusing (indeed, I am almost sure, they are). So an alternative approach would be to only have:
+
+* `container.NewVBox(objects...)`
+* `container.NewVBoxAligned(crossAlignment, objects...)`
+* `container.NewHBox(objects...)`
+* `container.NewHBoxAligned(crossAlignment, objects...)`
+
+And have a way to specify when we want to expand an object in its main axis. There could be a new container called `ExpandedBox` (or maybe we can use the container.NewMax, although I think a better name for it should be `ExpandedBox`), and internally the boxLayout will detect it and expand its main axis size (just like the `spacers`). However, this new container would only be useful as a child of a VBox/HBox.
+
+Maybe its definition could be:
+
+_**container.NewExpandedBox** will expand the main axis of its children if its parent is a VBox/HBox, otherwise it will expand on both axis (just like MaxLayout)._
+
 # Implementation
 
 The initial implementation can be found in my fyne fork within the branch feature/aligned-expanded-boxlayout (while this remains as proposal): https://github.com/fpabl0/fyne/tree/feature/aligned-expanded-boxlayout
