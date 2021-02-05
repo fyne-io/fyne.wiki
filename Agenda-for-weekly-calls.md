@@ -10,6 +10,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 ## Feb 5th:
 
 * Containers - support extending or not? (15min)
+* Questions about new CLA or signing process (15min)
 
 ## Jan 29th:
 
