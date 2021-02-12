@@ -11,8 +11,8 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 * Thoughts on xz over gz compression for packages. (10-15min?)
 * How would we extend `fyne package` to allow custom `.desktop` files? (10-20min?)
-* Fyne 2.0.1 release bug list
-* FyneDesk 0.2 release bug list
+* Fyne 2.0.1 release bug list (30 min)
+* FyneDesk 0.2 release bug list (15 min)
 
 ## Feb 5th:
 
