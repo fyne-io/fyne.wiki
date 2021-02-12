@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## Feb 12th:
+
+* Thoughts on xz over gz compression for packages (10-15min?).
+* How would we extend `fyne package` to allow custom `.desktop` files? (10-20min?).
+
 ## Feb 5th:
 
 * Containers - support extending or not? (15min)
