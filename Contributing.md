@@ -73,6 +73,8 @@ myType{
 }
 ```
 
+* Functions and other scope blocks (if, for etc) should not be arranged on one line - a scope body belongs on a new line.
+
 * We prefer inline error assignment and check, unless the error is being used elsewhere, this helps keep the scope of the variable small.
 
 ```go
