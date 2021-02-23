@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## Feb 26th:
+
+* Fyne 2.0.1 wrap-up (15min)
+* discussion of fyne-x package names https://github.com/fyne-io/fyne-x/issues/9 (10min)
+
 ## Feb 12th:
 
 * FyneDesk 0.2 release bug list (15 min)
