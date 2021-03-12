@@ -9,6 +9,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## March 12th:
 
+* Keyboard controls for disabled entry? (#2068)
 * FyneDesk 0.2 final prep
 
 ## Feb 26th:
