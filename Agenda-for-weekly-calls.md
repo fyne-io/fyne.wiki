@@ -7,6 +7,10 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## March 12th:
+
+* FyneDesk 0.2 final prep
+
 ## Feb 26th:
 
 * Fyne 2.0.1 wrap-up (15min)
