@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## March 19th:
+
+* What should we add before 2.0.2?
+* Location API possibilities
+
 ## March 12th:
 
 * FyneDesk 0.2 final prep
