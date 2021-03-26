@@ -7,9 +7,12 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
-## March 26th:
+## April 2nd:
 
 * FyneDesk next/0.3 plan
+
+## March 26th:
+
 * 2.0.2 bug roundup...
 
 ## March 19th:
