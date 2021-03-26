@@ -13,7 +13,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## March 26th:
 
-* 2.0.2 bug roundup...
+* AMA with Andy
 
 ## March 19th:
 
