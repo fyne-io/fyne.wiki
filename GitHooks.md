@@ -22,5 +22,5 @@ fail_if_err "FORMAT" "[ -z $(goimports -l $GO_FILES) ]"
 fail_if_err "TEST"   "go test ./... > /dev/null"
 fail_if_err "VET"    "go vet ./..."
 fail_if_err "LINT"   "golint -set_exit_status \$(go list ./... | grep -v /cmd/fyne/internal/mobile)"
-fail_if_err "CYCLO"  "gocyclo -over 50 $GO_FILES"
+fail_if_err "CYCLO"  "gocyclo -over 30 $GO_FILES"
 ```
