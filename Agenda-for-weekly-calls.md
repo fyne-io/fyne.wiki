@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## April 9th:
+
+* Let's talk timelines
+* FyneConf and design competition
+
 ## April 2nd:
 
 * FyneDesk next/0.3 plan
