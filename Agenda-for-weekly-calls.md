@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 * Let's talk timelines
 * FyneConf and design competition
+* Faster binding conversions - [#2142](https://github.com/fyne-io/fyne/pull/2142#issuecomment-816767834)
 
 ## April 2nd:
 
