@@ -11,6 +11,8 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 * Plan for starting work on text widget refactoring (overview)
 * Defyne (IDE) discussion and direction etc
+* Proposal review:
+  - Cross-axis alignment in layout
 
 ## April 9th:
 
