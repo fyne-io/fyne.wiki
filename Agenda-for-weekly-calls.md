@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## April 16th:
+
+* Plan for starting work on text widget refactoring (overview)
+* Defyne (IDE) discussion and direction etc
+
 ## April 9th:
 
 * Let's talk timelines
