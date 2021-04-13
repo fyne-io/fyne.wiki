@@ -15,7 +15,7 @@ Text handling and typesetting is one of the hardest and most complex piece of a 
 * Difficult for devs to create custom text widgets and access toolkit behaviour such as wrapping, selecting, and editing. For example, a dev cannot render multiple editable lines in a custom font without re-implementing textProvider and Entry.
 * Performance is low as the entire text must be rendered - could be improved with "bindingification" and "collectionification" (applying lessons learned from Data Bindings, List, Table, and Tree)
 
-# Solution
+# Exploration of Possible Solutions
 
 The desired solution will have;
 * Extensibility - developers can create custom widgets and leverage the text handling utilities
