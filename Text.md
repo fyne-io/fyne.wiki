@@ -146,3 +146,4 @@ Note: widget.Entry would be deprecated and replaced with widget.TextArea and wid
 - Content Hinting - enable devs to hint at the content of a UI Text element to leverage platforms APIs for providing suggestions (from dictionary or contacts), check spelling, keyboard tayloring (numeric vs alphanumeric, action button type)
 - Mathematical expressions
 - Wrapping Binding - takes a mode, width, and string binding as inputs, then splits the text from the binding into lines less than or equal to the given length depending on the wrapping mode, providing as output a list binding which can be bound to a text line list collection.
+- Using a `strings.Builder` or `bytes.Buffer` for providing an efficient way to append a lot of information to the string (like when typing). It would also open up for having `canvas.Text` be an `io.Writer` (and `io.Reader` In the case of the buffer).
