@@ -20,7 +20,8 @@ Text handling and typesetting is one of the hardest and most complex piece of a 
 The desired solution will have;
 * Extensibility - developers can create custom widgets and leverage the text handling utilities
 * Functionality - developers can provide a rich user experience
-* Internationalization - developers can make it easy for users to configure an app to their mother-tongue
+* Accessibility - users can read and write text via accessibility tools (eg screen readers)
+* Internationalization - users can configure an app to their mother-tongue
 * Testability & Performance - developers can test and benchmark their apps across all supported languages, locales, and regions.
 
 ## State
