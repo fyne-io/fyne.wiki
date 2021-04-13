@@ -148,3 +148,4 @@ Note: widget.Entry would be deprecated and replaced with widget.TextArea and wid
 - Wrapping Binding - takes a mode, width, and string binding as inputs, then splits the text from the binding into lines less than or equal to the given length depending on the wrapping mode, providing as output a list binding which can be bound to a text line list collection.
 - Using a `strings.Builder` or `bytes.Buffer` for providing an efficient way to append a lot of information to the string (like when typing). It would also open up for having `canvas.Text` be an `io.Writer` (and `io.Reader` In the case of the buffer).
 - Text Measurement Cache - measuring text is a time consuming operation and is called frequently, we could see a performance increase by caching the result for a given input (text, font, size, and style).
+- Adding `MeasureTextDistanceToBaseline` function (or something like this) to `canvas.Text` to enable future alignment according to widgets text baseline.
