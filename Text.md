@@ -150,3 +150,4 @@ Note: widget.Entry would be deprecated and replaced with widget.TextArea and wid
 - Using a `strings.Builder` or `bytes.Buffer` for providing an efficient way to append a lot of information to the string (like when typing). It would also open up for having `canvas.Text` be an `io.Writer` (and `io.Reader` In the case of the buffer).
 - Text Measurement Cache - measuring text is a time consuming operation and is called frequently, we could see a performance increase by caching the result for a given input (text, font, size, and style).
 - Adding `MeasureTextDistanceToBaseline` function (or something like this) to `canvas.Text` to enable future alignment according to widgets text baseline.
+- String Bundling - to assist in internationalization `fyne bundle` could be used to bundle string resources into the binary in such a way that they can be keyed with language tag (eg. "en-US") and ID (eg. "welcome_message")
