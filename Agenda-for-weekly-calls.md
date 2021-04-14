@@ -9,7 +9,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## April 16th:
 
-* Plan for starting work on text widget refactoring (overview)
+* Plan for discussions of text widget refactoring (still looking for volunteers)
   - https://github.com/fyne-io/fyne/wiki/Text
 * Defyne (IDE) discussion and direction etc
 * Proposal review:
