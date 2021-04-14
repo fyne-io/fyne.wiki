@@ -12,6 +12,29 @@ that developers sign our contributor license agreement (CLA). This can be found,
 
 Regular contributors are welcome to join our team. We have a lot more information about that in the [[Contributing: Membership]] page.
 
+# Large changes
+
+Before we get into the details of how to make a commit or format code we should consider how to manage larger changes.
+If you are looking to make a big change to the toolkit, whether it is feature addition or an improvement of existing features it may be useful to get feedback on the concept before you begin work. This can be further divited into two possibilities - when you are confident of the solution design (this would use a proposal process), and those times when you are looking to collaborate on finding a solution.
+
+> Note that release scheduling has a proposal-freeze date so that high level discussions about API do not impact the feature freeze and ability to polish the new features.
+
+## Proposals
+
+When you have in mind an approach for a large feature addition or improvement and you can sketch out the solution, but would like feedback before you begin coding, then Proposals are the way to do it.
+By following the steps in the [[Contributing: Proposals]] page you can fill out the various important information and submit it to the team for discussion. This would then normally be discussed on one of our community calls, but most feedback will be captured in the [proposals repository](/fyne-io/proposals).
+
+## Collaborating on a solution
+
+When it is not clear exactly how to proceed, as is common with big changes or fixing underlying problems, it can be helpful to collaborate earlier on than at the solution stage. Doing so allows a wider team to understand the problem, discuss the scope of the approach and collaborate on a proposed solution. To find the best solution in these cases try to follow the following 4 steps:
+
+1. Identify some members of the team who are interested in collaborating (this helps to coordinate real-time conversations). 
+1. Gather background information, document what you are aiming solve and possible areas that might be impacted. Consider using the [[Contributing: Brainstorming]] hints.
+1. Working with the group identified, discuss the problem so the challenge ahead is well understood, work out the scope of a resolution and what would go into a proposed fix.
+1. Write a proposal following the steps at [[Contributing: Proposals]] which outlines the solution that will be developed.
+
+Once a proposal is accepted then the rest of this page will apply for structuring your code and styling it to match the Fyne project standards.
+
 # Commits
 
 * Source control is using GitFlow - this means that `develop` is our default branch and `master` always follows our most recent release. New features should be branched from, and merged back into, `develop`.
@@ -83,10 +106,6 @@ if err := myFunc(); err != nil {
 }
 ```
 
-# Proposals
-
-If you want to propose and discuss a change to the Fyne project, you should refer to the [[Contributing: Proposals]] page.
-
 ---
 
-More information about higher level contributions can be found on our [website](http://fyne.io/contribute).
+More information about other ways to contribute can be found on our [website](http://fyne.io/contribute).
