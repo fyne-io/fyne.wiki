@@ -12,6 +12,7 @@ Upcoming releases:
 | ----- | -------- | ----------- |
 | [1.4.2](https://github.com/fyne-io/fyne/milestone/12) | 09 Dec 2020 | Bug fixes for 1.4.x releases |
 | [2.0](https://github.com/fyne-io/fyne/milestone/6)   | 22 Jan 2021 | Data binding, animations, flexible theming |
+| [2.1](https://github.com/fyne-io/fyne/milestone/14) | 2 July 2021 | Rich text, Rich text, doctabs and app lifecycle support. |
 | [3.0](https://github.com/fyne-io/fyne/milestone/9)   | Late 2021/Early 2022 | Multimedia, UI designer, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
