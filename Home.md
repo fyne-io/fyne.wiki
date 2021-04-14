@@ -21,13 +21,10 @@ If you want to know more about how Fyne is designed and maintained these article
 
 These documents describe areas that we are currently working to define / explore:
 
-* [[Animation]]
-* [[Theme API 2]]
 * [[Settings API]]
 * [[Keyboard API]]
 * [[Fyne Thumbnail Proposal]]
 * [[File Dialog Design]]
-* [[Proposal: The Fyne URI Philosophy]]
 * [[Proposal: Aligned and Expandable BoxLayout]]
 
 ## Archive
@@ -49,5 +46,8 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Typed Channel Bindings]]
 * [[Proposal: Use Vectors to Represent Position, Size, Etc.]]
 * [[Proposal: Cards]]
+* [[Animation]]
+* [[Theme API 2]]
+* [[Proposal: The Fyne URI Philosophy]]
 
 There's lots to cover so if there's a topic missing please add!
