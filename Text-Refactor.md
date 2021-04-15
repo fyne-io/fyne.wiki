@@ -41,8 +41,8 @@ Libraries of note that we should checkout to understand the complexities ahead:
 - Wrapping Binding - takes a mode, width, and string binding as inputs, then splits the text from the binding into lines less than or equal to the given length depending on the wrapping mode, providing as output a list binding which can be bound to a text line list collection. <- Andy notes here that whatever we do should not require binding, but could have binding helpers.
 - Using a `strings.Builder` or `bytes.Buffer` for providing an efficient way to append a lot of information to the string (like when typing). It would also open up for having `canvas.Text` be an `io.Writer` (and `io.Reader` In the case of the buffer).
 - Text Measurement Cache - measuring text is a time consuming operation and is called frequently, we could see a performance increase by caching the result for a given input (text, font, size, and style).
-- Adding `MeasureTextDistanceToBaseline` function (or something like this) to `canvas.Text` to enable future alignment according to widgets text baseline.
-- String Bundling - to assist in internationalization `fyne bundle` could be used to bundle string resources into the binary in such a way that they can be keyed with language tag (eg. "en-US") and ID (eg. "welcome_message")
+- Adding `MeasureTextDistanceToBaseline` function (or something like this) alongside `MeasureText` or driver equivalent to enable future alignment according to widgets text baseline.
+- String Bundling - to assist in internationalization `fyne bundle` or a new `fyne translate` could be used to bundle string resources into the binary in such a way that they can be keyed with language tag (eg. "en-US") and ID (eg. "welcome_message")
 - We will need to support at a minimum RTL (right to left) as well as the default LTR, but bi-directional will be required for a complete solution
 - Shaping is exceptionally hard - I recommend everyone become familiar with Harfbuzz and pango
-- Gio project is keen to collaborate on these problems so a shared solution could be created for Go text rendering
+- Gio project is keen to collaborate on these problems so a shared solution could be created for Go text rendering (https://gophers.slack.com/archives/CM87SNCGM/p1617180821092100)
