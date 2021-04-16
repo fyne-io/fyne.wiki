@@ -9,6 +9,7 @@ Text handling and typesetting is one of the hardest and most complex piece of a 
 # Problems
 
 * No rich text support; eg bulleted/numbered lists, headings, paragraphs, images, links
+* No bi-directional support (LTR, RTL, mixed)
 * Hard to convey semantic meaning of text; eg cannot configure widgets to be H1-H6, Subtitle, Body, Caption, et al. (https://gophers.slack.com/archives/CK5U4BU87/p1607524897399600, https://gophers.slack.com/archives/CK5U4BU87/p1610012275206000)
 * No support for mixing styles; eg neither widget.Label nor widget.Entry cannot show a clickable hyperlink
 * Difficult for devs to customize existing widgets; eg cannot create center-aligned, widget.Entry (https://gophers.slack.com/archives/CB4QUBXGQ/p1554989104009500, https://gophers.slack.com/archives/CK5U4BU87/p1603126884485900) <- Andy is not sure this is a problem to solve, as most of our widgets are not customisable in this way.
