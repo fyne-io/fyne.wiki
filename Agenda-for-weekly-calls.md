@@ -9,11 +9,11 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## April 16th:
 
-* Plan for discussions of text widget refactoring (still looking for volunteers)
+* Plan for discussions of text widget refactoring (still looking for volunteers) (outline, 30 mins)
   - https://github.com/fyne-io/fyne/wiki/Text-Refactor
-* Defyne (IDE) discussion and direction etc
 * Proposal review:
-  - Cross-axis alignment in layout
+  - Cross-axis alignment in layout (15min)
+* Defyne (IDE) discussion and direction etc (15 mins) 
 
 ## April 9th:
 
