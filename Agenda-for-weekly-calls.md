@@ -13,7 +13,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
   - https://github.com/fyne-io/fyne/wiki/Text-Refactor
 * Proposal review:
   - Cross-axis alignment in layout (15min)
-* Defyne (IDE) discussion and direction etc (15 mins) 
+* Defyne (IDE) discussion and direction etc (5 mins) 
 
 ## April 9th:
 
