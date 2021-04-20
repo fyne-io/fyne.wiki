@@ -1,4 +1,4 @@
-An adaptive grid collection widget has been requested frequently since collections have gone out and even certain areas within our own widgets such as file selector could use it.  This proposal is for discussions around creating an adaptive grid collection widget.
+An adaptive grid collection widget has been requested frequently since collections have gone out and even certain areas within our own widgets such as file selector could use it.  This page is for discussions around creating an adaptive grid collection widget.
 
 * The majority of how list works (other than layout) is how adaptive grid will work.  Being a grid, items will be homogeneous and this will simplify the caching and layout of the grid
 * Adaptive grid should support growing EITHER horizontally or vertically
