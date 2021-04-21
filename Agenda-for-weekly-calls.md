@@ -7,13 +7,20 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## April 23rd:
+
+* Last call for v2.0.3 (15 mins)
+* Text discussion (30 mins)
+  - discuss affected areas (doc will be updated)
+  - agree scope and approach for proposal
+* Defyne (IDE) discussion and direction etc (15 mins) 
+
 ## April 16th:
 
 * Plan for discussions of text widget refactoring (still looking for volunteers) (outline, setting scope 30 mins)
   - https://github.com/fyne-io/fyne/wiki/Text-Refactor
 * Proposal review:
   - Cross-axis alignment in layout (15min)
-* Defyne (IDE) discussion and direction etc (5 mins) 
 
 ## April 9th:
 
