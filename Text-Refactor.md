@@ -31,10 +31,40 @@ Possibly out of scope for a refactor project, but we need to keep in mind:
 
 Libraries of note that we should checkout to understand the complexities ahead:
 
-* Harfbuzz - https://harfbuzz.github.io/
-* Pango - https://pango.gnome.org/
-* 
+* Harfbuzz (MIT) - https://harfbuzz.github.io/
+* Pango (LGPL) - https://pango.gnome.org/
+* Go Text Layout (LGPL) - https://github.com/benoitkugler/textlayout
 * Partially completed Go library https://github.com/benoitkugler/textlayout (a manual port or harfbuzz and other features)
+
+# Scope (added 23 April)
+
+There are 3 main areas of scope when planning this project. Those areas that can be addressed by a shared library, areas specific to Fyne that must be addressed for this to work, and finally items that could be worked on later.
+
+## Shared library areas
+
+The following areas could/should be part of a shared library so that multiple Go toolkits can benefit
+
+* Shaping of script/complex string of characters
+* Splitting a string into constituent LTR/RTL sections so we can pass in BiDi content
+* A common return type that can be rendered
+   (rasterised - see golang.org's freetype Context.DrawString perhaps? or defined as a path)
+
+## Fyne areas that need addressing
+
+These are core to refactoring text within Fyne that need to be worked on as a priority
+
+* Text measurement cache, with baseline info etc not just size
+* Removal of old textPresenter/textProvider etc - capture this in a cleaner API that can be encapsulated
+* Layout of newlines, wrapping, elipses etc
+* Layout of portions of text cut on style boundaries
+
+## Could be later
+
+Areas of important work that could be addressed after the main refactor
+
+* Loading UI translations
+* Managing multiple language files
+* Accessibility
 
 # Ideas
 - Content Hinting - enable devs to hint at the content of a UI Text element to leverage platforms APIs for providing suggestions (from dictionary or contacts), check spelling, keyboard tayloring (numeric vs alphanumeric, action button type, input language)
