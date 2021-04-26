@@ -8,6 +8,6 @@ An adaptive grid collection widget has been requested frequently since collectio
 
 Questions
 * Grid lines? Yes? No? Optional?
-  Stuart: I'm torn, most layouts don't have separators, but the collections do, so maybe yes
+  > Stuart: I'm torn, most layouts don't have separators, but the collections do, so maybe yes
 * Would it be better combined with list as a layout option for list and cut down on duplicate code?
-  Stuart: I think it would be better to keep them separate
+  > Stuart: I think it would be better to keep them separate
