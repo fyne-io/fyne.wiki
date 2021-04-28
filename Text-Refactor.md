@@ -57,6 +57,7 @@ These are core to refactoring text within Fyne that need to be worked on as a pr
 * Removal of old textPresenter/textProvider etc - capture this in a cleaner API that can be encapsulated
 * Layout of newlines, wrapping, elipses etc
 * Layout of portions of text cut on style boundaries
+* Supporting rich text description, for example illustration at https://github.com/fyne-io/fyne/issues/21
 
 ## Could be later
 
