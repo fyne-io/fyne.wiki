@@ -7,6 +7,10 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## April 30th:
+
+* Fyne-x: Split extensions in multiple go modules.
+
 ## April 23rd:
 
 * Last call for v2.0.3 (15 mins)
