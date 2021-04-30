@@ -8,12 +8,31 @@ It is possible that this solution may involve various levels of functionality, f
 
 # Background
 
-# Problems
+The popular platforms now have cloud integration, this is essential in many cases and nice to have in a majority.
+To remain competitive this is an integration we should offer.
+In most cases the cloud is tied to the platform, but as a platform-agnostic toolkit we need to be able to offer a way for the cloud provision to work on any device.
+As a platform that is democratising access to techology we also need to provide choice.
 
-# Goals
+# Scope
+
+The balance we need to maintain is providing functionality without vendor lock-in.
+Offering user choice whilst not adding complexity or weight to the fyne toolkit.
+
+The main goals should be to:
+
+* Support trivial-to-add cloud services to the toolkit
+* Allow users to pick their service provider
+* Also allow a developer to specify their own if required (for example in corporate apps etc)
+* Keep platform-specific code out of the main toolkit, only included if a developer chooses to have it in their app.
 
 # Prior Art
 
 # Ideas
 * fyne.App.SetPreferences(fyne.Preferences) - Cloud providers can offer preference implementations which the developer can register with the fyne app.
 * fyne.App.SetPreferenceURI(fyne.URI) - Fyne reads & writes preferences to a fyne.URI, cloud providers can register a fyne.Repository with a custom scheme, eg. `cloud://fyne.preferences`
+
+Andy:
+
+* Compare the above with a single entry-point API `App.SetCloudProvider(fyne.CloudProvider)` that is available to those who want to code in a specific provider, and is the entry point for our cloud helper package to configure based on user choice.
+
+* A new `fyne.io/cloud` package could provide multiple providers (for example in `fyne.io/cloud/provider/google`) but more importantly offer a single entry point for the user to choose their provider, like `cloud.ShowProviderChoice(win)` which could open a dialog over the current window. It may be required that the developer set up cloud on starting the app as well, such as `cloud.LoadChosenProvider()`, before calling `Run()` or `ShowAndRun()`. In this way the app can delegate all choice to the user and all configuration to the `cloud` package.
