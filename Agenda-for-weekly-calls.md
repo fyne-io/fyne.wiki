@@ -9,7 +9,8 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## April 30th:
 
-* Fyne-x: Split extensions in multiple go modules.
+* Text refactor progress? (proposal freeze in 3 days) (10 min)
+* Fyne-x: Split extensions in multiple go modules. (10 min)
 
 ## April 23rd:
 
