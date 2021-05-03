@@ -46,6 +46,7 @@ The following areas could/should be part of a shared library so that multiple Go
 
 * Shaping of script/complex string of characters
 * Splitting a string into constituent LTR/RTL sections so we can pass in BiDi content
+> This would be done by the toolkit rather than the shaping library as this information is not available to the shaper - the best it could do is to determine direction based on the characters used but this is inflexible and insufficient.
 * A common return type that can be rendered
    (rasterised - see golang.org's freetype Context.DrawString perhaps? or defined as a path)
 
