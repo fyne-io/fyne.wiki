@@ -68,6 +68,24 @@ Areas of important work that could be addressed after the main refactor
 * Managing multiple language files
 * Accessibility
 
+# Proposed approach
+
+The shared library is being tracked by work in a [separate repository](https://github.com/go-text/shaping).
+This will take a `string` and some `Style` information as input and return a rendered, or renderable, result.
+The shaping work (and probably some parsing) will be called from within our text rendering code.
+
+## API / Refactor
+
+The remaining elements for the fyne `widget` package will be updated as follows:
+
+* new `RichText` widget that encapsulates the parsing, styling and shaping for all our text requirements.
+* The `textPresenter` capabilities will be moved to `RichText` and the `textProvider` interface moved to configuration calls.
+* To continue supporting widgets that expose a `Text` field we will support passing a `*string` or `*[]rune` into `RichText`, working around the previous need for copying and comparing large strings in `Refresh`.
+* The `Label` widget will be re-worked to simply wrap a `RichText`.
+
+(over time) the selection / cursor elements of `Entry` will move to `RichText` as well, so other widgets can get "edit mode".
+
+
 # Ideas
 - Content Hinting - enable devs to hint at the content of a UI Text element to leverage platforms APIs for providing suggestions (from dictionary or contacts), check spelling, keyboard tayloring (numeric vs alphanumeric, action button type, input language)
 - Mathematical expressions
