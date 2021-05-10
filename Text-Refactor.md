@@ -46,15 +46,10 @@ The following areas could/should be part of a shared library so that multiple Go
 
 * Shaping of script/complex string of characters
 * Splitting a string into constituent LTR/RTL sections so we can pass in BiDi content
-
-> This would be done by the toolkit rather than the shaping library as this information is not available to the shaper - the best it could do is to determine direction based on the characters used but this is inflexible and insufficient.
-
-The above point is contended. Mostly the group opinions are that what can be done in shared code should not have to be handled by the toolkit.
-Latest versions of the [shaping PR](https://github.com/go-text/shaping/pull/1) propose another shared library.
-Either way the toolkit should not have to worry about parsing the runes if it can be avoided.
-
 * A common return type that can be rendered
    (rasterised - see golang.org's freetype Context.DrawString perhaps? or defined as a path)
+
+There may be more than one library in the shared space - current plans are shaping and direction parsing are separate concerns.
 
 ## Fyne areas that need addressing
 
