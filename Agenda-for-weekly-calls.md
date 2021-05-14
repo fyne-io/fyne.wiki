@@ -12,7 +12,6 @@ Anyone can join if they wish, at https://chat.fyne.io.
 * Proposal freeze imminent, what can we get in?
   - Rich text, refactor and shaping
   - Cloud services, repository and provider selection
-  - TBC?
 
 
 ## April 30th:
