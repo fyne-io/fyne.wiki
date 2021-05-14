@@ -27,6 +27,35 @@ The main goals should be to:
 
 # Prior Art
 
+# Possible approach
+
+## `fyne.io/fyne`
+
+* CloudProvider interface
+  - ProviderName
+  - ProviderIcon
+  - ProviderDescription
+
+* CloudSync interface
+  - SetupCloudPreferences(fyne.App) fyne.Preferences
+
+* CloudStorage interface
+  - SetupCloudStorage(fyne.App) fyne.Storage
+
+* App.SetCloudProvider(CloudProvider)
+
+## `fyne.io/cloud`
+
+### `fyne.io/cloud`
+
+EnableCloud(fyne.App)
+
+PresentCloudChoice(fyne.App, fyne.Window)
+
+### `fyne.io/cloud/provider/xxx`
+
+NewXxxCloud fyne.CloudProvider
+
 # Ideas
 * fyne.App.SetPreferences(fyne.Preferences) - Cloud providers can offer preference implementations which the developer can register with the fyne app.
 * fyne.App.SetPreferenceURI(fyne.URI) - Fyne reads & writes preferences to a fyne.URI, cloud providers can register a fyne.Repository with a custom scheme, eg. `cloud://fyne.preferences`
