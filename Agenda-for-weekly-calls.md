@@ -7,6 +7,14 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## May 14th:
+
+* Proposal freeze imminent, what can we get in?
+  - Rich text, refactor and shaping
+  - Cloud services, repository and provider selection
+  - TBC?
+
+
 ## April 30th:
 
 * Text refactor progress? (proposal freeze in 3 days) (10 min)
