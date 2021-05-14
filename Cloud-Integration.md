@@ -42,17 +42,25 @@ The main goals should be to:
 * CloudStorage interface
   - SetupCloudStorage(fyne.App) fyne.Storage
 
-* App.SetCloudProvider(CloudProvider)
+* App.SetCloudProvider(CloudProvider) // configure cloud for this app
+
+* App.CloudProvider() CloudProvider // get the (if any) configured provider
 
 ## `fyne.io/cloud`
 
-### `fyne.io/cloud`
+probably a place for lots of docs and information about implementing etc. :)
 
-EnableCloud(fyne.App)
+* CloudProviders() []fyne.CloudProvider
+* RegisterProvider(fyne.CloudProvider)
 
-PresentCloudChoice(fyne.App, fyne.Window)
+## `fyne.io/cloud/auto`
 
-### `fyne.io/cloud/provider/xxx`
+This package imports all of the known providers.
+
+* EnableCloud(fyne.App)
+* PresentCloudChoice(fyne.App, fyne.Window)
+
+## `fyne.io/cloud/provider/xxx`
 
 NewXxxCloud fyne.CloudProvider
 
