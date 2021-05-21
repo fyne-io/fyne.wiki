@@ -1,3 +1,9 @@
+# Moved to proposal
+
+You can find the continuation of this work at https://github.com/fyne-io/proposals/pull/4
+
+---
+
 # Introduction
 
 Part of a complete software ecosystem is the ability for apps to stay in sync. Through preference and/or document transfer users can be editing/reading/playing on one device, move to another and continue where they left off. With a truly cross-platform toolkit like Fyne this should be seamless across all devices.
