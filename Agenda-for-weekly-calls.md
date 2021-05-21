@@ -7,6 +7,12 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## May 21st:
+
+* Calculator release, what should we do next? (15min)
+* Discussing high risk / unknowns for 2.1 (30min)
+
+
 ## May 14th:
 
 * Proposal freeze imminent, what can we get in?
