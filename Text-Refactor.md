@@ -1,3 +1,9 @@
+# Moved to proposal
+
+You can find the continuation of this work at https://github.com/fyne-io/proposals/pull/3
+
+---
+
 # Introduction
 
 The next major release (probably Abelour) will feature a refactor of the text handling parts to address the issues and limitations encountered.
