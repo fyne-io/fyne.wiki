@@ -7,6 +7,11 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## June 4th:
+
+* README translations
+* FyneConf ideas - CFP closing in 1 week
+
 ## May 21st:
 
 * Calculator release, what should we do next? (15min)
