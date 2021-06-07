@@ -9,8 +9,9 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 ## June 11th:
 
-* Dates for 2.1 and FyneConf - do we need to delay?
-* README translations
+* README translations (10 min)
+* RichText update (20 min)
+* Dates for 2.1 and FyneConf - do we need to delay? (15 min)
 
 ## May 21st:
 
