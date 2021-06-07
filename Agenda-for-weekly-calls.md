@@ -7,10 +7,10 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
-## June 4th:
+## June 11th:
 
+* Dates for 2.1 and FyneConf - do we need to delay?
 * README translations
-* FyneConf ideas - CFP closing in 1 week
 
 ## May 21st:
 
