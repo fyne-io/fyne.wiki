@@ -11,7 +11,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 * Discord presence - guild or channel?
 * Cloud providers update, how to de-duplicate preference store
-* RichText and segment heirarchy
+* RichText and segment hierarchy
 
 ## June 11th:
 
