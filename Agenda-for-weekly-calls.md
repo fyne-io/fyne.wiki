@@ -7,6 +7,12 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## July 9th:
+
+* Discord presence - guild or channel?
+* Cloud providers update, how to de-duplicate preference store
+* RichText and segment heirarchy
+
 ## June 11th:
 
 * README translations (10 min)
