@@ -7,6 +7,13 @@ Calls typically follow the forrmat:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## July 23rd:
+
+* v2.0.4 roundup
+* Tutorials and aligning video with developer site
+* Possibility of merging FyneBuilder into Defyne
+
+
 ## July 9th:
 
 * Discord presence - guild or channel?
