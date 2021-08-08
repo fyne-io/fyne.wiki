@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## Next call:
+
+* Change in entry validation behaviour
+
 ## August 6th:
 
 * MimeTypes for directories
