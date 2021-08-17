@@ -2,7 +2,7 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
-# App.Storage 
+# App.Documents 
 
 A place where an application can store user documents - within the standard user documents directory.
 This will usually be a simple filesystem abstraction but may vary across different platforms.
