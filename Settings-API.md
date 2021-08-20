@@ -2,36 +2,6 @@ To provide a clean and consistent API for settings and storage we need to be cle
 about what is application local (user preferences) vs global (system
 settings). Also some things can be set by environment variables to override settings.
 
-# App.Storage 
-
-A place where an application can store user documents - within the standard user documents directory.
-This will usually be a simple filesystem abstraction but may vary across different platforms.
-
-## Create(name string) (fyne.URIWriteCloser, error)
-
-Create a new (empty) document with a simple string identifier (like filename).
-The document must not exist with this name when calling - an error will be thrown if one exists.
-
-## Open(name string) (fyne.URIReadCloser, error)
-
-Open an existing document from its identifier. Will error if the document does not exist.
-
-## Save(name string) (fyne.URIWriteCloser, error)
-
-Save to an existing document from its identifier. Will error if the document does not exist.
-
-## Remove(name string) error
-
-Delete a named document from the storage.
-
-## List() []string
-
-Return a list of available document names for the given application.
-
----
-> # After 1.4?
----
-
 # App.Preferences
 
 The following items are proposed as additions to the existing Preferences API.
@@ -67,6 +37,37 @@ Get the content of a named cache entry.
 ## Remove
 
 Clear the content of a named cache entry.
+
+---
+> # Released in 2.1
+---
+
+# App.Storage 
+
+A place where an application can store user documents - within the standard user documents directory.
+This will usually be a simple filesystem abstraction but may vary across different platforms.
+
+## Create(name string) (fyne.URIWriteCloser, error)
+
+Create a new (empty) document with a simple string identifier (like filename).
+The document must not exist with this name when calling - an error will be thrown if one exists.
+
+## Open(name string) (fyne.URIReadCloser, error)
+
+Open an existing document from its identifier. Will error if the document does not exist.
+
+## Save(name string) (fyne.URIWriteCloser, error)
+
+Save to an existing document from its identifier. Will error if the document does not exist.
+
+## Remove(name string) error
+
+Delete a named document from the storage.
+
+## List() []string
+
+Return a list of available document names for the given application.
+
 
 ---
 > # Released in 1.3
