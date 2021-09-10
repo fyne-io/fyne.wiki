@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://chat.fyne.io.
 
 * v2.1 blocker discussion
 * FyneConf presentation details
+* Random info: A competitor on the Rust side
 
 ## August 6th:
 
