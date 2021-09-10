@@ -7,7 +7,7 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
-## September 10:
+## September 10th:
 
 * v2.1 blocker discussion
 * FyneConf presentation details
