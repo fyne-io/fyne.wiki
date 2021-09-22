@@ -48,4 +48,4 @@ Contributors become eligible for a team membership if they pass all of the follo
 * They have signed the Fyne contributor license agreement [CLA](https://fyne.cloud/contribute/cla)
 
 After all of the above are satisfied someone can be nominated to join and a vote will be held.
-Upon unanimous agreement from the team the contributor will be added on GitHub, where we track membersip and permissions.
+Upon unanimous agreement from the team the contributor will be added on GitHub, where we track membership and permissions.
