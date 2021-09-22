@@ -17,6 +17,7 @@ As well as the kudos of being a member a Fyne team there are the following benef
 * Shirt (Fyne) / T-shirt (Fyne-X/FyneDesk)
 * Stickers
 * @fyne.io email address
+* Inclusion of your GitHub sponsor profile in the project sponsor links
 * Team votes (see below)
 * Potential for paid work when contracts are available
 
