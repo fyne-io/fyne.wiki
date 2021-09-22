@@ -6,8 +6,8 @@ This page is designed to outline what membership means, how it works and how to 
 
 We have 3 teams, each with different areas of focus and a different group of people as members:
 
-* Fyne, the team that manages the fyne.io/fyne library and supporting tools
-* Fyne-X, a broader team community members that looks after the fyne.io/fyne-x repository and example apps (this team includes the Fyne members as well)
+* Fyne, the team that manages the fyne.io/fyne library and fyne-cross compile tool
+* Fyne-X, a broader team community members that looks after the fyne.io/fyne-x repository and example apps (Fyne members are part of this team as well)
 * FyneDesk, the team that develops the desktop environment and related applications
 
 # Benefits
