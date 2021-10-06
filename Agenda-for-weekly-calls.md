@@ -5,7 +5,7 @@ Calls typically follow the format:
 * Agenda as listed below
 * Any other Business (15min or less, as agenda is collaborative).
 
-Anyone can join if they wish, at https://chat.fyne.io.
+Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 ## October 15th: 
 
