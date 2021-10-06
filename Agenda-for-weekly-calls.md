@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io.
 
+## October 15th: 
+
+* Bowmore release planning
+
 ## September 10th:
 
 * v2.1 blocker discussion
