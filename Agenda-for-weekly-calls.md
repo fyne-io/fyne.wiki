@@ -7,7 +7,7 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
-## October 15th: 
+## October 22nd: 
 
 * Bowmore release planning
 
