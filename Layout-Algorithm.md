@@ -2,7 +2,7 @@ This approach has now been agreed and work is being tracked on [#4](/fyne-io/fyn
 
 ---
 
-Part of a good toolkit is a flexible but easy to get started with layout algorithm. Though many are available it looks like [Cassowary](http://overconstrained.io/) is a front runner for our needs.
+Part of a good toolkit is a flexible but easy to get started with layout algorithm. Though many are available it looks like [Cassowary](https://constraints.cs.washington.edu/solvers/cassowary-tochi.pdf) is a front runner for our needs.
 
 Cassowary is a constraints based layout algorithm that is used in the iOS and Android toolkits and allows for incredible flexibility and control. From their website:
 
