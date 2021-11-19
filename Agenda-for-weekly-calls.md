@@ -13,6 +13,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 * Explorations in IoT (15mins)
 * More collaboration with go-text (15mins)
 * Killer app thoughts (20mins)
+* Linear algebra (10mins)
 
 ## October 22nd: 
 
