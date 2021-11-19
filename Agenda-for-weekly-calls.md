@@ -12,9 +12,9 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 * v2.1.2 readiness (10mins)
 * Explorations in IoT (15mins)
 * More collaboration with go-text (15mins)
-* Killer app thoughts (20mins)
 * Linear algebra (10mins)
 * Random OpenGL to Vulkan stuff (10mins)
+* Killer app thoughts (20mins)
 
 ## October 22nd: 
 
