@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## December 3d:
+
+* Possible to use DBUS for indicating theme changes? (20mins)
+
 ## November 19th:
 
 * v2.1.2 readiness (10mins)
