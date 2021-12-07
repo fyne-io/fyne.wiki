@@ -10,8 +10,8 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| [2.1](https://github.com/fyne-io/fyne/milestone/14) | 13 September 2021 | Rich text, Document storage, doctabs and app lifecycle support. |
-| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | Early 2022 | Multimedia, UI designer, Localisation |
+| [2.2](https://github.com/fyne-io/fyne/milestone/15) | Early 2022 | Web and Wayland drivers, drag and drop, undo/redo, System tray |
+| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | 2022/23 | Multimedia, UI designer, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
@@ -23,7 +23,6 @@ This phase provides all the APIs and tools that make it possible to deliver rich
 
 * Higher level interaction and workflow definitions - navigation, app scaffold, notifications etc
 * Web-service integration for working with cloud services etc
-* Animation framework
 * A complete Development environment - IDE, tooling etc standardised for trivial setup
 * Interoperability with other applications or UI providers (file pickers, document viewers etc)
 
@@ -31,5 +30,6 @@ This phase provides all the APIs and tools that make it possible to deliver rich
 
 * Multimedia integration
 * Payment integration
+* Full cloud sync provision
 
 Contributions are not limited to progressing through this list in order, but we wish to be able to focus on the [next milestone](https://github.com/fyne-io/fyne/milestones) each time a release approaches so that a quality experience is always maintained for our users.
