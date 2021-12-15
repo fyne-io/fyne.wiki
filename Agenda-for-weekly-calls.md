@@ -11,7 +11,8 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 A Christmas/holidays themed call :)
 
-* 
+* Any Fyne plans for December/Jan?
+* Happy holidays!
 
 ## December 3rd:
 
