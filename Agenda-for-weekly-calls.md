@@ -13,6 +13,7 @@ A Christmas/holidays themed call :)
 
 * Component store (15min)
 * Any Fyne plans for December/Jan?
+  * A small Christmas Fyne demo (Jacob)
 * Happy holidays!
 
 ## December 3rd:
