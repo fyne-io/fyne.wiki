@@ -106,6 +106,8 @@ if err := myFunc(); err != nil {
 }
 ```
 
+* Do not add commented out code (unless agreed or required for some reason) - we use version control to track changes, old versions can be found there.
+
 ---
 
 More information about other ways to contribute can be found on our [website](http://fyne.io/contribute).
