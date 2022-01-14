@@ -7,6 +7,18 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## January 14th 2022:
+
+Community discussion, What can we do in 2022?
+
+Ideas:
+
+* 2.3, system tray, drag n drop, web driver
+* 2.4 / 3.0?
+* FyshOS
+
+Any other ideas brought to the meeting
+
 ## December 17th:
 
 A Christmas/holidays themed call :)
