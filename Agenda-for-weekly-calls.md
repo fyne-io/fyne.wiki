@@ -16,6 +16,7 @@ Ideas:
 * 2.3, system tray, drag n drop, web driver
 * 2.4 / 3.0?
 * FyshOS
+* Cleaning up old repos
 
 Any other ideas brought to the meeting
 
