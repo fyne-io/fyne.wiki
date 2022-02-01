@@ -7,7 +7,7 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
-## February 3nd
+## February 3d 2022:
 
 * MVP for web driver (gopherJS/features/TODOs/loading page)
 * v2.1.3
