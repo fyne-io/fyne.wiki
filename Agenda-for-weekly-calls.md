@@ -21,8 +21,8 @@ Community discussion, What can we do in 2022?
 
 Ideas:
 
-* 2.3, system tray, drag n drop, web driver
-* 2.4 / 3.0?
+* 2.2, system tray, drag n drop, web driver
+* 2.3 / 3.0?
 * FyshOS
 * Cleaning up old repos
 
