@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 * v2.1.4 / hotfix
 * v2.2.0, what other big items?
 * fyne build parameters (-executable vs -o)
+* Animations
 
 ## February 18th 2022:
 
