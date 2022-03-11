@@ -7,7 +7,7 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
-## March 11th 2022:
+## March 11th 2022:
 
 * v2.1.4 / hotfix
 * v2.2.0, what other big items?
