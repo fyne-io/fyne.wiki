@@ -7,6 +7,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## March 25th 2022:
+
+- Suggesting clang over gcc for licensing reasons?
+- Changes to linting in our CI.
+
 ## March 11th 2022:
 
 * v2.1.4 / hotfix
