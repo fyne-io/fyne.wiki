@@ -11,6 +11,8 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 - Suggesting clang over gcc for licensing reasons?
 - Changes to linting in our CI.
+- build metadata api
+- design refresh
 
 ## March 11th 2022:
 
