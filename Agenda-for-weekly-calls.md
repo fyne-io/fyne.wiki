@@ -7,6 +7,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## April 8th 2022:
+
+- Funding design for v2.3.0
+- Ordering more swag :)
+
 ## March 25th 2022:
 
 - Suggesting clang over gcc for licensing reasons?
