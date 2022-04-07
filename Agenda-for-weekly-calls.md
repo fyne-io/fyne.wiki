@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 - Funding design for v2.3.0
 - Ordering more swag :)
+- FyneConf 2022 Hybrid /Expenses
 
 ## March 25th 2022:
 
