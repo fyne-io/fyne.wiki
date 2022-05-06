@@ -9,7 +9,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 ## May 6th 2022:
 
-- Fyne Code
+- Fyne_cross into Fyne
 - Form validation
 - Canvas race conditions (Cedric)
 - v2.2 blockers
