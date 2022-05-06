@@ -7,6 +7,12 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## May 6th 2022:
+
+- Form validation
+- FyneConf dates/schedule
+- v2.2 blockers
+
 ## April 8th 2022:
 
 - Funding design for v2.3.0
