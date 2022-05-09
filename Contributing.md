@@ -16,7 +16,7 @@ Regular contributors are welcome to join our team. We have a lot more informatio
 
 A team member is expected (but not required) to help review or find a reviewer for open pull requests. If a pull request is relevant to a team member's prior change, it is encouraged to review that pull request.
 
-After the review process, a pull request could be merged when there is at least one team member approves the change. A reviewer who approves the pull request can click the merge button; if the author of a pull request has to merge permission (i.e. as a team member), we encourage the author to merge their change after receiving an approval.
+After the review process, a pull request could be merged when there is at least one team member approves the change. A reviewer who approves the pull request can click the merge button; if the pull request author has permission to merge (i.e., as a team member), we encourage the author to merge their change after receiving an approval.
 
 Merge commit is normally preferred but single commit PRs can be rebased and a PR with many small, related changes could be squashed.
 
