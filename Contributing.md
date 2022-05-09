@@ -10,7 +10,15 @@ that developers sign our contributor license agreement (CLA). This can be found,
 
 # Team membership
 
-Regular contributors are welcome to join our team. We have a lot more information about that in the [[Contributing: Membership]] page.
+Regular contributors are welcome to join our team. We have a lot more information about that on the [[Contributing: Membership]] page.
+
+## Review Responsibility
+
+A team member is expected (but not required) to help review or find a reviewer for open pull requests. If a pull request is relevant to a team member's prior change, it is encouraged to review that pull request.
+
+After the review process, a pull request could be merged when there is at least one team member approves the change. A reviewer who approves the pull request can click the merge button; if the author of a pull request owns merge permission, we encourage the pull request author to merge their change after receiving an approval.
+
+We prefer "squashing merge" for minor changes (with few commits or many commits but all minor revisions) and "creating a merge commit" for significant changes (with many clearly separated commits).
 
 # Large changes
 
