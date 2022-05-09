@@ -1,6 +1,6 @@
 If you're thinking about contributing to the Fyne project - thanks!
 
-To help ensure consistent code and user-experience, we are building this list of standards we follow and ask all contributors to consider this when working on anything to feed into the project.
+To help ensure consistent code and user experience, we are building this list of standards we follow and ask all contributors to consider this when working on anything to feed into the project.
 
 # Contributor agreement
 
@@ -17,11 +17,17 @@ Regular contributors are welcome to join our team. We have a lot more informatio
 Before we get into the details of how to make a commit or format code we should consider how to manage larger changes.
 If you are looking to make a big change to the toolkit, whether it is feature addition or an improvement of existing features it may be useful to get feedback on the concept before you begin work. This can be further divited into two possibilities - when you are confident of the solution design (this would use a proposal process), and those times when you are looking to collaborate on finding a solution.
 
-> Note that release scheduling has a proposal-freeze date so that high level discussions about API do not impact the feature freeze and ability to polish the new features.
+> Note that the release schedule has a proposal-freeze date so that high-level discussions about API do not impact the feature freeze and ability to polish the new features.
+
+## TL;DR: Advice
+
+1. We prefer to discuss a large change with other members over our Slack channel before sending out a big pull request or creating an issue
+2. We prefer to prepare a minimum prototyped change for the discussion and clarification
+3. We prefer to document the large change (if using a proposal process). It is always better suited with a sufficient amount of communication to build a common consensus among all involved members before sending a pull request for that change.
 
 ## Proposals
 
-When you have in mind an approach for a large feature addition or improvement and you can sketch out the solution, but would like feedback before you begin coding, then Proposals are the way to do it.
+When you have in mind an approach for large feature addition or improvement, and you can sketch out the solution but would like feedback before you begin coding, then Proposals are the way to do it.
 By following the steps in the [[Contributing: Proposals]] page you can fill out the various important information and submit it to the team for discussion. This would then normally be discussed on one of our community calls, but most feedback will be captured in the [proposals repository](/fyne-io/proposals).
 
 ## Collaborating on a solution
