@@ -1,15 +1,13 @@
-Welcome to the fyne wiki!
+Welcome to the fyne wiki! This documentation is about the architecture of the Fyne platform and how to contribute. If you want to learn how to build apps using Fyne please head to our [developer documentation](https://fyne.io/develop/).
 
-> This documentation is about the architecture of the Fyne platform and how to contribute. If you want to learn how to build apps using Fyne please head to our [developer documentation](https://fyne.io/develop/).
-
-We're working hard to make a beautiful, fast and easy to develop toolkit. Decisions made along the way are documented here along with other ongoing discussions - feel free to contribute on any of the topics or add new ideas.
+We're working hard to make a beautiful, fast, and easy to develop toolkit. Decisions made along the way are documented here along with other ongoing discussions - feel free to contribute on any of the topics or add new ideas.
 
 * [[Vision]]
 * [[Supported Platforms]]
 * [[Performance]]
 * [[Simplicity]]
 
-If you want to know more about how Fyne is designed and maintained these articles may be interesting:
+If you want to know more about how Fyne is designed and maintained, these articles may be interesting:
 
 | Toolkit Design   |
 |------------------|
@@ -51,4 +49,4 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Theme API 2]]
 * [[Proposal: The Fyne URI Philosophy]]
 
-There's lots to cover so if there's a topic missing please add!
+There are lots to cover, so if there's a topic missing, please add them!
