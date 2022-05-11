@@ -29,7 +29,7 @@ If you are looking to make a big change to the toolkit, whether it is feature ad
 
 ## TL;DR: Advice
 
-1. We prefer to discuss a large change with other members over our Slack channel before sending out a big pull request or creating an issue;
+1. We prefer to discuss a large change with other members over our Slack channel before sending out a big pull request or creating an issue (if sending a pull request is necessary, converting that pull request to a draft could lift potential reviewing work from other members);
 2. We prefer to prepare a minimum prototyped change for the discussion and clarification;
 3. We prefer to document the large change (if using a proposal process). It is always better suited with a sufficient amount of communication to build a common consensus among all involved members before sending a pull request for that change.
 
