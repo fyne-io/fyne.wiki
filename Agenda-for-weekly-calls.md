@@ -7,6 +7,12 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## June 3rd 2022:
+
+- wrapping up 2.2
+- focus for 2.3
+- themes for FyneConf 2022
+
 ## May 6th 2022:
 
 - Fyne_cross into Fyne
