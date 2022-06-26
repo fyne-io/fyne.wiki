@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## July 1st 2022:
+
+- Should widgets unfocus on pressing escape? Should that be handled by the focus manager?
+
 ## June 3rd 2022:
 
 - wrapping up 2.2
