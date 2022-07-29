@@ -9,9 +9,11 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
 ## July 22nd 2022:
 
+- Design updates and API/breaking changes
 - Should widgets unfocus on pressing escape?
   - If so, should that be handled by the focus manager or widget themselves?
 - Enabling GitHub discussions?
+- Relative positioning for popup API
 
 ## June 3rd 2022:
 
