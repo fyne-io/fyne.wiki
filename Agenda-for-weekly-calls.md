@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## September 2nd 2022:
+
+- Fork https://github.com/fredbi/uri to apply improvements. Jacob has an open PR but project seems dead.
+
 ## July 22nd 2022:
 
 - Design updates and API/breaking changes
