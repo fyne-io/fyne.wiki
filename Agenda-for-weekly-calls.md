@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 - Fork https://github.com/fredbi/uri to apply improvements. Jacob has an open PR but project seems dead.
 - Fyne-cross kubernetes additions
 - Theme and text update / binary size discussions
+- How to move forward with race condition fixes
 
 ## July 22nd 2022:
 
