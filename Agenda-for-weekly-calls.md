@@ -13,6 +13,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 - Fyne-cross kubernetes additions
 - Theme and text update / binary size discussions
 - How to move forward with race condition fixes
+- High level discussion for race condition free/synchronization logic API for v3
 
 ## July 22nd 2022:
 
