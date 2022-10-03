@@ -1,7 +1,7 @@
 The list of platforms supported will grow over time, but our core offering supports 100% the following:
 
 * macOS (10.12+)
-* Windows (7+)[Download windows app](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip)
+* Windows (7+)
 * Linux (X11)
 * Linux on Raspberry Pi (3+)
 * BSD (X11)
