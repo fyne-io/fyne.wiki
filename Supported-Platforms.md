@@ -4,7 +4,7 @@ The list of platforms supported will grow over time, but our core offering suppo
 * Windows (7+)
 * Linux (X11)
 * Linux on Raspberry Pi (3+)
-* BSD (X11)
+* FreeBSD, OpenBSD and NetBSD (X11)
 * iOS (1.7+)
 * Android (4+)
 
