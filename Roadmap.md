@@ -10,8 +10,8 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| [2.2](https://github.com/fyne-io/fyne/milestone/15) | Early 2022 | Web and Wayland drivers, drag and drop, undo/redo, System tray |
-| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | 2022/23 | Multimedia, UI designer, Localisation |
+| [2.3](https://github.com/fyne-io/fyne/milestone/17) | Early 2022 | New theme, cloud sync, improved text handling |
+| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | 2022/23 | Multimedia, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
