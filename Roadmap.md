@@ -2,7 +2,7 @@ The Fyne project has significant ambitions which will take a long time to realis
 
 # Releases
 
-We aim for quarterly feature releases with two or three headline enhancements. Between feature releases we expect that smaller improvements and bug fixes will be packaged each month, depending on urgency or amount of changes to release.
+We aim for three feature releases each year with two or three headline enhancements. Between feature releases we expect that smaller improvements and bug fixes will be packaged each month, depending on urgency or amount of changes to release.
 
 Also see our more detailed [[Releases]] page
 
