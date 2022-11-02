@@ -11,7 +11,8 @@ Upcoming releases:
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | [2.3](https://github.com/fyne-io/fyne/milestone/17) | Nov 2022 | New theme, cloud sync, improved text handling |
-| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | 2022/23 | Multimedia, Localisation |
+| [2.3](https://github.com/fyne-io/fyne/milestone/18) | Early 2023 | TBC |
+| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | TBC | Multimedia, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
@@ -23,12 +24,13 @@ This phase provides all the APIs and tools that make it possible to deliver rich
 
 * Higher level interaction and workflow definitions - navigation, app scaffold, notifications etc
 * Web-service integration for working with cloud services etc
-* A complete Development environment - IDE, tooling etc standardised for trivial setup
 * Interoperability with other applications or UI providers (file pickers, document viewers etc)
+* Complete tooling for building rich apps - IDE plugins, cmdline tools etc and helpers for trivial setup
 
 ## World leading cross-platform toolkit
 
 * Multimedia integration
+* Full internationalisation
 * Payment integration
 * Full cloud sync provision
 
