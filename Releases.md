@@ -18,4 +18,5 @@ This is our calendar of pending releases and important dates. For more informati
 | 2.2.1 | 12 Jun | Bug fixes |
 | 2.2.2 | 30 Jun | App lifecycle improvements for system tray |
 | 2.2.3 | 8 Jul  | TextGrid optimisations, keyboard shortcut improvements |
+| 2.2.4 | 9 Nov | Bug fixes, see [here](https://github.com/fyne-io/fyne/blob/v2.2.4/CHANGELOG.md) for details |
 
