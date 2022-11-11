@@ -7,6 +7,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## November 11th 2022:
+
+- Release preparation for v2.3.0 (status of AppSkeleton and rich text images)
+- Variable size list cell & table row...
+
 ## September 2nd 2022:
 
 - Fork https://github.com/fredbi/uri to apply improvements. Jacob has an open PR but project seems dead.
