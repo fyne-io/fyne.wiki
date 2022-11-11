@@ -5,9 +5,9 @@ This is our calendar of pending releases and important dates. For more informati
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature freeze | 7 Nov   | Feature freeze, bug fixes only after this date |
-| Code freeze | 18 Nov | Code freeze, First release candidate for 2.3 |
-| [2.3](https://github.com/fyne-io/fyne/milestone/17) | 24 Nov | New theme, cloud sync, improved text handling |
+| Feature freeze | 11 Nov   | Feature freeze, bug fixes only after this date |
+| Code freeze | 21 Nov | Code freeze, First release candidate for 2.3 |
+| [2.3](https://github.com/fyne-io/fyne/milestone/17) | 28 Nov | New theme, cloud sync, improved text handling |
 
 
 ## 2.2 (Current)
