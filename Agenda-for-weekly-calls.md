@@ -7,6 +7,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 
+## January 6th 2023:
+- Better custom dialogs to support having no buttons and changing button importance. Ideas?
+- Remove item de-duplication from radio group? Not used in that way.
+
 ## November 11th 2022:
 
 - Release preparation for v2.3.0 (status of AppSkeleton and rich text images)
