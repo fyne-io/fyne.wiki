@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
 - Better custom dialogs to support having no buttons and changing button importance. Ideas?
 - Remove item de-duplication from radio group? Not used in that way.
 - Plan for feature development into 2023 (v2.4?)
+- Wayland borders (where to have the code?)
 
 ## November 11th 2022:
 
