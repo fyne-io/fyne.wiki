@@ -5,7 +5,7 @@ Calls typically follow the format:
 * Agenda as listed below
 * Any other Business (15min or less, as agenda is collaborative).
 
-Anyone can join if they wish, at https://chat.fyne.io, we start at 4pm UTC.
+Anyone can join if they wish, at http://meet.jit.si/FyneChat, we start at 4pm UTC.
 
 ## January 6th 2023:
 - Better custom dialogs to support having no buttons and changing button importance. Ideas?
