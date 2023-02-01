@@ -7,7 +7,13 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## February 3rd 2023:
+
+- v2.3.1 release plan
+- M2 access for crash fixes
+
 ## January 6th 2023:
+
 - Better custom dialogs to support having no buttons and changing button importance. Ideas?
 - Remove item de-duplication from radio group? Not used in that way.
 - Plan for feature development into 2023 (v2.4?)
