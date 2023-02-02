@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 - v2.3.1 release plan
 - M2 access for crash fixes
+- Race condition and synchronization issue
 
 ## January 6th 2023:
 
