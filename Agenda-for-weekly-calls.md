@@ -1,4 +1,5 @@
-Welcome to the agenda list for the weekly calls. This is the place to add topics that should be discussed.
+Welcome to the agenda list for the weekly/monthly calls. This is the place to add topics that should be discussed.
+Meetings happen more often as we approach a release, or less often when things are quiet.
 
 Calls typically follow the format:
 * Welcome and catchup (15 mins)
