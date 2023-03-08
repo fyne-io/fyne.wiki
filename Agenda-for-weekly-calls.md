@@ -8,6 +8,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## March 10th 2023:
+
+- Cleaning up old and stale PR:s?
+- Some early plans for a dialog/v2 package. 
+
 ## February 3rd 2023:
 
 - v2.3.1 release plan
