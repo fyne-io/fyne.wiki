@@ -11,7 +11,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 ## March 10th 2023:
 
 - Releasing v2.3.2?
- - Backport Linux resize performance fix?
+  - Backport Linux resize performance fix?
 - Cleaning up old and stale PR:s?
 - Some early plans for a dialog/v2 package. 
 
