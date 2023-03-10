@@ -36,6 +36,12 @@ Reviewing large portions of code can take time so try to keep the code clean, st
 2. We prefer to prepare a minimum prototyped change for the discussion and clarification;
 3. We prefer to document the large change (if using a proposal process). It is always better suited with a sufficient amount of communication to build a common consensus among all involved members before sending a pull request for that change.
 
+## Stale pull requests
+
+We have decided that pull requests that are not actively worked on may be closed after being inactive for six months.
+This ensures that the list of open pull requests is kept short and that the active pull requests can receive more attention.
+Developers that are willing to continue working on the changes are of course welcome to reopen closed pull requests when they find the time to do so. 
+
 ## Proposals
 
 When you have in mind an approach for large feature addition or improvement, and you can sketch out the solution but would like feedback before you begin coding, then Proposals are the way to do it.
