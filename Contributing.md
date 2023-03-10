@@ -25,6 +25,9 @@ Merge commit is normally preferred but single commit PRs can be rebased and a PR
 Before we get into the details of how to make a commit or format code we should consider how to manage larger changes.
 If you are looking to make a big change to the toolkit, whether it is feature addition or an improvement of existing features it may be useful to get feedback on the concept before you begin work. This can be further divited into two possibilities - when you are confident of the solution design (this would use a proposal process), and those times when you are looking to collaborate on finding a solution.
 
+It is also generally a good idea to try and break down large pull requests into smaller ones where it makes sense.
+Reviewing large portions of code can take time so try to keep the code clean, structured and without unrelated changes. 
+
 > Note that the release schedule has a proposal-freeze date so that high-level discussions about API do not impact the feature freeze and ability to polish the new features.
 
 ## TL;DR: Advice
