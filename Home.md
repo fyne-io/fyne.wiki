@@ -25,6 +25,7 @@ These documents describe areas that we are currently working to define / explore
 * [[File Dialog Design]]
 * [[Proposal: Aligned and Expandable BoxLayout]]
 * [[Adaptive Grid Collections Discussion]]
+* [[Diagram Widget Discussion]]
 
 ## Archive
 
