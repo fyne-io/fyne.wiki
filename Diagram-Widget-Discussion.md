@@ -34,7 +34,7 @@ The work that needs to be done breaks down into several categories
 * Zoom and pan of the diagram in the Diagram widget.
 * Useful layout and routing algorithms to aid in diagram layout.
 
-See the [[Interactive Behavioral Styles]] discussion
+See the [[Diagram Widget Interactive Behavioral Styles]] discussion
 ## Binding
 * Simple data binding to widgets embedded in nodes or links is available out of the box with fyne. Diagrams often require more complex mappings, displaying derived information. The mechanisms necessary to support more complex data relationships need to be explored.
 
