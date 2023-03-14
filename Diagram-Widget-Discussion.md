@@ -26,6 +26,7 @@ The work that needs to be done breaks down into several categories
 * Connection regions for connecting links to nodes and to other links. How are these connection areas defined? How can rules for connections (i.e. the grammar of the graphical language) be enforced?
 ## Interaction Dynamics
 * Drag-and-drop behavior: How to define the expected behavior when out-of-diagram elements are dragged into the diagram? What hooks (callbacks) need to be provided to invoke these behaviors?
+* Selection Behavior: How to select elements in the diagram (one or many). What changes when an element is selected (e.g. do resize handles appear)?
 * Movement and resizing of nodes: what graphical "handles" need to be provided? When do they appear? How do we define the behavior associated with moving each one?
 * Connecting links to other elements: How does one "select" the end of a link and connect it to another element? How and when are the allowed connection regions on the target element displayed? When are the grammar-checking rules invoked?
 * Editing the lines in the links: adding/removing breakpoints and moving those breakpoints around.
