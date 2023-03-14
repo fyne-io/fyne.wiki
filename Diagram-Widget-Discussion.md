@@ -24,7 +24,7 @@ The work that needs to be done breaks down into several categories
 * The structure and organization of the Diagram, Node, and Link widgets and their associated layout and rendering components. Charles Daniels has already implemented an initial version of these.
 * Decorations for links. While nodes tend to be boxed-together displays of text and icons, links tend to be lines. To be useful, decorations such as arrowheads, diamonds, circles often need to be added to the ends of the lines and sometimes in the middle as well (think of the triangle placed in the middle of a UML generalization relation). Textual annotations need to be added as well, both at the ends and in the middle. All of these present layout challenges: as the line rotates and scales, these decorations must move appropriately.
 * Connection regions for connecting links to nodes and to other links. How are these connection areas defined? How can rules for connections (i.e. the grammar of the graphical language) be enforced?
-## Interaction Dynamics
+## Interactive Behavior
 * Drag-and-drop behavior: How to define the expected behavior when out-of-diagram elements are dragged into the diagram? What hooks (callbacks) need to be provided to invoke these behaviors?
 * Selection Behavior: How to select elements in the diagram (one or many). What changes when an element is selected (e.g. do resize handles appear)?
 * Movement and resizing of nodes: what graphical "handles" need to be provided? When do they appear? How do we define the behavior associated with moving each one?
@@ -33,6 +33,8 @@ The work that needs to be done breaks down into several categories
 * Deletion semantics: Removing the display of an underlying model  element from the diagram vs. actually deleting the underlying model element.
 * Zoom and pan of the diagram in the Diagram widget.
 * Useful layout and routing algorithms to aid in diagram layout.
+
+See the [[Interactive Behavioral Styles]] discussion
 ## Binding
 * Simple data binding to widgets embedded in nodes or links is available out of the box with fyne. Diagrams often require more complex mappings, displaying derived information. The mechanisms necessary to support more complex data relationships need to be explored.
 
