@@ -1,4 +1,3 @@
-# Interactive Behavioral Styles
 In an interactive diagram there are many actions that can be taken on a diagram element: moving it, resizing it, editing its textual elements, selecting it (so that it can be used as an argument to other operations such as cut, copy, paste). The challenge is how to present these options to the author as the diagram is being worked on. This page provides a forum for discussing the interactive behavioral styles to be implemented in the Diagram widget.
 
 ## Resize Handles
