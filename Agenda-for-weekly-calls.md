@@ -13,7 +13,6 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 - Sticky table headers
 - Image render on event thread
 
-
 ## March 10th 2023:
 
 - Releasing v2.3.2?
