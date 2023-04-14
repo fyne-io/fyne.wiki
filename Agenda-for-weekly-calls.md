@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 - Sticky table headers
 - Image render on event thread
+- Synchronization of widget with render thread during walk on tree.
 
 ## March 10th 2023:
 
