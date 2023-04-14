@@ -8,7 +8,7 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
-## April 14th 2023:
+## April 14th 2023:
 
 - Sticky table headers
 - Image render on event thread
