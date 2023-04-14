@@ -13,6 +13,8 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 - Sticky table headers
 - Image render on event thread
 - Synchronization of widget with render thread during walk on tree.
+- Moving `cmd/fyne` out of main `fyne` repo?
+- Discussion about refreshing individual items in a List (potentially other collections as well).
 
 ## March 10th 2023:
 
