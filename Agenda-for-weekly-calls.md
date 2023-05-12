@@ -8,6 +8,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## May 12th 2023:
+
+- Planning for 2.4
+
 ## April 14th 2023:
 
 - Sticky table headers
