@@ -10,8 +10,8 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| [2.3](https://github.com/fyne-io/fyne/milestone/17) | Nov 2022 | New theme, cloud sync, improved text handling |
-| [2.4](https://github.com/fyne-io/fyne/milestone/18) | Early 2023 | TBC |
+| [2.4](https://github.com/fyne-io/fyne/milestone/17) | July 2023 | Rounded rectangle, visual debugging, emoji |
+| [2.5](https://github.com/fyne-io/fyne/milestone/19) | Late 2023 | TBC |
 | [3.0](https://github.com/fyne-io/fyne/milestone/9)   | TBC | Multimedia, Localisation |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
