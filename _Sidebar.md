@@ -4,6 +4,7 @@ Project documentation
 
 * [[Vision]]
 * [[Roadmap]]
+* [[Releases]]
 * [[Language Choice]]
 * [[Supported Platforms]]
 
