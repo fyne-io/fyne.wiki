@@ -24,7 +24,6 @@ These documents describe areas that we are currently working to define / explore
 * [[Fyne Thumbnail Proposal]]
 * [[File Dialog Design]]
 * [[Proposal: Aligned and Expandable BoxLayout]]
-* [[Adaptive Grid Collections Discussion]]
 
 ## Archive
 
@@ -48,5 +47,6 @@ Previous topics of discussion, referenced here for curious minds :smile:.
 * [[Animation]]
 * [[Theme API 2]]
 * [[Proposal: The Fyne URI Philosophy]]
+* [[Adaptive Grid Collections Discussion]]
 
 There are lots to cover, so if there's a topic missing, please add them!
