@@ -5,9 +5,9 @@ This is our calendar of pending releases and important dates. For more informati
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature freeze | 2 Aug 2023 | Feature freeze, bug fixes only after this date |
-| Code freeze | 9 Aug | Code freeze, First release candidate for 2.4 |
-| [2.4](https://github.com/fyne-io/fyne/milestone/18) | 16 Aug | Rounded rectangles, emoji, layout debugging |
+| Feature freeze | 12 Aug 2023 | Feature freeze, bug fixes only after this date |
+| Code freeze | 19 Aug | Code freeze, First release candidate for 2.4 |
+| [2.4](https://github.com/fyne-io/fyne/milestone/18) | 25 Aug | Rounded rectangles, emoji, layout debugging |
 
 
 ## 2.3 (Current)
