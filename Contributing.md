@@ -131,6 +131,8 @@ if err := myFunc(); err != nil {
 
 * Do not add commented out code (unless agreed or required for some reason) - we use version control to track changes, old versions can be found there.
 
+* We prefer to create struct pointers like `&structType{}` instead of using `new(structType)`. This has the benefit that struct fields can be set directly on creation.
+
 ---
 
 More information about other ways to contribute can be found on our [website](http://fyne.io/contribute).
