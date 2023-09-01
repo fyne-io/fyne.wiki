@@ -8,8 +8,9 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
-## Upcoming 2023:
+## September 1st 2023:
 
+- Plans for 2.5 APIs/features
 - Update minimum Go version to 1.19 for v2.5.0? Requires iOS 12.0 but no device is stuck on that version.
 
 ## July 20th 2023:
