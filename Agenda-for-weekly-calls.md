@@ -2,11 +2,16 @@ Welcome to the agenda list for the weekly/monthly calls. This is the place to ad
 Meetings happen more often as we approach a release, or less often when things are quiet.
 
 Calls typically follow the format:
-* Welcome and catchup (15 mins)
+* Welcome and catchup (10 mins)
 * Agenda as listed below
-* Any other Business (15min or less, as agenda is collaborative).
+* Any other Business (10 mins or less, as agenda is collaborative).
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
+
+## October 13th 2023:
+
+- Widget theme overrides (Andy, 10min)
+- Fyne Conf workshop structure (Andy 10min)
 
 ## September 1st 2023:
 
