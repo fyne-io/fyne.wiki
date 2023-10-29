@@ -8,6 +8,10 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## November XYth 2023:
+
+- Should we drop support for GopherJS?
+
 ## October 13th 2023:
 
 - Widget theme overrides (Andy, 10min)
