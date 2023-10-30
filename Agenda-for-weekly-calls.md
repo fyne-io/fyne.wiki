@@ -11,6 +11,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 ## November XYth 2023:
 
 - Should we drop support for GopherJS?
+  - We would have to bump to Go 1.20 to get rid of the random Windows failures :/ 
 
 ## October 13th 2023:
 
