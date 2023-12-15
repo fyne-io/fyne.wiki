@@ -14,6 +14,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
   - We would have to bump to Go 1.20 to get rid of the random Windows failures :/ 
 - Widget theme API PR
 - Consistent focus state when using mouse
+- v2.4.3 remaining issues
 
 ## October 13th 2023:
 
