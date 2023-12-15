@@ -8,10 +8,12 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
-## November XYth 2023:
+## December 15th 2023:
 
 - Should we drop support for GopherJS?
   - We would have to bump to Go 1.20 to get rid of the random Windows failures :/ 
+- Widget theme API PR
+- Consistent focus state when using mouse
 
 ## October 13th 2023:
 
