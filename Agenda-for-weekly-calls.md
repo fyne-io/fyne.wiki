@@ -8,6 +8,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## January 19th 2024:
+
+- Translation API
+- Bounties for v2.5.0 (and v2.4.4?) 
+
 ## December 15th 2023:
 
 - Should we drop support for GopherJS?
