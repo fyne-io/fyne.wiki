@@ -13,6 +13,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 - Translation API
 - Bounties for v2.5.0 (and v2.4.4?)
 - System Tray left/right click split?
+- Race conditions and field access thought
 
 ## December 15th 2023:
 
