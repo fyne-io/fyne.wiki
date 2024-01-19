@@ -11,7 +11,8 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 ## January 19th 2024:
 
 - Translation API
-- Bounties for v2.5.0 (and v2.4.4?) 
+- Bounties for v2.5.0 (and v2.4.4?)
+- System Tray left/right click split?
 
 ## December 15th 2023:
 
