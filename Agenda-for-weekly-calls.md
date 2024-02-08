@@ -8,6 +8,11 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## February 9th 2024:
+
+- v2.4.4 remaining bugs
+- Race conditions and the v2.5.0 solution
+
 ## January 19th 2024:
 
 - Translation API
