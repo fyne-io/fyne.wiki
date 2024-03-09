@@ -10,20 +10,20 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| [2.4](https://github.com/fyne-io/fyne/milestone/17) | July 2023 | Rounded rectangle, visual debugging, emoji |
-| [2.5](https://github.com/fyne-io/fyne/milestone/19) | Late 2023 | TBC |
-| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | TBC | Multimedia, Localisation |
+| [2.5](https://github.com/fyne-io/fyne/milestone/21) | Early 2024 | Localisation, Wayland and Linux phone, theme containers |
+| [“F”](https://github.com/fyne-io/fyne/milestone/23) | Late 2024 | Date / time widgets, faster thread handling |
+| [“G”](https://github.com/fyne-io/fyne/milestone/26) | TBC | Accessibility |
+| [3.0](https://github.com/fyne-io/fyne/milestone/9)   | Never | considerations if we must ever break the public API |
 
 Every stage of development should follow our [[design]] principles as well as exemplifying ease of use for developers and end users.
 
 # Projects
 
-## Fully featured application framework
+## high level app definitions
 
-This phase provides all the APIs and tools that make it possible to deliver rich, smart UI applications that integrate with all of our [[supported platforms]].
+Building on the solid foundations, some tools that help quickly build richer applications.
 
 * Higher level interaction and workflow definitions - navigation, app scaffold, notifications etc
-* Web-service integration for working with cloud services etc
 * Interoperability with other applications or UI providers (file pickers, document viewers etc)
 * Complete tooling for building rich apps - IDE plugins, cmdline tools etc and helpers for trivial setup
 
@@ -32,6 +32,12 @@ This phase provides all the APIs and tools that make it possible to deliver rich
 * Multimedia integration
 * Full internationalisation
 * Payment integration
-* Full cloud sync provision
 
 Contributions are not limited to progressing through this list in order, but we wish to be able to focus on the [next milestone](https://github.com/fyne-io/fyne/milestones) each time a release approaches so that a quality experience is always maintained for our users.
+
+## External projects
+
+Some useful functionality has been developed externally, you can find more from these projects:
+
+* UI builder and low-code functionality - https://fysion.app
+* Cloud sync provision - Fyne Labs
