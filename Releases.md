@@ -15,7 +15,9 @@ This is our calendar of pending releases and important dates. For more informati
 | Feature freeze | 12 Aug 2023 | Feature freeze, bug fixes only after this date |
 | Code freeze | 24 Aug | Code freeze, First release candidate for 2.4 |
 | [2.4](https://github.com/fyne-io/fyne/milestone/18) | 30 Aug | Rounded rectangles, emoji, layout debugging |
-
+| 2.4.1 | 9 Oct | Bug fixes and display improvements |
+| 2.4.3 | 24 Dec  | bug fixes and improved compatibility on old drivers |
+| 2.4.4 | 13 Feb 2024 | Bug fixes, speed improvements |
 
 ## 2.3 (Previous)
 
