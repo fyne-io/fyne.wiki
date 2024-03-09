@@ -1,7 +1,14 @@
 This is our calendar of pending releases and important dates. For more information about what is in each see the [[Roadmap]] or the linked milestones.
 
+## 2.5 (Next release)
 
-## 2.4 (Next release)
+| **#** | **Date** | **Content** |
+| ----- | -------- | ----------- |
+| Feature freeze | TBC | Feature freeze, bug fixes only after this date |
+| Code freeze | TBC | Code freeze, First release candidate for 2.5 |
+| [2.5](https://github.com/fyne-io/fyne/milestone/21) | TBC | Localisation, Wayland and full web support |
+
+## 2.4 (Current)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -10,7 +17,7 @@ This is our calendar of pending releases and important dates. For more informati
 | [2.4](https://github.com/fyne-io/fyne/milestone/18) | 30 Aug | Rounded rectangles, emoji, layout debugging |
 
 
-## 2.3 (Current)
+## 2.3 (Previous)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
