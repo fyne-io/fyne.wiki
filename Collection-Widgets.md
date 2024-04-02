@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 Collection widgets are used to efficiently display and interact with a collection of data.
 
 ## Types
