@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 The language evaluation is currently under way, with the following criteria.
 
 * Fast to learn and easy to develop
