@@ -1,3 +1,7 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> You can see that we added a metadata format using toml - https://docs.fyne.io/started/metadata
+
 As Fyne continues to mature and become fully cross-platform, an App Store where users can install Fyne based applications makes sense.  We can keep a list of applications on fyne.io stomewhere and store information about the applications in an XML or JSON or similar.  The format could look something like:
 
 ```xml
