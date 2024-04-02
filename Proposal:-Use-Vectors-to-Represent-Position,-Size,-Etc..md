@@ -1,4 +1,7 @@
-Update 2020-12-31: this proposal has been implemented in [#1661](https://github.com/fyne-io/fyne/pull/1661).
+> [!NOTE]
+> This document is archived as it refers to a design process.
+>
+> Update 2020-12-31: this proposal has been implemented in [#1661](https://github.com/fyne-io/fyne/pull/1661).
 
 ---
 
