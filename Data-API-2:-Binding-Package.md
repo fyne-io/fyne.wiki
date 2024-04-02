@@ -1,3 +1,7 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> The live documentation is available at https://docs.fyne.io/explore/binding
+
 The objective of this page is to define a Data Binding API that could be used by all widgets that need to update data and also be updated whenever the data is changed;
 
 - `Button`, `Check`, `Entry`, `Hyperlink`, `Icon`, `Label`, `ProgressBar`, `Radio`, `Select`, `Slider`
