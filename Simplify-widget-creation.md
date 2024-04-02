@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+>
 > This has now been implemented with the only change that `SetWidget` has been named `ExtendBaseWidget` and
 > it is called from within `CreateRenderer` in case a struct is used to create a widget instead of it's 
 > constructing function.
