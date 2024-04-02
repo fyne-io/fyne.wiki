@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 The high level API for Fyne aims to be device agnostic. This is an important part of offering a truly cross-platform framework. We want to support apps that could work on desktop with mouse and keyboard, touch screens on mobile devices and more.
 
 The APIs are split into multiple levels, the input abstractions, widget callbacks and driver specific APIs.
