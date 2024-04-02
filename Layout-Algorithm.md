@@ -1,4 +1,6 @@
-This approach has now been agreed and work is being tracked on [#4](/fyne-io/fyne/issues/4).
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> This approach has now been agreed and work is being tracked on [#4](/fyne-io/fyne/issues/4).
 
 ---
 
