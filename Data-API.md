@@ -1,3 +1,7 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> The live documentation is available at https://docs.fyne.io/explore/binding
+
 The objective of this page is to define a Data Binding API that could be used by all widgets that need to handle data like Select, Radio, Checkbox, List and Table. 
 
 The List and Table widgets have not been designed / implemented yet, but some discussion have been done with regard to existing widgets and are summarized in the next sections.
