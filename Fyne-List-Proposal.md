@@ -1,5 +1,6 @@
-A new List widget implementation is now in progress and you can see the status of the implementation here:
-https://github.com/fyne-io/fyne/pull/1253
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> The List widget was implemented implementation as `widget.List`.
 
 The List widget embeds a ScrollContainer, creates a listLayout internally that is the content of the ScrollContainer and manages items by keeping a pool of recycled canvas objects that are reused as the ScrollContainer scrolls.
 
