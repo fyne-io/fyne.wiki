@@ -1,3 +1,7 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> Animation was implemented in the main drivers with helpers in `fyne.io/fyne/v2/animation` package
+
 Certain properties of the `canvas` package may want to be animated.
 Whilst this is possible using goroutines and calculations with lots of refresh methods this can be complicated and may not run optimally in line with the render process.
 
