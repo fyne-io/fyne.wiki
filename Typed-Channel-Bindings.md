@@ -1,4 +1,6 @@
-# WORK IN PROGRESS - Type-Specific, Channel-Based, Data Bindings
+> [!NOTE]
+> This document is archived as it refers to a design process.
+> This proposal was not implemented instead going for the `data/binding` package that is in Fyne v2.
 
 ## Goal
 When the data changes, update the UI and when the UI changes, update the data.
