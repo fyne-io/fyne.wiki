@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 We want to support adding items to app themes without breaking API compatibility.
 Also to allow people to easily load variations on the standard theme, such as setting primary colour etc.
 
