@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 The ability to scale an entire application smoothly is a core part of the Fyne design - but can it be better?
 Yes :)
 
