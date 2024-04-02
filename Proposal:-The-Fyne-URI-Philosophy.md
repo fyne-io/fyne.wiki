@@ -1,3 +1,6 @@
+> [!NOTE]
+> This document is archived as it refers to a design process.
+
 # Cross-References
 
 * [#1768](https://github.com/fyne-io/fyne/pull/1768)
