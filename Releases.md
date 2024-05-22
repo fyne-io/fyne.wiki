@@ -4,9 +4,9 @@ This is our calendar of pending releases and important dates. For more informati
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature freeze | TBC | Feature freeze, bug fixes only after this date |
-| Code freeze | TBC | Code freeze, First release candidate for 2.5 |
-| [2.5](https://github.com/fyne-io/fyne/milestone/21) | TBC | Localisation, Wayland and full web support |
+| Feature freeze | 3 Jun 2024 | Feature freeze, bug fixes only after this date |
+| Code freeze | 16 Jun | Code freeze, First release candidate for 2.5 |
+| [2.5](https://github.com/fyne-io/fyne/milestone/21) | 22 Jun | Localisation, Wayland and full web support |
 
 ## 2.4 (Current)
 
