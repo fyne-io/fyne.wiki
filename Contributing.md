@@ -68,7 +68,7 @@ Developers that are willing to continue working on the changes are of course wel
 
 * Adding new (public) API needs to be done with careful thought - once added it must be maintained for a long time.
 * Try to match naming and terminology unless introducing a new concept
-* Every new API will need to have a "// Since: x.y" line that is the next API version number - if you are unsure which version to use, ask in the pull request or chat room (see also [[Naming]])
+* Every new API will need to have a "// Since: x.y" line that is the next API version number (separated from docs with an empty comment line). If you are unsure which version to use, ask in the pull request or chat room (see also [[Naming]]).
 
 # Code style
 
