@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 - Catchup, welcome Simon
 - v2.5.3 plans
+  - Rectangle rounding error?
 - 2.6 priorities
 
 ## February 9th 2024:
