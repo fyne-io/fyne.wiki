@@ -8,6 +8,12 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## November 15th 2024:
+
+- Catchup, welcome Simon
+- v2.5.3 plans
+- 2.6 priorities
+
 ## February 9th 2024:
 
 - v2.4.4 remaining bugs
