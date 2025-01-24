@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 - v2.6 Feature list finalising
   - Thread model / migration review
+  - Runloop
   - Background tasks?
   - Label.Selectable
   - TextGrid Scroll
