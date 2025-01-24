@@ -16,6 +16,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
   - Background tasks?
   - Label.Selectable
   - TextGrid Scroll
+  - fyne CLI / tools repo
 
 - v2.5.4 - is it worth it?
 
