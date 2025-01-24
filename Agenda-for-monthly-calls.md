@@ -8,6 +8,16 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## Jan 24th 2025:
+
+- v2.6 Feature list finalising
+  - Thread model / migration review
+  - Background tasks?
+  - Label.Selectable
+  - TextGrid Scroll
+
+- v2.5.4 - is it worth it?
+
 ## November 15th 2024:
 
 - Catchup, welcome Simon
