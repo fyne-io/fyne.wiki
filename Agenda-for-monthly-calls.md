@@ -8,6 +8,14 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## Feb 7th 2025:
+
+- v2.6 Planning
+  * Any further thread / blocking discussions
+  * Alpha access
+  * Dates for release cycle
+  * Fyne (tools) CLI parameter discussion
+
 ## Jan 24th 2025:
 
 - v2.6 Feature list finalising
