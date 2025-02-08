@@ -10,8 +10,7 @@ Upcoming releases:
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| [2.5](https://github.com/fyne-io/fyne/milestone/21) | Early 2024 | Localisation, Wayland and Linux phone, theme containers |
-| [“F”](https://github.com/fyne-io/fyne/milestone/23) | Late 2024 | Date / time widgets, faster thread handling |
+| [2.6](https://github.com/fyne-io/fyne/milestone/23) | Early 2025 | Date / time widgets, faster thread handling |
 | [“G”](https://github.com/fyne-io/fyne/milestone/26) | TBC | Accessibility |
 | [3.0](https://github.com/fyne-io/fyne/milestone/9)   | Never | considerations if we must ever break the public API |
 
