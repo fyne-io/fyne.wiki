@@ -5,9 +5,9 @@ This is our calendar of pending releases and important dates. For more informati
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | Alpha release | 10 Feb 2025 | Early release of the proposed features for thread model community testing |
-| Feature freeze & Beta release | 28 Feb | Feature freeze and Beta release, bug fixes only after this date |
-| Code freeze | 7 Mar | Code freeze, First release candidate for 2.5 |
-| [2.6](https://github.com/fyne-io/fyne/milestone/23) | 14 Mar | Date/time widgets, improved threading model and performance boost and eliminate race conditions |
+| Feature freeze & Beta release | 7 Mar | Feature freeze and Beta release, bug fixes only after this date |
+| Code freeze | 14 Mar | Code freeze, First release candidate for 2.5 |
+| [2.6](https://github.com/fyne-io/fyne/milestone/23) | 21 Mar | Date entry widgets, improved threading model and performance boost and eliminate race conditions |
 
 ## 2.5 (Current)
 
