@@ -8,7 +8,13 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
-## Apr 10th 2024:
+## Sep 5th 2025:
+
+- v2.7 planning
+- PR review
+- FyneConf final details
+
+## Apr 10th 2025:
 
 - Recap of v2.6 changes, any follow-up required?
 - Planning discussion for "G" release
