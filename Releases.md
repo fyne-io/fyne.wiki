@@ -1,6 +1,15 @@
 This is our calendar of pending releases and important dates. For more information about what is in each see the [[Roadmap]] or the linked milestones.
 
-## 2.6 (Next release)
+## 2.7 (Next)
+
+| **#** | **Date** | **Content** |
+| ----- | -------- | ----------- |
+| Feature freeze & Beta release | 16 Sep | Feature freeze and Beta release, bug fixes only after this date |
+| Code freeze | 9 Oct | Code freeze, First release candidate for 2.7 |
+| [2.7](https://github.com/fyne-io/fyne/milestone/26) | 16 Oct | New canvas elements, widgets, embedded driver |
+
+
+## 2.6 (Current)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -8,8 +17,12 @@ This is our calendar of pending releases and important dates. For more informati
 | Feature freeze & Beta release | 7 Mar | Feature freeze and Beta release, bug fixes only after this date |
 | Code freeze | 30 Mar | Code freeze, First release candidate for 2.6 |
 | [2.6](https://github.com/fyne-io/fyne/milestone/23) | 9 Apr | Date entry widgets, improved threading model and performance boost and eliminate race conditions |
+| 2.6.1 | 8 May | Bug fixes, remove races and some thread warning refinements |
+| 2.6.2 | 28 Jul | Long list of fixes improve your summer projects |
+| 2.6.3 | 21 Aug | Fixing compile issue with Go 1.25 due to golang.org/x/tools |
 
-## 2.5 (Current)
+
+## 2.5 (Previous)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -20,14 +33,3 @@ This is our calendar of pending releases and important dates. For more informati
 | 2.5.2 | 15 Oct | Swedish translation, documentation improvements and many fixes |
 | 2.5.3 | 15 Dec | Fixing custom themes, file dialog and SVG rendering |
 | 2.5.4 | 1 Feb | Bug fixes and new translations |
-
-## 2.4 (Previous)
-
-| **#** | **Date** | **Content** |
-| ----- | -------- | ----------- |
-| Feature freeze | 12 Aug 2023 | Feature freeze, bug fixes only after this date |
-| Code freeze | 24 Aug | Code freeze, First release candidate for 2.4 |
-| [2.4](https://github.com/fyne-io/fyne/milestone/18) | 30 Aug | Rounded rectangles, emoji, layout debugging |
-| 2.4.1 | 9 Oct | Bug fixes and display improvements |
-| 2.4.3 | 24 Dec  | bug fixes and improved compatibility on old drivers |
-| 2.4.4 | 13 Feb 2024 | Bug fixes, speed improvements |
