@@ -21,12 +21,12 @@ Starting with Fyne release v2.6.0 there is support for guaranteeing race-free co
 
 * Developers wishing to migrate to the new model fully can remove the checks, logs, and thread-switching being done internally (TODO - decide how)
 
-### v2.7.0
+### v2.8.0
 
 * Logging of thread errors will become more substantial (bigger warnings)
 * Apps that have not migrated will log a warning on startup
 
-### v2.8.0 or v3.0.0 TBD
+### v2.9.0 or v3.0.0 TBD
 
 * The migration path will be disabled and apps not complying may crash or deadlock as a result of not being thread safe.
 * Internal safety such as async Maps will be reverted to regular maps as we will assume single thread running of all graphical operations.
