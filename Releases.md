@@ -5,8 +5,8 @@ This is our calendar of pending releases and important dates. For more informati
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
 | Feature freeze & Beta release | 16 Sep | Feature freeze and Beta release, bug fixes only after this date |
-| Code freeze | 9 Oct | Code freeze, First release candidate for 2.7 |
-| [2.7](https://github.com/fyne-io/fyne/milestone/26) | 16 Oct | New canvas elements, widgets, embedded driver |
+| Code freeze | 11 Oct | Code freeze, First release candidate for 2.7 |
+| [2.7](https://github.com/fyne-io/fyne/milestone/26) | 18 Oct | New canvas elements, widgets, embedded driver |
 
 
 ## 2.6 (Current)
