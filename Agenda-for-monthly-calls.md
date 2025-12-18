@@ -8,6 +8,14 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+## Dec 18th 2025:
+
+- dark mode handling of OS dependent aspects, specifically app and systray icons
+
+## Nov 21st 2025:
+
+- ...
+
 ## Sep 5th 2025:
 
 - v2.7 planning
