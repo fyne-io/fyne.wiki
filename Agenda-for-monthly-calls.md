@@ -10,8 +10,8 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 ## Dec 19th 2025:
 
-- decide who takes notes before starting meeting?
-- dark mode handling of OS dependent aspects, specifically app and systray icons
+- Decide who takes notes before starting meeting?
+- Dark mode handling of OS dependent aspects, specifically app and systray icons
 
 ## Nov 21st 2025:
 
