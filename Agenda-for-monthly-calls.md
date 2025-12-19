@@ -12,10 +12,11 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 - Decide who takes notes before starting meeting?
 - Dark mode handling of OS dependent aspects, specifically app and systray icons
+- Getting accessibility to multiple platforms
 
 ## Nov 21st 2025:
 
-- ...
+- Feature priorities
 
 ## Sep 5th 2025:
 
