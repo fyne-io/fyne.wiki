@@ -1,15 +1,28 @@
 This is our calendar of pending releases and important dates. For more information about what is in each see the [[Roadmap]] or the linked milestones.
 
-## 2.7 (Next)
+## 2.8 (Next)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature freeze & Beta release | 16 Sep | Feature freeze and Beta release, bug fixes only after this date |
+| Feature freeze & Beta release | 25 May 2026 | Feature freeze and Beta release, bug fixes only after this date |
+| Code freeze | 15 Jun | Code freeze, First release candidate for 2.8 |
+| [2.7](https://github.com/fyne-io/fyne/milestone/31) | 22 Jun | Accessibility first-steps, blur and irregular polygon, scheduled notifications |
+
+
+## 2.7 (Current)
+
+| **#** | **Date** | **Content** |
+| ----- | -------- | ----------- |
+| Feature freeze & Beta release | 16 Sep 2025 | Feature freeze and Beta release, bug fixes only after this date |
 | Code freeze | 11 Oct | Code freeze, First release candidate for 2.7 |
 | [2.7](https://github.com/fyne-io/fyne/milestone/26) | 18 Oct | New canvas elements, widgets, embedded driver |
+| 2.7.1 | 14 Nov | Speedups and bug fixes since v2.7.0 |
+| 2.7.2 | 6 Jan 2026 | New Year new Fyne release :) - lots of bug fixes |
+| 2.7.3 | 21 Feb | Loads of fixes from around the community |
+| 2.7.4 | 12 May | Bug fixes and performance improvements aplenty |
 
 
-## 2.6 (Current)
+## 2.6 (Previous)
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
@@ -20,16 +33,3 @@ This is our calendar of pending releases and important dates. For more informati
 | 2.6.1 | 8 May | Bug fixes, remove races and some thread warning refinements |
 | 2.6.2 | 28 Jul | Long list of fixes improve your summer projects |
 | 2.6.3 | 21 Aug | Fixing compile issue with Go 1.25 due to golang.org/x/tools |
-
-
-## 2.5 (Previous)
-
-| **#** | **Date** | **Content** |
-| ----- | -------- | ----------- |
-| Feature freeze | 17 Jun 2024 | Feature freeze, bug fixes only after this date |
-| Code freeze | 1 Jul | Code freeze, First release candidate for 2.5 |
-| [2.5](https://github.com/fyne-io/fyne/milestone/21) | 7 Jul | Localisation, Wayland and full web support |
-| 2.5.1 | 25 Aug | Polishes and text/translation improvements |
-| 2.5.2 | 15 Oct | Swedish translation, documentation improvements and many fixes |
-| 2.5.3 | 15 Dec | Fixing custom themes, file dialog and SVG rendering |
-| 2.5.4 | 1 Feb | Bug fixes and new translations |
