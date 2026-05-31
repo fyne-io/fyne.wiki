@@ -4,9 +4,9 @@ This is our calendar of pending releases and important dates. For more informati
 
 | **#** | **Date** | **Content** |
 | ----- | -------- | ----------- |
-| Feature freeze & Beta release | 25 May 2026 | Feature freeze and Beta release, bug fixes only after this date |
-| Code freeze | 15 Jun | Code freeze, First release candidate for 2.8 |
-| [2.8](https://github.com/fyne-io/fyne/milestone/31) | 22 Jun | Accessibility first-steps, blur and irregular polygon, scheduled notifications |
+| Feature freeze & Beta release | 31 May 2026 | Feature freeze and Beta release, bug fixes only after this date |
+| Code freeze | 22 Jun | Code freeze, First release candidate for 2.8 |
+| [2.8](https://github.com/fyne-io/fyne/milestone/31) | 29 Jun | Accessibility first-steps, blur and irregular polygon, scheduled notifications |
 
 
 ## 2.7 (Current)
