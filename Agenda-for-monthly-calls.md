@@ -8,6 +8,16 @@ Calls typically follow the format:
 
 Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm UTC.
 
+---
+
+## Aug 21st 2026:
+
+- Final updates for v2.8.1
+- Discussion of 2.9 plans
+- Fyne Conf update
+- Plan for Tyde / Wayland
+
+
 ## Jun 5th 2026:
 
 - Any required 2.8 changes not in PR?
