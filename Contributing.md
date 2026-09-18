@@ -8,6 +8,16 @@ For any non-trivial contributions (for example larger than text change, single l
 that developers sign our contributor license agreement (CLA). This can be found, and signed, in the 
 [fyne cloud developer section](https://fyne.cloud/contribute/cla).
 
+# AI Policy
+
+As an Open Source project we are grateful for the time that many volunteers contribute to this project.
+The prevalence of Generative-AI can make it harder by vastly increasing the number of submissions through issues or pull requests. Sadly this can slow down overall work on a project such as Fyne.
+
+We understand that AI tooling is valuable and do not want to stipulate what tools a contributor can or cannot use.
+To balance these aspects we ask that anyone using AI tools for their work continue to interact with the team in a human based way, ensuring the PRs or Issues are easy to read and clearly explained. 
+
+Any direct usage of AI pasted directly into the project, or submitted automatically by bots may be tagged as "AI Proxy". Reviewing these issues will take longer as we put a lower priority on those than the work that has been carefully submitted in a more readable form.
+
 # Team membership
 
 Regular contributors are welcome to join our team. We have a lot more information about that on the [[Contributing: Membership]] page.
