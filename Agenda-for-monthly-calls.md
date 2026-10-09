@@ -10,6 +10,12 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 ---
 
+## Oct 9th 2026:
+
+- Update on 2.9 progress
+- Managing the AI influx
+
+
 ## Aug 21st 2026:
 
 - Final updates for v2.8.1
