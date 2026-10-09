@@ -12,6 +12,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 ## Oct 9th 2026:
 
+- competing PRs for OpenGL (#6549, #6390)
 - Update on 2.9 progress
 - Managing the AI influx
 
