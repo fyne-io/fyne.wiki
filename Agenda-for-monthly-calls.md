@@ -15,6 +15,7 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 - Xcode 27 and fyne/tools patch release
 - 2.9 release plan
 - Core team membership
+- (maybe Tyde release plan)
 
 
 ## Oct 9th 2026:
