@@ -10,6 +10,13 @@ Anyone can join if they wish, at https://meet.jit.si/FyneChat, we start at 4pm U
 
 ---
 
+## Nov 13 2026:
+
+- Xcode 27 and fyne/tools patch release
+- 2.9 release plan
+- Core team membership
+
+
 ## Oct 9th 2026:
 
 - competing PRs for OpenGL (#6549, #6390)
